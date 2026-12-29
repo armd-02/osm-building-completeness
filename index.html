@@ -96,7 +96,7 @@
     var rows = list.map(function (it) {
       return '<tr>' +
         '<td>' + it.code + '</td>' +
-        '<td><a href="by-code/' + encodeURIComponent(it.code) + '.json">' + it.name + '</a></td>' +
+        '<td>' + it.name + '</td>' +
         '<td>' + formatCount(it.osm_count) + '</td>' +
         '<td>' + formatArea(it.osm_area_m2) + '</td>' +
         '<td>' + it.updated + '</td>' +

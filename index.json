@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "count": 15,
+ "count": 21,
  "items": [
   {
    "code": "01101",
@@ -84,6 +84,48 @@
    "name": "小樽市",
    "osm_count": 48921,
    "osm_area_m2": 6073772.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01204",
+   "name": "旭川市",
+   "osm_count": 177161,
+   "osm_area_m2": 18936580.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01205",
+   "name": "室蘭市",
+   "osm_count": 53345,
+   "osm_area_m2": 5766522.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01206",
+   "name": "釧路市",
+   "osm_count": 78987,
+   "osm_area_m2": 10314982.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01207",
+   "name": "帯広市",
+   "osm_count": 99344,
+   "osm_area_m2": 11222530.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01208",
+   "name": "北見市",
+   "osm_count": 69036,
+   "osm_area_m2": 9056708.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01209",
+   "name": "夕張市",
+   "osm_count": 8889,
+   "osm_area_m2": 1013037.6,
    "updated": "2026-12-29"
   },
   {

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29",
- "count": 28,
+ "generated": "2026-12-30",
+ "count": 1356,
  "items": [
   {
    "code": "01101",
@@ -178,11 +178,1145 @@
    "updated": "2026-12-29"
   },
   {
+   "code": "01217",
+   "name": "江別市",
+   "osm_count": 57045,
+   "osm_area_m2": 5931151.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01218",
+   "name": "赤平市",
+   "osm_count": 8936,
+   "osm_area_m2": 934554.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01219",
+   "name": "紋別市",
+   "osm_count": 13988,
+   "osm_area_m2": 2435008.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01220",
+   "name": "士別市",
+   "osm_count": 19700,
+   "osm_area_m2": 2357378.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01221",
+   "name": "名寄市",
+   "osm_count": 19929,
+   "osm_area_m2": 2245356.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01222",
+   "name": "三笠市",
+   "osm_count": 7319,
+   "osm_area_m2": 926843.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01223",
+   "name": "根室市",
+   "osm_count": 18007,
+   "osm_area_m2": 2454735.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01224",
+   "name": "千歳市",
+   "osm_count": 36930,
+   "osm_area_m2": 6269498.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01225",
+   "name": "滝川市",
+   "osm_count": 24163,
+   "osm_area_m2": 2477191.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01226",
+   "name": "砂川市",
+   "osm_count": 12179,
+   "osm_area_m2": 1435893.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01227",
+   "name": "歌志内市",
+   "osm_count": 2696,
+   "osm_area_m2": 262894.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01228",
+   "name": "深川市",
+   "osm_count": 13754,
+   "osm_area_m2": 1701370.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01229",
+   "name": "富良野市",
+   "osm_count": 17224,
+   "osm_area_m2": 2271371.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01230",
+   "name": "登別市",
+   "osm_count": 23725,
+   "osm_area_m2": 2622383.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01231",
+   "name": "恵庭市",
+   "osm_count": 42822,
+   "osm_area_m2": 4712620.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01233",
+   "name": "伊達市",
+   "osm_count": 23354,
+   "osm_area_m2": 3196851.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01234",
+   "name": "北広島市",
+   "osm_count": 22320,
+   "osm_area_m2": 3742398.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01235",
+   "name": "石狩市",
+   "osm_count": 32519,
+   "osm_area_m2": 4605342.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01236",
+   "name": "北斗市",
+   "osm_count": 31547,
+   "osm_area_m2": 4420242.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01303",
+   "name": "当別町",
+   "osm_count": 14044,
+   "osm_area_m2": 1512474.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01304",
+   "name": "新篠津村",
+   "osm_count": 3887,
+   "osm_area_m2": 587244.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01331",
+   "name": "松前町",
+   "osm_count": 7987,
+   "osm_area_m2": 789531.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01332",
+   "name": "福島町",
+   "osm_count": 4784,
+   "osm_area_m2": 461010.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01333",
+   "name": "知内町",
+   "osm_count": 6135,
+   "osm_area_m2": 863194.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01334",
+   "name": "木古内町",
+   "osm_count": 4849,
+   "osm_area_m2": 570433.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01337",
+   "name": "七飯町",
+   "osm_count": 20948,
+   "osm_area_m2": 2813474.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01343",
+   "name": "鹿部町",
+   "osm_count": 3323,
+   "osm_area_m2": 484040.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01345",
+   "name": "森町",
+   "osm_count": 13065,
+   "osm_area_m2": 2120143.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01346",
+   "name": "八雲町",
+   "osm_count": 12822,
+   "osm_area_m2": 1727592.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01347",
+   "name": "長万部町",
+   "osm_count": 6382,
+   "osm_area_m2": 739496.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01361",
+   "name": "江差町",
+   "osm_count": 5047,
+   "osm_area_m2": 754928.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01362",
+   "name": "上ノ国町",
+   "osm_count": 4201,
+   "osm_area_m2": 540434.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01363",
+   "name": "厚沢部町",
+   "osm_count": 4423,
+   "osm_area_m2": 751755.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01364",
+   "name": "乙部町",
+   "osm_count": 3423,
+   "osm_area_m2": 386131.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01367",
+   "name": "奥尻町",
+   "osm_count": 1850,
+   "osm_area_m2": 319786.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01370",
+   "name": "今金町",
+   "osm_count": 6018,
+   "osm_area_m2": 821143.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01371",
+   "name": "せたな町",
+   "osm_count": 10408,
+   "osm_area_m2": 1306442.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01391",
+   "name": "島牧村",
+   "osm_count": 1823,
+   "osm_area_m2": 184512.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01392",
+   "name": "寿都町",
+   "osm_count": 2100,
+   "osm_area_m2": 308786.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01393",
+   "name": "黒松内町",
+   "osm_count": 2334,
+   "osm_area_m2": 354844.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01394",
+   "name": "蘭越町",
+   "osm_count": 5331,
+   "osm_area_m2": 670389.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01395",
+   "name": "ニセコ町",
+   "osm_count": 4105,
+   "osm_area_m2": 598784.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01396",
+   "name": "真狩村",
+   "osm_count": 2283,
+   "osm_area_m2": 357895.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01397",
+   "name": "留寿都村",
+   "osm_count": 1714,
+   "osm_area_m2": 313871.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01398",
+   "name": "喜茂別町",
+   "osm_count": 1926,
+   "osm_area_m2": 282647.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01399",
+   "name": "京極町",
+   "osm_count": 2343,
+   "osm_area_m2": 389348.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01400",
+   "name": "倶知安町",
+   "osm_count": 9779,
+   "osm_area_m2": 1399837.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01401",
+   "name": "共和町",
+   "osm_count": 5699,
+   "osm_area_m2": 861481.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01402",
+   "name": "岩内町",
+   "osm_count": 9556,
+   "osm_area_m2": 970252.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01403",
+   "name": "泊村",
+   "osm_count": 1728,
+   "osm_area_m2": 240555.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01404",
+   "name": "神恵内村",
+   "osm_count": 972,
+   "osm_area_m2": 96066.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01405",
+   "name": "積丹町",
+   "osm_count": 2673,
+   "osm_area_m2": 293523.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01406",
+   "name": "古平町",
+   "osm_count": 2535,
+   "osm_area_m2": 292339.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01407",
+   "name": "仁木町",
+   "osm_count": 3776,
+   "osm_area_m2": 448772.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01408",
+   "name": "余市町",
+   "osm_count": 15772,
+   "osm_area_m2": 1768739.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01409",
+   "name": "赤井川村",
+   "osm_count": 1392,
+   "osm_area_m2": 363457.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01423",
+   "name": "南幌町",
+   "osm_count": 6925,
+   "osm_area_m2": 846700.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01424",
+   "name": "奈井江町",
+   "osm_count": 5261,
+   "osm_area_m2": 751397.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01425",
+   "name": "上砂川町",
+   "osm_count": 2536,
+   "osm_area_m2": 292642.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01427",
+   "name": "由仁町",
+   "osm_count": 7393,
+   "osm_area_m2": 986461.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01428",
+   "name": "長沼町",
+   "osm_count": 13861,
+   "osm_area_m2": 1751125.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01429",
+   "name": "栗山町",
+   "osm_count": 13074,
+   "osm_area_m2": 1620884.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01430",
+   "name": "月形町",
+   "osm_count": 5126,
+   "osm_area_m2": 916274.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01431",
+   "name": "浦臼町",
+   "osm_count": 3334,
+   "osm_area_m2": 482569.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01432",
+   "name": "新十津川町",
+   "osm_count": 7257,
+   "osm_area_m2": 842411.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01433",
+   "name": "妹背牛町",
+   "osm_count": 3102,
+   "osm_area_m2": 406491.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01434",
+   "name": "秩父別町",
+   "osm_count": 1815,
+   "osm_area_m2": 256472.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01436",
+   "name": "雨竜町",
+   "osm_count": 3120,
+   "osm_area_m2": 392956.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01437",
+   "name": "北竜町",
+   "osm_count": 1862,
+   "osm_area_m2": 242660.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "01438",
+   "name": "沼田町",
+   "osm_count": 3127,
+   "osm_area_m2": 432586.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "12233",
+   "name": "富里市",
+   "osm_count": 7292,
+   "osm_area_m2": 1207479.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12234",
+   "name": "南房総市",
+   "osm_count": 48048,
+   "osm_area_m2": 5578511.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12235",
+   "name": "匝瑳市",
+   "osm_count": 9787,
+   "osm_area_m2": 1418175.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12236",
+   "name": "香取市",
+   "osm_count": 14460,
+   "osm_area_m2": 2088291.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12237",
+   "name": "山武市",
+   "osm_count": 3960,
+   "osm_area_m2": 910889.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12238",
+   "name": "いすみ市",
+   "osm_count": 1371,
+   "osm_area_m2": 311589.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12239",
+   "name": "大網白里市",
+   "osm_count": 7906,
+   "osm_area_m2": 925400.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12322",
+   "name": "酒々井町",
+   "osm_count": 1111,
+   "osm_area_m2": 330800.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12329",
+   "name": "栄町",
+   "osm_count": 492,
+   "osm_area_m2": 134769.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12342",
+   "name": "神崎町",
+   "osm_count": 4586,
+   "osm_area_m2": 554899.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12347",
+   "name": "多古町",
+   "osm_count": 2348,
+   "osm_area_m2": 601956.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12349",
+   "name": "東庄町",
+   "osm_count": 5571,
+   "osm_area_m2": 600270.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12403",
+   "name": "九十九里町",
+   "osm_count": 988,
+   "osm_area_m2": 184168.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12409",
+   "name": "芝山町",
+   "osm_count": 1705,
+   "osm_area_m2": 737521.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12410",
+   "name": "横芝光町",
+   "osm_count": 6334,
+   "osm_area_m2": 878535.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12421",
+   "name": "一宮町",
+   "osm_count": 107,
+   "osm_area_m2": 13711.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12422",
+   "name": "睦沢町",
+   "osm_count": 40,
+   "osm_area_m2": 30816.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12423",
+   "name": "長生村",
+   "osm_count": 669,
+   "osm_area_m2": 102415.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12424",
+   "name": "白子町",
+   "osm_count": 64,
+   "osm_area_m2": 14898.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12426",
+   "name": "長柄町",
+   "osm_count": 6789,
+   "osm_area_m2": 929423.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12427",
+   "name": "長南町",
+   "osm_count": 691,
+   "osm_area_m2": 111945.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12441",
+   "name": "大多喜町",
+   "osm_count": 515,
+   "osm_area_m2": 112605.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12443",
+   "name": "御宿町",
+   "osm_count": 76,
+   "osm_area_m2": 35836.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "12463",
+   "name": "鋸南町",
+   "osm_count": 7858,
+   "osm_area_m2": 890591.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13101",
+   "name": "千代田区",
+   "osm_count": 11868,
+   "osm_area_m2": 3348376.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13102",
+   "name": "中央区",
+   "osm_count": 15662,
+   "osm_area_m2": 2996886.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13103",
+   "name": "港区",
+   "osm_count": 26985,
+   "osm_area_m2": 6587887.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13104",
+   "name": "新宿区",
+   "osm_count": 53114,
+   "osm_area_m2": 7060893.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13105",
+   "name": "文京区",
+   "osm_count": 37201,
+   "osm_area_m2": 4377905.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13106",
+   "name": "台東区",
+   "osm_count": 39903,
+   "osm_area_m2": 3716742.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13107",
+   "name": "墨田区",
+   "osm_count": 49964,
+   "osm_area_m2": 4930865.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13108",
+   "name": "江東区",
+   "osm_count": 60944,
+   "osm_area_m2": 12697211.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13109",
+   "name": "品川区",
+   "osm_count": 60990,
+   "osm_area_m2": 6873452.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13110",
+   "name": "目黒区",
+   "osm_count": 52853,
+   "osm_area_m2": 5711731.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13111",
+   "name": "大田区",
+   "osm_count": 147172,
+   "osm_area_m2": 15985036.3,
+   "updated": "2026-12-29"
+  },
+  {
    "code": "13112",
    "name": "世田谷区",
    "osm_count": 182783,
    "osm_area_m2": 20036846.1,
    "updated": "2026-12-29"
+  },
+  {
+   "code": "13113",
+   "name": "渋谷区",
+   "osm_count": 38681,
+   "osm_area_m2": 5723335.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13114",
+   "name": "中野区",
+   "osm_count": 69701,
+   "osm_area_m2": 6801680.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13115",
+   "name": "杉並区",
+   "osm_count": 130961,
+   "osm_area_m2": 12130335.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13116",
+   "name": "豊島区",
+   "osm_count": 52976,
+   "osm_area_m2": 5518868.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13117",
+   "name": "北区",
+   "osm_count": 63996,
+   "osm_area_m2": 5854890.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13118",
+   "name": "荒川区",
+   "osm_count": 29320,
+   "osm_area_m2": 2743256.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13119",
+   "name": "板橋区",
+   "osm_count": 41101,
+   "osm_area_m2": 5831278.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13120",
+   "name": "練馬区",
+   "osm_count": 174517,
+   "osm_area_m2": 17663482.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13121",
+   "name": "足立区",
+   "osm_count": 168941,
+   "osm_area_m2": 14939427.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13122",
+   "name": "葛飾区",
+   "osm_count": 118482,
+   "osm_area_m2": 9766233.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13123",
+   "name": "江戸川区",
+   "osm_count": 39142,
+   "osm_area_m2": 5448498.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13201",
+   "name": "八王子市",
+   "osm_count": 41721,
+   "osm_area_m2": 7853904.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13202",
+   "name": "立川市",
+   "osm_count": 5216,
+   "osm_area_m2": 1617701.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13203",
+   "name": "武蔵野市",
+   "osm_count": 32951,
+   "osm_area_m2": 4252969.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13204",
+   "name": "三鷹市",
+   "osm_count": 47444,
+   "osm_area_m2": 5521118.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13205",
+   "name": "青梅市",
+   "osm_count": 35790,
+   "osm_area_m2": 3729225.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13206",
+   "name": "府中市",
+   "osm_count": 23924,
+   "osm_area_m2": 4055166.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13207",
+   "name": "昭島市",
+   "osm_count": 15136,
+   "osm_area_m2": 2507655.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13208",
+   "name": "調布市",
+   "osm_count": 56029,
+   "osm_area_m2": 7288599.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "13209",
+   "name": "町田市",
+   "osm_count": 104933,
+   "osm_area_m2": 11133617.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13210",
+   "name": "小金井市",
+   "osm_count": 17287,
+   "osm_area_m2": 2163037.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13211",
+   "name": "小平市",
+   "osm_count": 54899,
+   "osm_area_m2": 5087278.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13212",
+   "name": "日野市",
+   "osm_count": 10306,
+   "osm_area_m2": 1989075.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13213",
+   "name": "東村山市",
+   "osm_count": 43952,
+   "osm_area_m2": 4691893.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13214",
+   "name": "国分寺市",
+   "osm_count": 17445,
+   "osm_area_m2": 2007948.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13215",
+   "name": "国立市",
+   "osm_count": 2565,
+   "osm_area_m2": 629849.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13218",
+   "name": "福生市",
+   "osm_count": 5167,
+   "osm_area_m2": 963051.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13219",
+   "name": "狛江市",
+   "osm_count": 18015,
+   "osm_area_m2": 1803870.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13220",
+   "name": "東大和市",
+   "osm_count": 569,
+   "osm_area_m2": 289428.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13221",
+   "name": "清瀬市",
+   "osm_count": 19320,
+   "osm_area_m2": 1966379.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13222",
+   "name": "東久留米市",
+   "osm_count": 36999,
+   "osm_area_m2": 4324968.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13223",
+   "name": "武蔵村山市",
+   "osm_count": 959,
+   "osm_area_m2": 500862.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13224",
+   "name": "多摩市",
+   "osm_count": 11239,
+   "osm_area_m2": 2613675.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13225",
+   "name": "稲城市",
+   "osm_count": 12209,
+   "osm_area_m2": 1764836.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13227",
+   "name": "羽村市",
+   "osm_count": 9593,
+   "osm_area_m2": 1549057.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13228",
+   "name": "あきる野市",
+   "osm_count": 5786,
+   "osm_area_m2": 845282.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13229",
+   "name": "西東京市",
+   "osm_count": 54236,
+   "osm_area_m2": 5737735.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13303",
+   "name": "瑞穂町",
+   "osm_count": 6168,
+   "osm_area_m2": 996220.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13305",
+   "name": "日の出町",
+   "osm_count": 377,
+   "osm_area_m2": 193123.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13307",
+   "name": "檜原村",
+   "osm_count": 4104,
+   "osm_area_m2": 304232.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13308",
+   "name": "奥多摩町",
+   "osm_count": 4916,
+   "osm_area_m2": 405611.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13361",
+   "name": "大島町",
+   "osm_count": 10961,
+   "osm_area_m2": 1098723.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13362",
+   "name": "利島村",
+   "osm_count": 536,
+   "osm_area_m2": 44804.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13363",
+   "name": "新島村",
+   "osm_count": 4297,
+   "osm_area_m2": 464141.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13364",
+   "name": "神津島村",
+   "osm_count": 1963,
+   "osm_area_m2": 187461.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13381",
+   "name": "三宅村",
+   "osm_count": 5092,
+   "osm_area_m2": 455804.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13382",
+   "name": "御蔵島村",
+   "osm_count": 417,
+   "osm_area_m2": 43881.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13401",
+   "name": "八丈町",
+   "osm_count": 7513,
+   "osm_area_m2": 995903.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "13402",
+   "name": "青ヶ島村",
+   "osm_count": 470,
+   "osm_area_m2": 36393.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14101",
+   "name": "横浜市鶴見区",
+   "osm_count": 54948,
+   "osm_area_m2": 7882695.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14102",
+   "name": "横浜市神奈川区",
+   "osm_count": 48431,
+   "osm_area_m2": 5292406.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14103",
+   "name": "横浜市西区",
+   "osm_count": 17711,
+   "osm_area_m2": 2367949.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14104",
+   "name": "横浜市中区",
+   "osm_count": 27157,
+   "osm_area_m2": 4615860.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14105",
+   "name": "横浜市南区",
+   "osm_count": 37073,
+   "osm_area_m2": 3213119.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14106",
+   "name": "横浜市保土ヶ谷区",
+   "osm_count": 47318,
+   "osm_area_m2": 4677430.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14107",
+   "name": "横浜市磯子区",
+   "osm_count": 29328,
+   "osm_area_m2": 3584733.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14108",
+   "name": "横浜市金沢区",
+   "osm_count": 44426,
+   "osm_area_m2": 6083202.0,
+   "updated": "2026-12-30"
   },
   {
    "code": "14109",
@@ -192,10 +1326,8172 @@
    "updated": "2026-12-29"
   },
   {
+   "code": "14110",
+   "name": "横浜市戸塚区",
+   "osm_count": 57381,
+   "osm_area_m2": 6598015.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14111",
+   "name": "横浜市港南区",
+   "osm_count": 30986,
+   "osm_area_m2": 3451181.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14112",
+   "name": "横浜市旭区",
+   "osm_count": 62580,
+   "osm_area_m2": 6028576.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14113",
+   "name": "横浜市緑区",
+   "osm_count": 34386,
+   "osm_area_m2": 3863454.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14114",
+   "name": "横浜市瀬谷区",
+   "osm_count": 33119,
+   "osm_area_m2": 3138933.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14115",
+   "name": "横浜市栄区",
+   "osm_count": 29759,
+   "osm_area_m2": 3142110.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14116",
+   "name": "横浜市泉区",
+   "osm_count": 42449,
+   "osm_area_m2": 4169837.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14117",
+   "name": "横浜市青葉区",
+   "osm_count": 62289,
+   "osm_area_m2": 7060879.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14118",
+   "name": "横浜市都筑区",
+   "osm_count": 37471,
+   "osm_area_m2": 5366613.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14131",
+   "name": "川崎市川崎区",
+   "osm_count": 44630,
+   "osm_area_m2": 8149950.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14132",
+   "name": "川崎市幸区",
+   "osm_count": 23544,
+   "osm_area_m2": 2585666.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14133",
+   "name": "川崎市中原区",
+   "osm_count": 35375,
+   "osm_area_m2": 4220881.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14134",
+   "name": "川崎市高津区",
+   "osm_count": 34314,
+   "osm_area_m2": 3955749.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14135",
+   "name": "川崎市多摩区",
+   "osm_count": 38095,
+   "osm_area_m2": 4117698.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14136",
+   "name": "川崎市宮前区",
+   "osm_count": 37349,
+   "osm_area_m2": 4199041.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14137",
+   "name": "川崎市麻生区",
+   "osm_count": 41199,
+   "osm_area_m2": 4222579.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14151",
+   "name": "相模原市緑区",
+   "osm_count": 46703,
+   "osm_area_m2": 5553377.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14152",
+   "name": "相模原市中央区",
+   "osm_count": 51262,
+   "osm_area_m2": 6971120.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14153",
+   "name": "相模原市南区",
+   "osm_count": 53893,
+   "osm_area_m2": 6161090.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14201",
+   "name": "横須賀市",
+   "osm_count": 63713,
+   "osm_area_m2": 8328617.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14203",
+   "name": "平塚市",
+   "osm_count": 31821,
+   "osm_area_m2": 4855027.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14204",
+   "name": "鎌倉市",
+   "osm_count": 56744,
+   "osm_area_m2": 6088469.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14205",
+   "name": "藤沢市",
+   "osm_count": 120702,
+   "osm_area_m2": 13510551.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14206",
+   "name": "小田原市",
+   "osm_count": 36679,
+   "osm_area_m2": 4525421.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14207",
+   "name": "茅ヶ崎市",
+   "osm_count": 78215,
+   "osm_area_m2": 7538179.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14208",
+   "name": "逗子市",
+   "osm_count": 21294,
+   "osm_area_m2": 2059779.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14210",
+   "name": "三浦市",
+   "osm_count": 22958,
+   "osm_area_m2": 2179267.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14211",
+   "name": "秦野市",
+   "osm_count": 8893,
+   "osm_area_m2": 2027893.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14212",
+   "name": "厚木市",
+   "osm_count": 106074,
+   "osm_area_m2": 13381479.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14213",
+   "name": "大和市",
+   "osm_count": 58227,
+   "osm_area_m2": 6215672.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14214",
+   "name": "伊勢原市",
+   "osm_count": 3793,
+   "osm_area_m2": 1345312.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14215",
+   "name": "海老名市",
+   "osm_count": 40123,
+   "osm_area_m2": 4929760.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14216",
+   "name": "座間市",
+   "osm_count": 37765,
+   "osm_area_m2": 4018800.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14217",
+   "name": "南足柄市",
+   "osm_count": 5110,
+   "osm_area_m2": 665577.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14218",
+   "name": "綾瀬市",
+   "osm_count": 31194,
+   "osm_area_m2": 3717141.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14301",
+   "name": "葉山町",
+   "osm_count": 15002,
+   "osm_area_m2": 1396712.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14321",
+   "name": "寒川町",
+   "osm_count": 19815,
+   "osm_area_m2": 2278572.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14341",
+   "name": "大磯町",
+   "osm_count": 771,
+   "osm_area_m2": 180618.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14342",
+   "name": "二宮町",
+   "osm_count": 1527,
+   "osm_area_m2": 160235.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14361",
+   "name": "中井町",
+   "osm_count": 584,
+   "osm_area_m2": 194301.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14362",
+   "name": "大井町",
+   "osm_count": 789,
+   "osm_area_m2": 178992.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14363",
+   "name": "松田町",
+   "osm_count": 215,
+   "osm_area_m2": 63119.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14364",
+   "name": "山北町",
+   "osm_count": 962,
+   "osm_area_m2": 196025.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14366",
+   "name": "開成町",
+   "osm_count": 315,
+   "osm_area_m2": 78237.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14382",
+   "name": "箱根町",
+   "osm_count": 13082,
+   "osm_area_m2": 2291497.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14383",
+   "name": "真鶴町",
+   "osm_count": 445,
+   "osm_area_m2": 61963.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14384",
+   "name": "湯河原町",
+   "osm_count": 2355,
+   "osm_area_m2": 325847.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14401",
+   "name": "愛川町",
+   "osm_count": 2927,
+   "osm_area_m2": 1155689.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "14402",
+   "name": "清川村",
+   "osm_count": 328,
+   "osm_area_m2": 58796.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15101",
+   "name": "新潟市北区",
+   "osm_count": 10381,
+   "osm_area_m2": 1822500.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15102",
+   "name": "新潟市東区",
+   "osm_count": 40419,
+   "osm_area_m2": 5501524.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15103",
+   "name": "新潟市中央区",
+   "osm_count": 60226,
+   "osm_area_m2": 7601782.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15104",
+   "name": "新潟市江南区",
+   "osm_count": 36875,
+   "osm_area_m2": 4502643.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15105",
+   "name": "新潟市秋葉区",
+   "osm_count": 1845,
+   "osm_area_m2": 558715.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15106",
+   "name": "新潟市南区",
+   "osm_count": 7000,
+   "osm_area_m2": 1203966.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15107",
+   "name": "新潟市西区",
+   "osm_count": 74470,
+   "osm_area_m2": 8508163.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15108",
+   "name": "新潟市西蒲区",
+   "osm_count": 26385,
+   "osm_area_m2": 3628706.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15202",
+   "name": "長岡市",
+   "osm_count": 23776,
+   "osm_area_m2": 4679932.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15204",
+   "name": "三条市",
+   "osm_count": 3927,
+   "osm_area_m2": 1374087.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15205",
+   "name": "柏崎市",
+   "osm_count": 8994,
+   "osm_area_m2": 1603940.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15206",
+   "name": "新発田市",
+   "osm_count": 8480,
+   "osm_area_m2": 1766365.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15208",
+   "name": "小千谷市",
+   "osm_count": 5936,
+   "osm_area_m2": 969361.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15209",
+   "name": "加茂市",
+   "osm_count": 15808,
+   "osm_area_m2": 1873343.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15210",
+   "name": "十日町市",
+   "osm_count": 8030,
+   "osm_area_m2": 1305160.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15211",
+   "name": "見附市",
+   "osm_count": 1752,
+   "osm_area_m2": 611384.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15212",
+   "name": "村上市",
+   "osm_count": 9181,
+   "osm_area_m2": 1583063.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15213",
+   "name": "燕市",
+   "osm_count": 5167,
+   "osm_area_m2": 975758.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15216",
+   "name": "糸魚川市",
+   "osm_count": 14398,
+   "osm_area_m2": 2029371.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15217",
+   "name": "妙高市",
+   "osm_count": 10855,
+   "osm_area_m2": 1741810.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15218",
+   "name": "五泉市",
+   "osm_count": 1144,
+   "osm_area_m2": 310901.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15222",
+   "name": "上越市",
+   "osm_count": 25164,
+   "osm_area_m2": 4351642.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15223",
+   "name": "阿賀野市",
+   "osm_count": 2789,
+   "osm_area_m2": 746966.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15224",
+   "name": "佐渡市",
+   "osm_count": 70775,
+   "osm_area_m2": 7871053.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15225",
+   "name": "魚沼市",
+   "osm_count": 7337,
+   "osm_area_m2": 1227894.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15226",
+   "name": "南魚沼市",
+   "osm_count": 29024,
+   "osm_area_m2": 4420871.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15227",
+   "name": "胎内市",
+   "osm_count": 5601,
+   "osm_area_m2": 1072394.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15307",
+   "name": "聖籠町",
+   "osm_count": 2229,
+   "osm_area_m2": 581632.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15342",
+   "name": "弥彦村",
+   "osm_count": 721,
+   "osm_area_m2": 94782.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15361",
+   "name": "田上町",
+   "osm_count": 8852,
+   "osm_area_m2": 932644.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15385",
+   "name": "阿賀町",
+   "osm_count": 2645,
+   "osm_area_m2": 454765.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15405",
+   "name": "出雲崎町",
+   "osm_count": 22,
+   "osm_area_m2": 16078.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15461",
+   "name": "湯沢町",
+   "osm_count": 3504,
+   "osm_area_m2": 672583.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15482",
+   "name": "津南町",
+   "osm_count": 1154,
+   "osm_area_m2": 321187.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15504",
+   "name": "刈羽村",
+   "osm_count": 588,
+   "osm_area_m2": 134584.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15581",
+   "name": "関川村",
+   "osm_count": 84,
+   "osm_area_m2": 66597.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "15586",
+   "name": "粟島浦村",
+   "osm_count": 653,
+   "osm_area_m2": 50530.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16201",
+   "name": "富山市",
+   "osm_count": 39586,
+   "osm_area_m2": 9625033.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16202",
+   "name": "高岡市",
+   "osm_count": 9509,
+   "osm_area_m2": 2613032.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16204",
+   "name": "魚津市",
+   "osm_count": 15130,
+   "osm_area_m2": 2810827.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16205",
+   "name": "氷見市",
+   "osm_count": 35581,
+   "osm_area_m2": 4991162.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16206",
+   "name": "滑川市",
+   "osm_count": 7009,
+   "osm_area_m2": 1750118.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16207",
+   "name": "黒部市",
+   "osm_count": 26768,
+   "osm_area_m2": 4814046.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16208",
+   "name": "砺波市",
+   "osm_count": 979,
+   "osm_area_m2": 517411.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16209",
+   "name": "小矢部市",
+   "osm_count": 507,
+   "osm_area_m2": 235897.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16210",
+   "name": "南砺市",
+   "osm_count": 3880,
+   "osm_area_m2": 938737.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16211",
+   "name": "射水市",
+   "osm_count": 48801,
+   "osm_area_m2": 8845228.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16321",
+   "name": "舟橋村",
+   "osm_count": 2132,
+   "osm_area_m2": 259255.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16322",
+   "name": "上市町",
+   "osm_count": 1708,
+   "osm_area_m2": 590827.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16323",
+   "name": "立山町",
+   "osm_count": 2144,
+   "osm_area_m2": 549159.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16342",
+   "name": "入善町",
+   "osm_count": 18460,
+   "osm_area_m2": 3068192.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "16343",
+   "name": "朝日町",
+   "osm_count": 9986,
+   "osm_area_m2": 1681216.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17201",
+   "name": "金沢市",
+   "osm_count": 42547,
+   "osm_area_m2": 8207427.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17202",
+   "name": "七尾市",
+   "osm_count": 42010,
+   "osm_area_m2": 5638659.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17203",
+   "name": "小松市",
+   "osm_count": 2446,
+   "osm_area_m2": 1500165.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17204",
+   "name": "輪島市",
+   "osm_count": 27773,
+   "osm_area_m2": 3117936.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17205",
+   "name": "珠洲市",
+   "osm_count": 19982,
+   "osm_area_m2": 2328175.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17206",
+   "name": "加賀市",
+   "osm_count": 27893,
+   "osm_area_m2": 4187701.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17207",
+   "name": "羽咋市",
+   "osm_count": 17997,
+   "osm_area_m2": 2629927.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17209",
+   "name": "かほく市",
+   "osm_count": 22968,
+   "osm_area_m2": 3304249.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17210",
+   "name": "白山市",
+   "osm_count": 5478,
+   "osm_area_m2": 3074234.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17211",
+   "name": "能美市",
+   "osm_count": 3920,
+   "osm_area_m2": 1574501.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17212",
+   "name": "野々市市",
+   "osm_count": 1822,
+   "osm_area_m2": 935882.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17324",
+   "name": "川北町",
+   "osm_count": 996,
+   "osm_area_m2": 338116.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17361",
+   "name": "津幡町",
+   "osm_count": 22490,
+   "osm_area_m2": 2779893.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17365",
+   "name": "内灘町",
+   "osm_count": 12134,
+   "osm_area_m2": 1377525.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17384",
+   "name": "志賀町",
+   "osm_count": 23007,
+   "osm_area_m2": 3228941.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17386",
+   "name": "宝達志水町",
+   "osm_count": 12453,
+   "osm_area_m2": 1841713.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17407",
+   "name": "中能登町",
+   "osm_count": 16391,
+   "osm_area_m2": 2430356.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17461",
+   "name": "穴水町",
+   "osm_count": 9864,
+   "osm_area_m2": 1238393.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "17463",
+   "name": "能登町",
+   "osm_count": 19283,
+   "osm_area_m2": 2337199.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18201",
+   "name": "福井市",
+   "osm_count": 9393,
+   "osm_area_m2": 3723090.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18202",
+   "name": "敦賀市",
+   "osm_count": 1799,
+   "osm_area_m2": 615078.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18204",
+   "name": "小浜市",
+   "osm_count": 29796,
+   "osm_area_m2": 3115610.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18205",
+   "name": "大野市",
+   "osm_count": 884,
+   "osm_area_m2": 530263.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18206",
+   "name": "勝山市",
+   "osm_count": 598,
+   "osm_area_m2": 464421.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18207",
+   "name": "鯖江市",
+   "osm_count": 48508,
+   "osm_area_m2": 5703643.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18208",
+   "name": "あわら市",
+   "osm_count": 31962,
+   "osm_area_m2": 2944910.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18209",
+   "name": "越前市",
+   "osm_count": 4297,
+   "osm_area_m2": 1258162.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18210",
+   "name": "坂井市",
+   "osm_count": 14287,
+   "osm_area_m2": 3362448.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18322",
+   "name": "永平寺町",
+   "osm_count": 6421,
+   "osm_area_m2": 933754.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18382",
+   "name": "池田町",
+   "osm_count": 1465,
+   "osm_area_m2": 250356.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18404",
+   "name": "南越前町",
+   "osm_count": 106,
+   "osm_area_m2": 48159.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18423",
+   "name": "越前町",
+   "osm_count": 125,
+   "osm_area_m2": 41844.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18442",
+   "name": "美浜町",
+   "osm_count": 9771,
+   "osm_area_m2": 1099736.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18481",
+   "name": "高浜町",
+   "osm_count": 14182,
+   "osm_area_m2": 1386479.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18483",
+   "name": "おおい町",
+   "osm_count": 12956,
+   "osm_area_m2": 1308519.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "18501",
+   "name": "若狭町",
+   "osm_count": 21829,
+   "osm_area_m2": 2240962.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19201",
+   "name": "甲府市",
+   "osm_count": 54777,
+   "osm_area_m2": 6589232.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19202",
+   "name": "富士吉田市",
+   "osm_count": 25378,
+   "osm_area_m2": 3302262.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19204",
+   "name": "都留市",
+   "osm_count": 18056,
+   "osm_area_m2": 2207086.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19205",
+   "name": "山梨市",
+   "osm_count": 1271,
+   "osm_area_m2": 339360.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19206",
+   "name": "大月市",
+   "osm_count": 20220,
+   "osm_area_m2": 2085534.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19207",
+   "name": "韮崎市",
+   "osm_count": 498,
+   "osm_area_m2": 255329.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19208",
+   "name": "南アルプス市",
+   "osm_count": 592,
+   "osm_area_m2": 363932.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19209",
+   "name": "北杜市",
+   "osm_count": 6738,
+   "osm_area_m2": 1347278.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19210",
+   "name": "甲斐市",
+   "osm_count": 764,
+   "osm_area_m2": 330139.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19211",
+   "name": "笛吹市",
+   "osm_count": 2612,
+   "osm_area_m2": 639473.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19212",
+   "name": "上野原市",
+   "osm_count": 6453,
+   "osm_area_m2": 816314.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19213",
+   "name": "甲州市",
+   "osm_count": 2268,
+   "osm_area_m2": 410125.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19214",
+   "name": "中央市",
+   "osm_count": 7286,
+   "osm_area_m2": 1243082.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19346",
+   "name": "市川三郷町",
+   "osm_count": 774,
+   "osm_area_m2": 188278.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19364",
+   "name": "早川町",
+   "osm_count": 959,
+   "osm_area_m2": 118878.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19365",
+   "name": "身延町",
+   "osm_count": 10031,
+   "osm_area_m2": 1113066.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19366",
+   "name": "南部町",
+   "osm_count": 2917,
+   "osm_area_m2": 575259.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19368",
+   "name": "富士川町",
+   "osm_count": 72,
+   "osm_area_m2": 69254.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19384",
+   "name": "昭和町",
+   "osm_count": 734,
+   "osm_area_m2": 353302.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19422",
+   "name": "道志村",
+   "osm_count": 1297,
+   "osm_area_m2": 168564.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19423",
+   "name": "西桂町",
+   "osm_count": 2627,
+   "osm_area_m2": 313972.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19424",
+   "name": "忍野村",
+   "osm_count": 4671,
+   "osm_area_m2": 1008764.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19425",
+   "name": "山中湖村",
+   "osm_count": 8874,
+   "osm_area_m2": 1475058.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19429",
+   "name": "鳴沢村",
+   "osm_count": 2817,
+   "osm_area_m2": 438261.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19430",
+   "name": "富士河口湖町",
+   "osm_count": 16180,
+   "osm_area_m2": 2434172.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19442",
+   "name": "小菅村",
+   "osm_count": 1214,
+   "osm_area_m2": 108773.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "19443",
+   "name": "丹波山村",
+   "osm_count": 574,
+   "osm_area_m2": 62626.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20201",
+   "name": "長野市",
+   "osm_count": 127166,
+   "osm_area_m2": 17362879.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20202",
+   "name": "松本市",
+   "osm_count": 7545,
+   "osm_area_m2": 2296749.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20203",
+   "name": "上田市",
+   "osm_count": 4119,
+   "osm_area_m2": 1575764.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20204",
+   "name": "岡谷市",
+   "osm_count": 38392,
+   "osm_area_m2": 6208172.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20205",
+   "name": "飯田市",
+   "osm_count": 28164,
+   "osm_area_m2": 4176989.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20206",
+   "name": "諏訪市",
+   "osm_count": 8464,
+   "osm_area_m2": 933356.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20207",
+   "name": "須坂市",
+   "osm_count": 15432,
+   "osm_area_m2": 2504246.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20208",
+   "name": "小諸市",
+   "osm_count": 1748,
+   "osm_area_m2": 393562.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20209",
+   "name": "伊那市",
+   "osm_count": 22672,
+   "osm_area_m2": 4856985.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20210",
+   "name": "駒ヶ根市",
+   "osm_count": 146,
+   "osm_area_m2": 143785.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20211",
+   "name": "中野市",
+   "osm_count": 27218,
+   "osm_area_m2": 4442621.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20212",
+   "name": "大町市",
+   "osm_count": 1304,
+   "osm_area_m2": 744837.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20213",
+   "name": "飯山市",
+   "osm_count": 20225,
+   "osm_area_m2": 2491169.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20214",
+   "name": "茅野市",
+   "osm_count": 69486,
+   "osm_area_m2": 7799844.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20215",
+   "name": "塩尻市",
+   "osm_count": 2489,
+   "osm_area_m2": 799445.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20217",
+   "name": "佐久市",
+   "osm_count": 87011,
+   "osm_area_m2": 9708159.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20218",
+   "name": "千曲市",
+   "osm_count": 36232,
+   "osm_area_m2": 4720394.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20219",
+   "name": "東御市",
+   "osm_count": 1094,
+   "osm_area_m2": 489787.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20220",
+   "name": "安曇野市",
+   "osm_count": 107116,
+   "osm_area_m2": 10599334.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20303",
+   "name": "小海町",
+   "osm_count": 132,
+   "osm_area_m2": 43499.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20304",
+   "name": "川上村",
+   "osm_count": 227,
+   "osm_area_m2": 57032.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20305",
+   "name": "南牧村",
+   "osm_count": 206,
+   "osm_area_m2": 97570.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20306",
+   "name": "南相木村",
+   "osm_count": 7,
+   "osm_area_m2": 3581.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20307",
+   "name": "北相木村",
+   "osm_count": 262,
+   "osm_area_m2": 49174.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20309",
+   "name": "佐久穂町",
+   "osm_count": 1143,
+   "osm_area_m2": 214980.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20321",
+   "name": "軽井沢町",
+   "osm_count": 665,
+   "osm_area_m2": 315239.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20323",
+   "name": "御代田町",
+   "osm_count": 490,
+   "osm_area_m2": 182262.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20324",
+   "name": "立科町",
+   "osm_count": 601,
+   "osm_area_m2": 130625.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20349",
+   "name": "青木村",
+   "osm_count": 25,
+   "osm_area_m2": 20778.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20350",
+   "name": "長和町",
+   "osm_count": 260,
+   "osm_area_m2": 88285.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20361",
+   "name": "下諏訪町",
+   "osm_count": 874,
+   "osm_area_m2": 174378.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20362",
+   "name": "富士見町",
+   "osm_count": 1213,
+   "osm_area_m2": 377956.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20363",
+   "name": "原村",
+   "osm_count": 3941,
+   "osm_area_m2": 575462.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20382",
+   "name": "辰野町",
+   "osm_count": 2605,
+   "osm_area_m2": 565589.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20383",
+   "name": "箕輪町",
+   "osm_count": 480,
+   "osm_area_m2": 242781.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20384",
+   "name": "飯島町",
+   "osm_count": 820,
+   "osm_area_m2": 462880.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20385",
+   "name": "南箕輪村",
+   "osm_count": 297,
+   "osm_area_m2": 124701.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20386",
+   "name": "中川村",
+   "osm_count": 58,
+   "osm_area_m2": 11844.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20388",
+   "name": "宮田村",
+   "osm_count": 191,
+   "osm_area_m2": 25918.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20402",
+   "name": "松川町",
+   "osm_count": 502,
+   "osm_area_m2": 132593.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20403",
+   "name": "高森町",
+   "osm_count": 8328,
+   "osm_area_m2": 1233283.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20404",
+   "name": "阿南町",
+   "osm_count": 949,
+   "osm_area_m2": 151717.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20407",
+   "name": "阿智村",
+   "osm_count": 4204,
+   "osm_area_m2": 605031.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20409",
+   "name": "平谷村",
+   "osm_count": 1151,
+   "osm_area_m2": 113021.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20410",
+   "name": "根羽村",
+   "osm_count": 960,
+   "osm_area_m2": 141685.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20411",
+   "name": "下條村",
+   "osm_count": 126,
+   "osm_area_m2": 59071.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20412",
+   "name": "売木村",
+   "osm_count": 518,
+   "osm_area_m2": 84545.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20413",
+   "name": "天龍村",
+   "osm_count": 225,
+   "osm_area_m2": 37237.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20414",
+   "name": "泰阜村",
+   "osm_count": 326,
+   "osm_area_m2": 60248.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20415",
+   "name": "喬木村",
+   "osm_count": 96,
+   "osm_area_m2": 26902.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20416",
+   "name": "豊丘村",
+   "osm_count": 188,
+   "osm_area_m2": 47171.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20417",
+   "name": "大鹿村",
+   "osm_count": 1440,
+   "osm_area_m2": 196116.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20422",
+   "name": "上松町",
+   "osm_count": 2418,
+   "osm_area_m2": 322984.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20423",
+   "name": "南木曽町",
+   "osm_count": 2240,
+   "osm_area_m2": 275978.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20425",
+   "name": "木祖村",
+   "osm_count": 277,
+   "osm_area_m2": 55578.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20429",
+   "name": "王滝村",
+   "osm_count": 1471,
+   "osm_area_m2": 166689.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20430",
+   "name": "大桑村",
+   "osm_count": 3244,
+   "osm_area_m2": 411396.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20432",
+   "name": "木曽町",
+   "osm_count": 4939,
+   "osm_area_m2": 704105.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20446",
+   "name": "麻績村",
+   "osm_count": 56,
+   "osm_area_m2": 14335.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20448",
+   "name": "生坂村",
+   "osm_count": 23,
+   "osm_area_m2": 23558.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20450",
+   "name": "山形村",
+   "osm_count": 4571,
+   "osm_area_m2": 763971.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20451",
+   "name": "朝日村",
+   "osm_count": 15,
+   "osm_area_m2": 14117.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20452",
+   "name": "筑北村",
+   "osm_count": 3966,
+   "osm_area_m2": 412519.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20481",
+   "name": "池田町",
+   "osm_count": 566,
+   "osm_area_m2": 125689.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20482",
+   "name": "松川村",
+   "osm_count": 4495,
+   "osm_area_m2": 606589.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20485",
+   "name": "白馬村",
+   "osm_count": 3605,
+   "osm_area_m2": 561194.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20486",
+   "name": "小谷村",
+   "osm_count": 513,
+   "osm_area_m2": 134449.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20521",
+   "name": "坂城町",
+   "osm_count": 11175,
+   "osm_area_m2": 1604004.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20541",
+   "name": "小布施町",
+   "osm_count": 8851,
+   "osm_area_m2": 1144139.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20543",
+   "name": "高山村",
+   "osm_count": 92,
+   "osm_area_m2": 99114.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20561",
+   "name": "山ノ内町",
+   "osm_count": 1091,
+   "osm_area_m2": 320575.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20562",
+   "name": "木島平村",
+   "osm_count": 176,
+   "osm_area_m2": 76789.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20563",
+   "name": "野沢温泉村",
+   "osm_count": 84,
+   "osm_area_m2": 33989.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20583",
+   "name": "信濃町",
+   "osm_count": 287,
+   "osm_area_m2": 97098.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20588",
+   "name": "小川村",
+   "osm_count": 2358,
+   "osm_area_m2": 393557.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20590",
+   "name": "飯綱町",
+   "osm_count": 129,
+   "osm_area_m2": 65196.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "20602",
+   "name": "栄村",
+   "osm_count": 314,
+   "osm_area_m2": 60050.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21201",
+   "name": "岐阜市",
+   "osm_count": 254993,
+   "osm_area_m2": 24173630.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21202",
+   "name": "大垣市",
+   "osm_count": 101392,
+   "osm_area_m2": 11226147.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21203",
+   "name": "高山市",
+   "osm_count": 4508,
+   "osm_area_m2": 1147771.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21204",
+   "name": "多治見市",
+   "osm_count": 14383,
+   "osm_area_m2": 2359427.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21205",
+   "name": "関市",
+   "osm_count": 1759,
+   "osm_area_m2": 664386.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21206",
+   "name": "中津川市",
+   "osm_count": 2900,
+   "osm_area_m2": 773975.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21207",
+   "name": "美濃市",
+   "osm_count": 444,
+   "osm_area_m2": 144486.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21208",
+   "name": "瑞浪市",
+   "osm_count": 1600,
+   "osm_area_m2": 434046.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21209",
+   "name": "羽島市",
+   "osm_count": 3201,
+   "osm_area_m2": 775670.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21210",
+   "name": "恵那市",
+   "osm_count": 5387,
+   "osm_area_m2": 817589.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21211",
+   "name": "美濃加茂市",
+   "osm_count": 62935,
+   "osm_area_m2": 4951298.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21212",
+   "name": "土岐市",
+   "osm_count": 1067,
+   "osm_area_m2": 365890.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21213",
+   "name": "各務原市",
+   "osm_count": 1812,
+   "osm_area_m2": 812483.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21214",
+   "name": "可児市",
+   "osm_count": 728,
+   "osm_area_m2": 755387.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21215",
+   "name": "山県市",
+   "osm_count": 584,
+   "osm_area_m2": 98739.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21216",
+   "name": "瑞穂市",
+   "osm_count": 528,
+   "osm_area_m2": 236649.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21217",
+   "name": "飛驒市",
+   "osm_count": 298,
+   "osm_area_m2": 176263.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21218",
+   "name": "本巣市",
+   "osm_count": 7043,
+   "osm_area_m2": 1095734.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21219",
+   "name": "郡上市",
+   "osm_count": 3727,
+   "osm_area_m2": 727297.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21220",
+   "name": "下呂市",
+   "osm_count": 3169,
+   "osm_area_m2": 493676.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21221",
+   "name": "海津市",
+   "osm_count": 16850,
+   "osm_area_m2": 2433709.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21302",
+   "name": "岐南町",
+   "osm_count": 895,
+   "osm_area_m2": 119426.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21303",
+   "name": "笠松町",
+   "osm_count": 897,
+   "osm_area_m2": 108592.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21341",
+   "name": "養老町",
+   "osm_count": 153,
+   "osm_area_m2": 107988.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21361",
+   "name": "垂井町",
+   "osm_count": 426,
+   "osm_area_m2": 189714.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21362",
+   "name": "関ケ原町",
+   "osm_count": 525,
+   "osm_area_m2": 232628.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21381",
+   "name": "神戸町",
+   "osm_count": 3820,
+   "osm_area_m2": 728428.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21382",
+   "name": "輪之内町",
+   "osm_count": 940,
+   "osm_area_m2": 280278.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21383",
+   "name": "安八町",
+   "osm_count": 2966,
+   "osm_area_m2": 661208.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21401",
+   "name": "揖斐川町",
+   "osm_count": 1685,
+   "osm_area_m2": 262070.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21403",
+   "name": "大野町",
+   "osm_count": 166,
+   "osm_area_m2": 74994.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21404",
+   "name": "池田町",
+   "osm_count": 202,
+   "osm_area_m2": 123885.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21421",
+   "name": "北方町",
+   "osm_count": 1679,
+   "osm_area_m2": 235646.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21501",
+   "name": "坂祝町",
+   "osm_count": 508,
+   "osm_area_m2": 122593.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21502",
+   "name": "富加町",
+   "osm_count": 240,
+   "osm_area_m2": 30798.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21503",
+   "name": "川辺町",
+   "osm_count": 347,
+   "osm_area_m2": 51153.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21504",
+   "name": "七宗町",
+   "osm_count": 2005,
+   "osm_area_m2": 183618.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21505",
+   "name": "八百津町",
+   "osm_count": 4959,
+   "osm_area_m2": 413092.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21506",
+   "name": "白川町",
+   "osm_count": 1461,
+   "osm_area_m2": 233991.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21507",
+   "name": "東白川村",
+   "osm_count": 21,
+   "osm_area_m2": 3577.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21521",
+   "name": "御嵩町",
+   "osm_count": 960,
+   "osm_area_m2": 175352.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "21604",
+   "name": "白川村",
+   "osm_count": 1024,
+   "osm_area_m2": 149873.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22101",
+   "name": "静岡市葵区",
+   "osm_count": 115517,
+   "osm_area_m2": 10405287.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22102",
+   "name": "静岡市駿河区",
+   "osm_count": 89131,
+   "osm_area_m2": 8998513.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22103",
+   "name": "静岡市清水区",
+   "osm_count": 151436,
+   "osm_area_m2": 14037526.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22138",
+   "name": "浜松市中央区",
+   "osm_count": 199393,
+   "osm_area_m2": 27011554.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22139",
+   "name": "浜松市浜名区",
+   "osm_count": 59270,
+   "osm_area_m2": 8748463.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22140",
+   "name": "浜松市天竜区",
+   "osm_count": 17167,
+   "osm_area_m2": 2316539.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22203",
+   "name": "沼津市",
+   "osm_count": 83011,
+   "osm_area_m2": 9504385.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22205",
+   "name": "熱海市",
+   "osm_count": 14933,
+   "osm_area_m2": 1845713.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22206",
+   "name": "三島市",
+   "osm_count": 51600,
+   "osm_area_m2": 5025721.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22207",
+   "name": "富士宮市",
+   "osm_count": 59699,
+   "osm_area_m2": 8710997.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22208",
+   "name": "伊東市",
+   "osm_count": 39104,
+   "osm_area_m2": 4226994.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22209",
+   "name": "島田市",
+   "osm_count": 44241,
+   "osm_area_m2": 5820233.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22210",
+   "name": "富士市",
+   "osm_count": 100593,
+   "osm_area_m2": 15193989.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22211",
+   "name": "磐田市",
+   "osm_count": 72686,
+   "osm_area_m2": 11191863.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22212",
+   "name": "焼津市",
+   "osm_count": 54532,
+   "osm_area_m2": 8030160.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22213",
+   "name": "掛川市",
+   "osm_count": 65307,
+   "osm_area_m2": 10459113.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22214",
+   "name": "藤枝市",
+   "osm_count": 54098,
+   "osm_area_m2": 7017024.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22215",
+   "name": "御殿場市",
+   "osm_count": 28574,
+   "osm_area_m2": 4978252.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22216",
+   "name": "袋井市",
+   "osm_count": 38228,
+   "osm_area_m2": 6340803.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22219",
+   "name": "下田市",
+   "osm_count": 13676,
+   "osm_area_m2": 1362667.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22220",
+   "name": "裾野市",
+   "osm_count": 22228,
+   "osm_area_m2": 3317466.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22221",
+   "name": "湖西市",
+   "osm_count": 22893,
+   "osm_area_m2": 4126280.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22222",
+   "name": "伊豆市",
+   "osm_count": 26650,
+   "osm_area_m2": 2671181.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22223",
+   "name": "御前崎市",
+   "osm_count": 22148,
+   "osm_area_m2": 3659907.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22224",
+   "name": "菊川市",
+   "osm_count": 23668,
+   "osm_area_m2": 4043287.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22225",
+   "name": "伊豆の国市",
+   "osm_count": 30453,
+   "osm_area_m2": 3630003.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22226",
+   "name": "牧之原市",
+   "osm_count": 27505,
+   "osm_area_m2": 4489179.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22301",
+   "name": "東伊豆町",
+   "osm_count": 6287,
+   "osm_area_m2": 774158.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22302",
+   "name": "河津町",
+   "osm_count": 5569,
+   "osm_area_m2": 593548.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22304",
+   "name": "南伊豆町",
+   "osm_count": 5369,
+   "osm_area_m2": 600185.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22305",
+   "name": "松崎町",
+   "osm_count": 4606,
+   "osm_area_m2": 512420.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22306",
+   "name": "西伊豆町",
+   "osm_count": 5166,
+   "osm_area_m2": 505641.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22325",
+   "name": "函南町",
+   "osm_count": 19860,
+   "osm_area_m2": 2194720.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22341",
+   "name": "清水町",
+   "osm_count": 11646,
+   "osm_area_m2": 1472797.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22342",
+   "name": "長泉町",
+   "osm_count": 13202,
+   "osm_area_m2": 1990608.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22344",
+   "name": "小山町",
+   "osm_count": 8448,
+   "osm_area_m2": 1584226.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22424",
+   "name": "吉田町",
+   "osm_count": 12456,
+   "osm_area_m2": 2194683.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22429",
+   "name": "川根本町",
+   "osm_count": 7522,
+   "osm_area_m2": 841114.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "22461",
+   "name": "森町",
+   "osm_count": 11193,
+   "osm_area_m2": 1645546.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23101",
+   "name": "名古屋市千種区",
+   "osm_count": 39656,
+   "osm_area_m2": 5125896.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23102",
+   "name": "名古屋市東区",
+   "osm_count": 16323,
+   "osm_area_m2": 2496422.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23103",
+   "name": "名古屋市北区",
+   "osm_count": 48254,
+   "osm_area_m2": 5056087.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23104",
+   "name": "名古屋市西区",
+   "osm_count": 50803,
+   "osm_area_m2": 5387427.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23105",
+   "name": "名古屋市中村区",
+   "osm_count": 51431,
+   "osm_area_m2": 4795271.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23106",
+   "name": "名古屋市中区",
+   "osm_count": 16616,
+   "osm_area_m2": 2817518.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23107",
+   "name": "名古屋市昭和区",
+   "osm_count": 29983,
+   "osm_area_m2": 3722944.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23108",
+   "name": "名古屋市瑞穂区",
+   "osm_count": 34590,
+   "osm_area_m2": 3902975.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23109",
+   "name": "名古屋市熱田区",
+   "osm_count": 19714,
+   "osm_area_m2": 2393190.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23110",
+   "name": "名古屋市中川区",
+   "osm_count": 84800,
+   "osm_area_m2": 7984699.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23111",
+   "name": "名古屋市港区",
+   "osm_count": 58555,
+   "osm_area_m2": 9079364.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23112",
+   "name": "名古屋市南区",
+   "osm_count": 49774,
+   "osm_area_m2": 6105517.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23113",
+   "name": "尾張旭市守山区",
+   "osm_count": 63076,
+   "osm_area_m2": 7007419.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23114",
+   "name": "名古屋市緑区",
+   "osm_count": 84960,
+   "osm_area_m2": 9591682.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23115",
+   "name": "名古屋市名東区",
+   "osm_count": 41251,
+   "osm_area_m2": 5179974.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23116",
+   "name": "名古屋市天白区",
+   "osm_count": 44102,
+   "osm_area_m2": 5165430.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23201",
+   "name": "豊橋市",
+   "osm_count": 48608,
+   "osm_area_m2": 7472356.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23202",
+   "name": "岡崎市",
+   "osm_count": 104543,
+   "osm_area_m2": 12456125.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23203",
+   "name": "一宮市",
+   "osm_count": 30036,
+   "osm_area_m2": 4034574.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23204",
+   "name": "瀬戸市",
+   "osm_count": 5249,
+   "osm_area_m2": 1088839.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23205",
+   "name": "半田市",
+   "osm_count": 43988,
+   "osm_area_m2": 7188049.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23206",
+   "name": "春日井市",
+   "osm_count": 182842,
+   "osm_area_m2": 14939156.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23207",
+   "name": "豊川市",
+   "osm_count": 51297,
+   "osm_area_m2": 9244168.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23208",
+   "name": "津島市",
+   "osm_count": 36990,
+   "osm_area_m2": 3766043.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23209",
+   "name": "碧南市",
+   "osm_count": 1164,
+   "osm_area_m2": 222056.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23210",
+   "name": "刈谷市",
+   "osm_count": 43085,
+   "osm_area_m2": 6425744.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23211",
+   "name": "豊田市",
+   "osm_count": 32469,
+   "osm_area_m2": 9372974.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23212",
+   "name": "安城市",
+   "osm_count": 43959,
+   "osm_area_m2": 7429971.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23213",
+   "name": "西尾市",
+   "osm_count": 12163,
+   "osm_area_m2": 2387298.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23214",
+   "name": "蒲郡市",
+   "osm_count": 2702,
+   "osm_area_m2": 908634.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23215",
+   "name": "犬山市",
+   "osm_count": 4786,
+   "osm_area_m2": 1456158.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23216",
+   "name": "常滑市",
+   "osm_count": 1260,
+   "osm_area_m2": 987078.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23217",
+   "name": "江南市",
+   "osm_count": 16864,
+   "osm_area_m2": 1733913.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23219",
+   "name": "小牧市",
+   "osm_count": 79482,
+   "osm_area_m2": 10465747.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23220",
+   "name": "稲沢市",
+   "osm_count": 121552,
+   "osm_area_m2": 10341432.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23221",
+   "name": "新城市",
+   "osm_count": 1790,
+   "osm_area_m2": 657946.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23222",
+   "name": "東海市",
+   "osm_count": 526,
+   "osm_area_m2": 1543920.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23223",
+   "name": "大府市",
+   "osm_count": 1961,
+   "osm_area_m2": 1048114.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23224",
+   "name": "知多市",
+   "osm_count": 444,
+   "osm_area_m2": 217557.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23225",
+   "name": "知立市",
+   "osm_count": 2961,
+   "osm_area_m2": 655670.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23226",
+   "name": "尾張旭市",
+   "osm_count": 725,
+   "osm_area_m2": 203179.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23227",
+   "name": "高浜市",
+   "osm_count": 1544,
+   "osm_area_m2": 316310.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23228",
+   "name": "岩倉市",
+   "osm_count": 25310,
+   "osm_area_m2": 2243668.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23229",
+   "name": "豊明市",
+   "osm_count": 38921,
+   "osm_area_m2": 3465991.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23230",
+   "name": "日進市",
+   "osm_count": 2379,
+   "osm_area_m2": 657381.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23231",
+   "name": "田原市",
+   "osm_count": 6074,
+   "osm_area_m2": 2256809.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23232",
+   "name": "愛西市",
+   "osm_count": 56147,
+   "osm_area_m2": 5901657.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23233",
+   "name": "清須市",
+   "osm_count": 43608,
+   "osm_area_m2": 3861795.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23234",
+   "name": "北名古屋市",
+   "osm_count": 50454,
+   "osm_area_m2": 4314022.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23235",
+   "name": "弥富市",
+   "osm_count": 30433,
+   "osm_area_m2": 4624885.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23236",
+   "name": "みよし市",
+   "osm_count": 966,
+   "osm_area_m2": 1421743.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23237",
+   "name": "あま市",
+   "osm_count": 56985,
+   "osm_area_m2": 4738863.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23238",
+   "name": "長久手市",
+   "osm_count": 870,
+   "osm_area_m2": 522380.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23302",
+   "name": "東郷町",
+   "osm_count": 3247,
+   "osm_area_m2": 612460.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23342",
+   "name": "豊山町",
+   "osm_count": 8697,
+   "osm_area_m2": 1139971.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23361",
+   "name": "大口町",
+   "osm_count": 4826,
+   "osm_area_m2": 1448712.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23362",
+   "name": "扶桑町",
+   "osm_count": 2463,
+   "osm_area_m2": 409420.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23424",
+   "name": "大治町",
+   "osm_count": 19792,
+   "osm_area_m2": 1485892.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23425",
+   "name": "蟹江町",
+   "osm_count": 19253,
+   "osm_area_m2": 1908046.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23427",
+   "name": "飛島村",
+   "osm_count": 6483,
+   "osm_area_m2": 2644474.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23441",
+   "name": "阿久比町",
+   "osm_count": 175,
+   "osm_area_m2": 175791.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23442",
+   "name": "東浦町",
+   "osm_count": 296,
+   "osm_area_m2": 585071.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23445",
+   "name": "南知多町",
+   "osm_count": 1024,
+   "osm_area_m2": 299489.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23446",
+   "name": "美浜町",
+   "osm_count": 992,
+   "osm_area_m2": 455741.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23447",
+   "name": "武豊町",
+   "osm_count": 2454,
+   "osm_area_m2": 761284.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23501",
+   "name": "幸田町",
+   "osm_count": 2085,
+   "osm_area_m2": 656805.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23561",
+   "name": "設楽町",
+   "osm_count": 6862,
+   "osm_area_m2": 758399.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23562",
+   "name": "東栄町",
+   "osm_count": 4471,
+   "osm_area_m2": 425939.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "23563",
+   "name": "豊根村",
+   "osm_count": 1691,
+   "osm_area_m2": 211990.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24201",
+   "name": "津市",
+   "osm_count": 22276,
+   "osm_area_m2": 4685922.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24202",
+   "name": "四日市市",
+   "osm_count": 220919,
+   "osm_area_m2": 23446531.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24203",
+   "name": "伊勢市",
+   "osm_count": 108559,
+   "osm_area_m2": 9742035.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24204",
+   "name": "松阪市",
+   "osm_count": 15265,
+   "osm_area_m2": 2177324.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24205",
+   "name": "桑名市",
+   "osm_count": 25992,
+   "osm_area_m2": 3580677.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24207",
+   "name": "鈴鹿市",
+   "osm_count": 8326,
+   "osm_area_m2": 2956138.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24208",
+   "name": "名張市",
+   "osm_count": 36179,
+   "osm_area_m2": 4654779.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24209",
+   "name": "尾鷲市",
+   "osm_count": 676,
+   "osm_area_m2": 179268.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24210",
+   "name": "亀山市",
+   "osm_count": 1390,
+   "osm_area_m2": 873713.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24211",
+   "name": "鳥羽市",
+   "osm_count": 2156,
+   "osm_area_m2": 389668.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24212",
+   "name": "熊野市",
+   "osm_count": 29753,
+   "osm_area_m2": 2298436.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24214",
+   "name": "いなべ市",
+   "osm_count": 854,
+   "osm_area_m2": 738794.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24215",
+   "name": "志摩市",
+   "osm_count": 5648,
+   "osm_area_m2": 982908.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24216",
+   "name": "伊賀市",
+   "osm_count": 8183,
+   "osm_area_m2": 1662260.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24303",
+   "name": "木曽岬町",
+   "osm_count": 6171,
+   "osm_area_m2": 1092389.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24324",
+   "name": "東員町",
+   "osm_count": 4837,
+   "osm_area_m2": 440379.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24341",
+   "name": "菰野町",
+   "osm_count": 380,
+   "osm_area_m2": 137617.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24343",
+   "name": "朝日町",
+   "osm_count": 106,
+   "osm_area_m2": 133826.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24344",
+   "name": "川越町",
+   "osm_count": 547,
+   "osm_area_m2": 113743.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24441",
+   "name": "多気町",
+   "osm_count": 220,
+   "osm_area_m2": 249340.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24442",
+   "name": "明和町",
+   "osm_count": 947,
+   "osm_area_m2": 496517.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24443",
+   "name": "大台町",
+   "osm_count": 70,
+   "osm_area_m2": 38219.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24461",
+   "name": "玉城町",
+   "osm_count": 528,
+   "osm_area_m2": 269028.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24470",
+   "name": "度会町",
+   "osm_count": 78,
+   "osm_area_m2": 23951.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24471",
+   "name": "大紀町",
+   "osm_count": 78,
+   "osm_area_m2": 35233.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24472",
+   "name": "南伊勢町",
+   "osm_count": 127,
+   "osm_area_m2": 21477.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24543",
+   "name": "紀北町",
+   "osm_count": 250,
+   "osm_area_m2": 62938.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24561",
+   "name": "御浜町",
+   "osm_count": 24,
+   "osm_area_m2": 17528.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "24562",
+   "name": "紀宝町",
+   "osm_count": 188,
+   "osm_area_m2": 39963.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25201",
+   "name": "大津市",
+   "osm_count": 61249,
+   "osm_area_m2": 6485126.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25202",
+   "name": "彦根市",
+   "osm_count": 13115,
+   "osm_area_m2": 2292787.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25203",
+   "name": "長浜市",
+   "osm_count": 29968,
+   "osm_area_m2": 4371640.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25204",
+   "name": "近江八幡市",
+   "osm_count": 4506,
+   "osm_area_m2": 1027776.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25206",
+   "name": "草津市",
+   "osm_count": 49369,
+   "osm_area_m2": 6351506.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25207",
+   "name": "守山市",
+   "osm_count": 3843,
+   "osm_area_m2": 623579.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25208",
+   "name": "栗東市",
+   "osm_count": 27775,
+   "osm_area_m2": 4659937.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25209",
+   "name": "甲賀市",
+   "osm_count": 5140,
+   "osm_area_m2": 1445759.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25210",
+   "name": "野洲市",
+   "osm_count": 4266,
+   "osm_area_m2": 676551.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25211",
+   "name": "湖南市",
+   "osm_count": 1154,
+   "osm_area_m2": 372171.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25212",
+   "name": "高島市",
+   "osm_count": 15081,
+   "osm_area_m2": 2268891.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25213",
+   "name": "東近江市",
+   "osm_count": 2903,
+   "osm_area_m2": 1391667.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25214",
+   "name": "米原市",
+   "osm_count": 12452,
+   "osm_area_m2": 1592094.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25383",
+   "name": "日野町",
+   "osm_count": 832,
+   "osm_area_m2": 385937.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25384",
+   "name": "竜王町",
+   "osm_count": 264,
+   "osm_area_m2": 666247.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25425",
+   "name": "愛荘町",
+   "osm_count": 138,
+   "osm_area_m2": 147563.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25441",
+   "name": "豊郷町",
+   "osm_count": 1193,
+   "osm_area_m2": 183632.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25442",
+   "name": "甲良町",
+   "osm_count": 58,
+   "osm_area_m2": 19302.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "25443",
+   "name": "多賀町",
+   "osm_count": 136,
+   "osm_area_m2": 199509.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26101",
+   "name": "京都市北区",
+   "osm_count": 48461,
+   "osm_area_m2": 3452694.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26102",
+   "name": "京都市上京区",
+   "osm_count": 36053,
+   "osm_area_m2": 2599707.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26103",
+   "name": "京都市左京区",
+   "osm_count": 67516,
+   "osm_area_m2": 5720525.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26104",
+   "name": "京都市中京区",
+   "osm_count": 40395,
+   "osm_area_m2": 3039539.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26105",
+   "name": "京都市東山区",
+   "osm_count": 20889,
+   "osm_area_m2": 1673152.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26106",
+   "name": "京都市下京区",
+   "osm_count": 27142,
+   "osm_area_m2": 2637735.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26107",
+   "name": "京都市南区",
+   "osm_count": 34842,
+   "osm_area_m2": 3952802.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26108",
+   "name": "京都市右京区",
+   "osm_count": 77006,
+   "osm_area_m2": 5422582.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26109",
+   "name": "京都市伏見区",
+   "osm_count": 84556,
+   "osm_area_m2": 8272544.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26110",
+   "name": "京都市山科区",
+   "osm_count": 46362,
+   "osm_area_m2": 3349907.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26111",
+   "name": "京都市西京区",
+   "osm_count": 41526,
+   "osm_area_m2": 3685606.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26201",
+   "name": "福知山市",
+   "osm_count": 17276,
+   "osm_area_m2": 2826316.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26202",
+   "name": "舞鶴市",
+   "osm_count": 5967,
+   "osm_area_m2": 1502897.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26203",
+   "name": "綾部市",
+   "osm_count": 1571,
+   "osm_area_m2": 541853.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26204",
+   "name": "宇治市",
+   "osm_count": 64538,
+   "osm_area_m2": 6234828.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26205",
+   "name": "宮津市",
+   "osm_count": 4325,
+   "osm_area_m2": 727887.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26206",
+   "name": "亀岡市",
+   "osm_count": 12898,
+   "osm_area_m2": 1480382.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26207",
+   "name": "城陽市",
+   "osm_count": 30243,
+   "osm_area_m2": 2794541.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26208",
+   "name": "向日市",
+   "osm_count": 19050,
+   "osm_area_m2": 1722018.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26209",
+   "name": "長岡京市",
+   "osm_count": 15469,
+   "osm_area_m2": 1751366.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26210",
+   "name": "八幡市",
+   "osm_count": 24351,
+   "osm_area_m2": 2694963.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26211",
+   "name": "京田辺市",
+   "osm_count": 26272,
+   "osm_area_m2": 3067232.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26212",
+   "name": "京丹後市",
+   "osm_count": 18161,
+   "osm_area_m2": 2421164.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26213",
+   "name": "南丹市",
+   "osm_count": 1861,
+   "osm_area_m2": 548129.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26214",
+   "name": "木津川市",
+   "osm_count": 32448,
+   "osm_area_m2": 3826050.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26303",
+   "name": "大山崎町",
+   "osm_count": 3139,
+   "osm_area_m2": 533772.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26322",
+   "name": "久御山町",
+   "osm_count": 8026,
+   "osm_area_m2": 1776019.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26343",
+   "name": "井手町",
+   "osm_count": 3954,
+   "osm_area_m2": 466302.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26344",
+   "name": "宇治田原町",
+   "osm_count": 5248,
+   "osm_area_m2": 770948.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26364",
+   "name": "笠置町",
+   "osm_count": 893,
+   "osm_area_m2": 116318.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26365",
+   "name": "和束町",
+   "osm_count": 3065,
+   "osm_area_m2": 410558.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26366",
+   "name": "精華町",
+   "osm_count": 15019,
+   "osm_area_m2": 1771099.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26367",
+   "name": "南山城村",
+   "osm_count": 2713,
+   "osm_area_m2": 337784.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26407",
+   "name": "京丹波町",
+   "osm_count": 417,
+   "osm_area_m2": 167355.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26463",
+   "name": "伊根町",
+   "osm_count": 415,
+   "osm_area_m2": 44883.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "26465",
+   "name": "与謝野町",
+   "osm_count": 4535,
+   "osm_area_m2": 735250.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27102",
+   "name": "大阪市都島区",
+   "osm_count": 15668,
+   "osm_area_m2": 1793332.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27103",
+   "name": "大阪市福島区",
+   "osm_count": 11890,
+   "osm_area_m2": 1507342.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27104",
+   "name": "大阪市此花区",
+   "osm_count": 13814,
+   "osm_area_m2": 2808013.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27106",
+   "name": "大阪市西区",
+   "osm_count": 11750,
+   "osm_area_m2": 1855624.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27107",
+   "name": "大阪市港区",
+   "osm_count": 14039,
+   "osm_area_m2": 1986610.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27108",
+   "name": "大阪市大正区",
+   "osm_count": 15026,
+   "osm_area_m2": 2367302.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27109",
+   "name": "大阪市天王寺区",
+   "osm_count": 12383,
+   "osm_area_m2": 1611108.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27111",
+   "name": "大阪市浪速区",
+   "osm_count": 9126,
+   "osm_area_m2": 1466758.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27113",
+   "name": "大阪市西淀川区",
+   "osm_count": 21636,
+   "osm_area_m2": 3302492.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27114",
+   "name": "大阪市東淀川区",
+   "osm_count": 31422,
+   "osm_area_m2": 3344505.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27115",
+   "name": "大阪市東成区",
+   "osm_count": 21681,
+   "osm_area_m2": 2025820.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27116",
+   "name": "大阪市生野区",
+   "osm_count": 39905,
+   "osm_area_m2": 3525110.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27117",
+   "name": "大阪市旭区",
+   "osm_count": 22922,
+   "osm_area_m2": 1831464.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27118",
+   "name": "大阪市城東区",
+   "osm_count": 27434,
+   "osm_area_m2": 3124792.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27119",
+   "name": "大阪市阿倍野区",
+   "osm_count": 23624,
+   "osm_area_m2": 2252871.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27120",
+   "name": "大阪市住吉区",
+   "osm_count": 32226,
+   "osm_area_m2": 3171932.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27121",
+   "name": "大阪市東住吉区",
+   "osm_count": 37912,
+   "osm_area_m2": 3526710.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27122",
+   "name": "大阪市西成区",
+   "osm_count": 27276,
+   "osm_area_m2": 2729756.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27123",
+   "name": "大阪市淀川区",
+   "osm_count": 29791,
+   "osm_area_m2": 3738514.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27124",
+   "name": "大阪市鶴見区",
+   "osm_count": 22395,
+   "osm_area_m2": 2397964.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27125",
+   "name": "大阪市住之江区",
+   "osm_count": 22490,
+   "osm_area_m2": 4864030.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27126",
+   "name": "大阪市平野区",
+   "osm_count": 45365,
+   "osm_area_m2": 5332784.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27127",
+   "name": "大阪市北区",
+   "osm_count": 17826,
+   "osm_area_m2": 3150758.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27128",
+   "name": "大阪市中央区",
+   "osm_count": 17711,
+   "osm_area_m2": 3267489.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27141",
+   "name": "堺市堺区",
+   "osm_count": 44657,
+   "osm_area_m2": 6438299.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27142",
+   "name": "堺市中区",
+   "osm_count": 45249,
+   "osm_area_m2": 4277292.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27143",
+   "name": "堺市東区",
+   "osm_count": 33046,
+   "osm_area_m2": 2712252.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27144",
+   "name": "堺市西区",
+   "osm_count": 49891,
+   "osm_area_m2": 6387787.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27145",
+   "name": "堺市南区",
+   "osm_count": 38524,
+   "osm_area_m2": 4638804.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27146",
+   "name": "堺市北区",
+   "osm_count": 36213,
+   "osm_area_m2": 3814364.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27147",
+   "name": "堺市美原区",
+   "osm_count": 19812,
+   "osm_area_m2": 2552880.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27202",
+   "name": "岸和田市",
+   "osm_count": 13655,
+   "osm_area_m2": 1914428.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27203",
+   "name": "豊中市",
+   "osm_count": 90915,
+   "osm_area_m2": 9730338.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27204",
+   "name": "池田市",
+   "osm_count": 43728,
+   "osm_area_m2": 4827191.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27205",
+   "name": "吹田市",
+   "osm_count": 64544,
+   "osm_area_m2": 8576665.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27206",
+   "name": "泉大津市",
+   "osm_count": 21973,
+   "osm_area_m2": 3167412.6,
+   "updated": "2026-12-30"
+  },
+  {
    "code": "27207",
    "name": "高槻市",
    "osm_count": 104077,
    "osm_area_m2": 10789156.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27208",
+   "name": "貝塚市",
+   "osm_count": 6086,
+   "osm_area_m2": 1612137.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27209",
+   "name": "守口市",
+   "osm_count": 45747,
+   "osm_area_m2": 3787725.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27210",
+   "name": "枚方市",
+   "osm_count": 124552,
+   "osm_area_m2": 12288657.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27211",
+   "name": "茨木市",
+   "osm_count": 68257,
+   "osm_area_m2": 9111115.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27212",
+   "name": "八尾市",
+   "osm_count": 99708,
+   "osm_area_m2": 9964779.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27213",
+   "name": "泉佐野市",
+   "osm_count": 2080,
+   "osm_area_m2": 898947.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27214",
+   "name": "富田林市",
+   "osm_count": 63822,
+   "osm_area_m2": 5498394.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27215",
+   "name": "寝屋川市",
+   "osm_count": 73775,
+   "osm_area_m2": 6435731.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27216",
+   "name": "河内長野市",
+   "osm_count": 36135,
+   "osm_area_m2": 3504434.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27217",
+   "name": "松原市",
+   "osm_count": 45084,
+   "osm_area_m2": 4017285.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27218",
+   "name": "大東市",
+   "osm_count": 36894,
+   "osm_area_m2": 3739436.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27219",
+   "name": "和泉市",
+   "osm_count": 17262,
+   "osm_area_m2": 2761094.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27220",
+   "name": "箕面市",
+   "osm_count": 39343,
+   "osm_area_m2": 4610946.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27221",
+   "name": "柏原市",
+   "osm_count": 27652,
+   "osm_area_m2": 2757359.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27222",
+   "name": "羽曳野市",
+   "osm_count": 23133,
+   "osm_area_m2": 2010519.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27223",
+   "name": "門真市",
+   "osm_count": 38937,
+   "osm_area_m2": 3924698.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27224",
+   "name": "摂津市",
+   "osm_count": 28651,
+   "osm_area_m2": 3669740.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27225",
+   "name": "高石市",
+   "osm_count": 8284,
+   "osm_area_m2": 1404147.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27226",
+   "name": "藤井寺市",
+   "osm_count": 20476,
+   "osm_area_m2": 1889907.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27227",
+   "name": "東大阪市",
+   "osm_count": 169508,
+   "osm_area_m2": 16757869.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27228",
+   "name": "泉南市",
+   "osm_count": 2158,
+   "osm_area_m2": 876721.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27229",
+   "name": "四條畷市",
+   "osm_count": 20042,
+   "osm_area_m2": 1803703.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27230",
+   "name": "交野市",
+   "osm_count": 28116,
+   "osm_area_m2": 2697176.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27231",
+   "name": "大阪狭山市",
+   "osm_count": 3562,
+   "osm_area_m2": 596286.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "27232",
+   "name": "阪南市",
+   "osm_count": 8107,
+   "osm_area_m2": 938706.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27301",
+   "name": "島本町",
+   "osm_count": 5677,
+   "osm_area_m2": 751101.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27321",
+   "name": "豊能町",
+   "osm_count": 8328,
+   "osm_area_m2": 732688.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27322",
+   "name": "能勢町",
+   "osm_count": 298,
+   "osm_area_m2": 83217.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27341",
+   "name": "忠岡町",
+   "osm_count": 7818,
+   "osm_area_m2": 1102866.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27361",
+   "name": "熊取町",
+   "osm_count": 403,
+   "osm_area_m2": 133501.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27362",
+   "name": "田尻町",
+   "osm_count": 187,
+   "osm_area_m2": 289363.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27366",
+   "name": "岬町",
+   "osm_count": 741,
+   "osm_area_m2": 181261.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27381",
+   "name": "太子町",
+   "osm_count": 2200,
+   "osm_area_m2": 244817.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27382",
+   "name": "河南町",
+   "osm_count": 1460,
+   "osm_area_m2": 184221.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "27383",
+   "name": "千早赤阪村",
+   "osm_count": 1697,
+   "osm_area_m2": 151488.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28101",
+   "name": "神戸市東灘区",
+   "osm_count": 33810,
+   "osm_area_m2": 5402629.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28102",
+   "name": "神戸市灘区",
+   "osm_count": 5124,
+   "osm_area_m2": 1671172.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28105",
+   "name": "神戸市兵庫区",
+   "osm_count": 4898,
+   "osm_area_m2": 1325288.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28106",
+   "name": "神戸市長田区",
+   "osm_count": 31093,
+   "osm_area_m2": 2724937.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28107",
+   "name": "神戸市須磨区",
+   "osm_count": 19403,
+   "osm_area_m2": 2751542.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28108",
+   "name": "神戸市垂水区",
+   "osm_count": 17486,
+   "osm_area_m2": 2475428.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28109",
+   "name": "神戸市北区",
+   "osm_count": 43563,
+   "osm_area_m2": 5206443.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28110",
+   "name": "神戸市中央区",
+   "osm_count": 12760,
+   "osm_area_m2": 3894379.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28111",
+   "name": "神戸市西区",
+   "osm_count": 29614,
+   "osm_area_m2": 4836281.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28201",
+   "name": "姫路市",
+   "osm_count": 66861,
+   "osm_area_m2": 11353973.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28202",
+   "name": "尼崎市",
+   "osm_count": 74080,
+   "osm_area_m2": 10894765.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28203",
+   "name": "明石市",
+   "osm_count": 5785,
+   "osm_area_m2": 2560843.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28204",
+   "name": "西宮市",
+   "osm_count": 95899,
+   "osm_area_m2": 11339370.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28205",
+   "name": "洲本市",
+   "osm_count": 3393,
+   "osm_area_m2": 659545.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28206",
+   "name": "芦屋市",
+   "osm_count": 17199,
+   "osm_area_m2": 2397569.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28207",
+   "name": "伊丹市",
+   "osm_count": 12483,
+   "osm_area_m2": 3128548.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28208",
+   "name": "相生市",
+   "osm_count": 1146,
+   "osm_area_m2": 234071.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28209",
+   "name": "豊岡市",
+   "osm_count": 53630,
+   "osm_area_m2": 6542175.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28210",
+   "name": "加古川市",
+   "osm_count": 127676,
+   "osm_area_m2": 13541396.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28212",
+   "name": "赤穂市",
+   "osm_count": 2234,
+   "osm_area_m2": 775406.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28213",
+   "name": "西脇市",
+   "osm_count": 1712,
+   "osm_area_m2": 520470.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28214",
+   "name": "宝塚市",
+   "osm_count": 33236,
+   "osm_area_m2": 4048251.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28215",
+   "name": "三木市",
+   "osm_count": 64681,
+   "osm_area_m2": 8099550.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28216",
+   "name": "高砂市",
+   "osm_count": 44562,
+   "osm_area_m2": 4776773.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28217",
+   "name": "川西市",
+   "osm_count": 25294,
+   "osm_area_m2": 2627714.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28218",
+   "name": "小野市",
+   "osm_count": 3858,
+   "osm_area_m2": 1262265.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28219",
+   "name": "三田市",
+   "osm_count": 20149,
+   "osm_area_m2": 2848746.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28220",
+   "name": "加西市",
+   "osm_count": 3121,
+   "osm_area_m2": 898889.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28221",
+   "name": "丹波篠山市",
+   "osm_count": 1968,
+   "osm_area_m2": 460277.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28222",
+   "name": "養父市",
+   "osm_count": 5634,
+   "osm_area_m2": 726528.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28223",
+   "name": "丹波市",
+   "osm_count": 7626,
+   "osm_area_m2": 1608787.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28224",
+   "name": "南あわじ市",
+   "osm_count": 3751,
+   "osm_area_m2": 730662.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28225",
+   "name": "朝来市",
+   "osm_count": 12885,
+   "osm_area_m2": 2326457.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28226",
+   "name": "淡路市",
+   "osm_count": 4247,
+   "osm_area_m2": 800609.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28227",
+   "name": "宍粟市",
+   "osm_count": 7573,
+   "osm_area_m2": 1118510.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28228",
+   "name": "加東市",
+   "osm_count": 1256,
+   "osm_area_m2": 606331.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28229",
+   "name": "たつの市",
+   "osm_count": 12908,
+   "osm_area_m2": 2422722.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28301",
+   "name": "猪名川町",
+   "osm_count": 7571,
+   "osm_area_m2": 758804.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "28365",
+   "name": "多可町",
+   "osm_count": 294,
+   "osm_area_m2": 78771.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28381",
+   "name": "稲美町",
+   "osm_count": 15510,
+   "osm_area_m2": 1923991.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28382",
+   "name": "播磨町",
+   "osm_count": 14683,
+   "osm_area_m2": 1737374.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28442",
+   "name": "市川町",
+   "osm_count": 335,
+   "osm_area_m2": 98220.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28443",
+   "name": "福崎町",
+   "osm_count": 657,
+   "osm_area_m2": 196029.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28446",
+   "name": "神河町",
+   "osm_count": 133,
+   "osm_area_m2": 78026.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28464",
+   "name": "太子町",
+   "osm_count": 20821,
+   "osm_area_m2": 1653288.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28481",
+   "name": "上郡町",
+   "osm_count": 584,
+   "osm_area_m2": 259922.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28501",
+   "name": "佐用町",
+   "osm_count": 1791,
+   "osm_area_m2": 496766.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28585",
+   "name": "香美町",
+   "osm_count": 11792,
+   "osm_area_m2": 1765876.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "28586",
+   "name": "新温泉町",
+   "osm_count": 8492,
+   "osm_area_m2": 1044743.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29201",
+   "name": "奈良市",
+   "osm_count": 94672,
+   "osm_area_m2": 11745389.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29202",
+   "name": "大和高田市",
+   "osm_count": 13942,
+   "osm_area_m2": 1521841.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29203",
+   "name": "大和郡山市",
+   "osm_count": 34996,
+   "osm_area_m2": 4156142.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29204",
+   "name": "天理市",
+   "osm_count": 13676,
+   "osm_area_m2": 2252365.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29205",
+   "name": "橿原市",
+   "osm_count": 32040,
+   "osm_area_m2": 3647704.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29206",
+   "name": "桜井市",
+   "osm_count": 11925,
+   "osm_area_m2": 1636710.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29207",
+   "name": "五條市",
+   "osm_count": 7428,
+   "osm_area_m2": 1128886.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29208",
+   "name": "御所市",
+   "osm_count": 2462,
+   "osm_area_m2": 301415.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29209",
+   "name": "生駒市",
+   "osm_count": 51680,
+   "osm_area_m2": 4994768.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29210",
+   "name": "香芝市",
+   "osm_count": 26665,
+   "osm_area_m2": 3398080.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29211",
+   "name": "葛城市",
+   "osm_count": 2190,
+   "osm_area_m2": 352549.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29212",
+   "name": "宇陀市",
+   "osm_count": 5516,
+   "osm_area_m2": 677660.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29322",
+   "name": "山添村",
+   "osm_count": 53,
+   "osm_area_m2": 21569.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29342",
+   "name": "平群町",
+   "osm_count": 3751,
+   "osm_area_m2": 437196.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29343",
+   "name": "三郷町",
+   "osm_count": 8493,
+   "osm_area_m2": 899697.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29344",
+   "name": "斑鳩町",
+   "osm_count": 11844,
+   "osm_area_m2": 1142223.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29345",
+   "name": "安堵町",
+   "osm_count": 3622,
+   "osm_area_m2": 450072.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29361",
+   "name": "川西町",
+   "osm_count": 3234,
+   "osm_area_m2": 448867.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29362",
+   "name": "三宅町",
+   "osm_count": 4238,
+   "osm_area_m2": 460345.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29363",
+   "name": "田原本町",
+   "osm_count": 14611,
+   "osm_area_m2": 1858135.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29385",
+   "name": "曽爾村",
+   "osm_count": 131,
+   "osm_area_m2": 43329.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29386",
+   "name": "御杖村",
+   "osm_count": 37,
+   "osm_area_m2": 22247.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29401",
+   "name": "高取町",
+   "osm_count": 274,
+   "osm_area_m2": 48550.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29402",
+   "name": "明日香村",
+   "osm_count": 732,
+   "osm_area_m2": 112203.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29424",
+   "name": "上牧町",
+   "osm_count": 5402,
+   "osm_area_m2": 557012.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29425",
+   "name": "王寺町",
+   "osm_count": 4015,
+   "osm_area_m2": 372629.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29426",
+   "name": "広陵町",
+   "osm_count": 14433,
+   "osm_area_m2": 1706040.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29427",
+   "name": "河合町",
+   "osm_count": 7636,
+   "osm_area_m2": 830939.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29441",
+   "name": "吉野町",
+   "osm_count": 2895,
+   "osm_area_m2": 386207.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29442",
+   "name": "大淀町",
+   "osm_count": 9642,
+   "osm_area_m2": 1148686.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29443",
+   "name": "下市町",
+   "osm_count": 489,
+   "osm_area_m2": 87647.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29444",
+   "name": "黒滝村",
+   "osm_count": 1537,
+   "osm_area_m2": 143062.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29446",
+   "name": "天川村",
+   "osm_count": 1200,
+   "osm_area_m2": 153616.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29447",
+   "name": "野迫川村",
+   "osm_count": 70,
+   "osm_area_m2": 13266.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29449",
+   "name": "十津川村",
+   "osm_count": 2002,
+   "osm_area_m2": 305736.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29450",
+   "name": "下北山村",
+   "osm_count": 1802,
+   "osm_area_m2": 176423.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29451",
+   "name": "上北山村",
+   "osm_count": 1341,
+   "osm_area_m2": 99883.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29452",
+   "name": "川上村",
+   "osm_count": 687,
+   "osm_area_m2": 74870.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "29453",
+   "name": "東吉野村",
+   "osm_count": 14,
+   "osm_area_m2": 2973.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30201",
+   "name": "和歌山市",
+   "osm_count": 95020,
+   "osm_area_m2": 13569593.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30202",
+   "name": "海南市",
+   "osm_count": 3982,
+   "osm_area_m2": 1196363.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30203",
+   "name": "橋本市",
+   "osm_count": 3474,
+   "osm_area_m2": 810713.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30204",
+   "name": "有田市",
+   "osm_count": 906,
+   "osm_area_m2": 370824.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30205",
+   "name": "御坊市",
+   "osm_count": 1388,
+   "osm_area_m2": 413692.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30206",
+   "name": "田辺市",
+   "osm_count": 21882,
+   "osm_area_m2": 2325934.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30207",
+   "name": "新宮市",
+   "osm_count": 784,
+   "osm_area_m2": 336554.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30208",
+   "name": "紀の川市",
+   "osm_count": 10917,
+   "osm_area_m2": 1752891.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30209",
+   "name": "岩出市",
+   "osm_count": 20022,
+   "osm_area_m2": 2394243.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30304",
+   "name": "紀美野町",
+   "osm_count": 1018,
+   "osm_area_m2": 203959.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30341",
+   "name": "かつらぎ町",
+   "osm_count": 7883,
+   "osm_area_m2": 1166978.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30343",
+   "name": "九度山町",
+   "osm_count": 289,
+   "osm_area_m2": 37973.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30344",
+   "name": "高野町",
+   "osm_count": 2002,
+   "osm_area_m2": 344295.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30361",
+   "name": "湯浅町",
+   "osm_count": 682,
+   "osm_area_m2": 134674.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30362",
+   "name": "広川町",
+   "osm_count": 281,
+   "osm_area_m2": 69041.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30366",
+   "name": "有田川町",
+   "osm_count": 1078,
+   "osm_area_m2": 278085.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30381",
+   "name": "美浜町",
+   "osm_count": 76,
+   "osm_area_m2": 54254.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30382",
+   "name": "日高町",
+   "osm_count": 43,
+   "osm_area_m2": 14722.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30383",
+   "name": "由良町",
+   "osm_count": 235,
+   "osm_area_m2": 42823.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30390",
+   "name": "印南町",
+   "osm_count": 2903,
+   "osm_area_m2": 434350.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30391",
+   "name": "みなべ町",
+   "osm_count": 3341,
+   "osm_area_m2": 344866.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30392",
+   "name": "日高川町",
+   "osm_count": 400,
+   "osm_area_m2": 55373.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30401",
+   "name": "白浜町",
+   "osm_count": 3347,
+   "osm_area_m2": 563420.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30404",
+   "name": "上富田町",
+   "osm_count": 173,
+   "osm_area_m2": 61069.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30406",
+   "name": "すさみ町",
+   "osm_count": 4011,
+   "osm_area_m2": 459336.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30421",
+   "name": "那智勝浦町",
+   "osm_count": 977,
+   "osm_area_m2": 168473.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30422",
+   "name": "太地町",
+   "osm_count": 2855,
+   "osm_area_m2": 221497.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30424",
+   "name": "古座川町",
+   "osm_count": 226,
+   "osm_area_m2": 32358.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30427",
+   "name": "北山村",
+   "osm_count": 23,
+   "osm_area_m2": 3698.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "30428",
+   "name": "串本町",
+   "osm_count": 11720,
+   "osm_area_m2": 1182929.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31201",
+   "name": "鳥取市",
+   "osm_count": 110885,
+   "osm_area_m2": 12260446.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31202",
+   "name": "米子市",
+   "osm_count": 87811,
+   "osm_area_m2": 7741531.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31203",
+   "name": "倉吉市",
+   "osm_count": 18167,
+   "osm_area_m2": 2544117.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31204",
+   "name": "境港市",
+   "osm_count": 4293,
+   "osm_area_m2": 1052396.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31302",
+   "name": "岩美町",
+   "osm_count": 9577,
+   "osm_area_m2": 847993.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31325",
+   "name": "若桜町",
+   "osm_count": 2445,
+   "osm_area_m2": 293740.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31328",
+   "name": "智頭町",
+   "osm_count": 4317,
+   "osm_area_m2": 430541.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31329",
+   "name": "八頭町",
+   "osm_count": 19749,
+   "osm_area_m2": 1949800.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31364",
+   "name": "三朝町",
+   "osm_count": 1235,
+   "osm_area_m2": 195174.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31370",
+   "name": "湯梨浜町",
+   "osm_count": 4391,
+   "osm_area_m2": 727530.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31371",
+   "name": "琴浦町",
+   "osm_count": 2052,
+   "osm_area_m2": 460298.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31372",
+   "name": "北栄町",
+   "osm_count": 5960,
+   "osm_area_m2": 800770.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31384",
+   "name": "日吉津村",
+   "osm_count": 2909,
+   "osm_area_m2": 491092.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31386",
+   "name": "大山町",
+   "osm_count": 1069,
+   "osm_area_m2": 367500.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31389",
+   "name": "南部町",
+   "osm_count": 390,
+   "osm_area_m2": 156015.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31390",
+   "name": "伯耆町",
+   "osm_count": 787,
+   "osm_area_m2": 205923.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31401",
+   "name": "日南町",
+   "osm_count": 303,
+   "osm_area_m2": 106669.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31402",
+   "name": "日野町",
+   "osm_count": 205,
+   "osm_area_m2": 58809.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "31403",
+   "name": "江府町",
+   "osm_count": 1267,
+   "osm_area_m2": 211157.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32201",
+   "name": "松江市",
+   "osm_count": 35848,
+   "osm_area_m2": 6985088.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32202",
+   "name": "浜田市",
+   "osm_count": 4207,
+   "osm_area_m2": 1242208.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32203",
+   "name": "出雲市",
+   "osm_count": 51262,
+   "osm_area_m2": 9770077.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32204",
+   "name": "益田市",
+   "osm_count": 845,
+   "osm_area_m2": 315714.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32205",
+   "name": "大田市",
+   "osm_count": 3654,
+   "osm_area_m2": 616767.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32206",
+   "name": "安来市",
+   "osm_count": 4143,
+   "osm_area_m2": 1378057.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32207",
+   "name": "江津市",
+   "osm_count": 1270,
+   "osm_area_m2": 520044.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32209",
+   "name": "雲南市",
+   "osm_count": 3550,
+   "osm_area_m2": 996471.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32343",
+   "name": "奥出雲町",
+   "osm_count": 2553,
+   "osm_area_m2": 616872.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32386",
+   "name": "飯南町",
+   "osm_count": 376,
+   "osm_area_m2": 130469.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32441",
+   "name": "川本町",
+   "osm_count": 238,
+   "osm_area_m2": 63320.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32448",
+   "name": "美郷町",
+   "osm_count": 1237,
+   "osm_area_m2": 158318.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32449",
+   "name": "邑南町",
+   "osm_count": 552,
+   "osm_area_m2": 212905.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32501",
+   "name": "津和野町",
+   "osm_count": 1443,
+   "osm_area_m2": 239077.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32505",
+   "name": "吉賀町",
+   "osm_count": 130,
+   "osm_area_m2": 71175.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32525",
+   "name": "海士町",
+   "osm_count": 2737,
+   "osm_area_m2": 352052.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32526",
+   "name": "西ノ島町",
+   "osm_count": 2872,
+   "osm_area_m2": 333768.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32527",
+   "name": "知夫村",
+   "osm_count": 900,
+   "osm_area_m2": 88569.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "32528",
+   "name": "隠岐の島町",
+   "osm_count": 13282,
+   "osm_area_m2": 1553691.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33101",
+   "name": "岡山市北区",
+   "osm_count": 202369,
+   "osm_area_m2": 19464947.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33102",
+   "name": "岡山市中区",
+   "osm_count": 95725,
+   "osm_area_m2": 7820629.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33103",
+   "name": "岡山市東区",
+   "osm_count": 96987,
+   "osm_area_m2": 8738879.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33104",
+   "name": "岡山市南区",
+   "osm_count": 122639,
+   "osm_area_m2": 11767488.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33202",
+   "name": "倉敷市",
+   "osm_count": 130893,
+   "osm_area_m2": 18868399.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33203",
+   "name": "津山市",
+   "osm_count": 25641,
+   "osm_area_m2": 3703024.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33204",
+   "name": "玉野市",
+   "osm_count": 1589,
+   "osm_area_m2": 444484.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33205",
+   "name": "笠岡市",
+   "osm_count": 5292,
+   "osm_area_m2": 810473.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33207",
+   "name": "井原市",
+   "osm_count": 6197,
+   "osm_area_m2": 1265309.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33208",
+   "name": "総社市",
+   "osm_count": 39644,
+   "osm_area_m2": 5241069.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33209",
+   "name": "高梁市",
+   "osm_count": 17102,
+   "osm_area_m2": 2299486.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33210",
+   "name": "新見市",
+   "osm_count": 8228,
+   "osm_area_m2": 1141511.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33211",
+   "name": "備前市",
+   "osm_count": 43288,
+   "osm_area_m2": 4989501.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33212",
+   "name": "瀬戸内市",
+   "osm_count": 2461,
+   "osm_area_m2": 722505.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33213",
+   "name": "赤磐市",
+   "osm_count": 590,
+   "osm_area_m2": 448955.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33214",
+   "name": "真庭市",
+   "osm_count": 5423,
+   "osm_area_m2": 1041911.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33215",
+   "name": "美作市",
+   "osm_count": 7252,
+   "osm_area_m2": 853477.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33216",
+   "name": "浅口市",
+   "osm_count": 4908,
+   "osm_area_m2": 686755.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33346",
+   "name": "和気町",
+   "osm_count": 946,
+   "osm_area_m2": 343606.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33423",
+   "name": "早島町",
+   "osm_count": 723,
+   "osm_area_m2": 354152.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33445",
+   "name": "里庄町",
+   "osm_count": 74,
+   "osm_area_m2": 61461.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33461",
+   "name": "矢掛町",
+   "osm_count": 12974,
+   "osm_area_m2": 1457870.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33586",
+   "name": "新庄村",
+   "osm_count": 1521,
+   "osm_area_m2": 156842.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33606",
+   "name": "鏡野町",
+   "osm_count": 397,
+   "osm_area_m2": 116763.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33622",
+   "name": "勝央町",
+   "osm_count": 332,
+   "osm_area_m2": 97493.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33623",
+   "name": "奈義町",
+   "osm_count": 733,
+   "osm_area_m2": 211214.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33643",
+   "name": "西粟倉村",
+   "osm_count": 1804,
+   "osm_area_m2": 203743.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33663",
+   "name": "久米南町",
+   "osm_count": 47,
+   "osm_area_m2": 50404.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33666",
+   "name": "美咲町",
+   "osm_count": 243,
+   "osm_area_m2": 159414.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "33681",
+   "name": "吉備中央町",
+   "osm_count": 621,
+   "osm_area_m2": 191796.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34101",
+   "name": "広島市中区",
+   "osm_count": 23005,
+   "osm_area_m2": 3583980.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34102",
+   "name": "広島市東区",
+   "osm_count": 36170,
+   "osm_area_m2": 3829675.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34103",
+   "name": "広島市南区",
+   "osm_count": 36087,
+   "osm_area_m2": 5350852.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34104",
+   "name": "広島市西区",
+   "osm_count": 43913,
+   "osm_area_m2": 5981423.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34105",
+   "name": "広島市安佐南区",
+   "osm_count": 77699,
+   "osm_area_m2": 9067561.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34106",
+   "name": "広島市安佐北区",
+   "osm_count": 55992,
+   "osm_area_m2": 6193527.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34107",
+   "name": "広島市安芸区",
+   "osm_count": 32279,
+   "osm_area_m2": 3500458.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34108",
+   "name": "広島市佐伯区",
+   "osm_count": 26793,
+   "osm_area_m2": 3604260.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34202",
+   "name": "呉市",
+   "osm_count": 106371,
+   "osm_area_m2": 12413574.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34203",
+   "name": "竹原市",
+   "osm_count": 23550,
+   "osm_area_m2": 2683271.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34204",
+   "name": "三原市",
+   "osm_count": 1999,
+   "osm_area_m2": 1063444.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34205",
+   "name": "尾道市",
+   "osm_count": 23780,
+   "osm_area_m2": 3503471.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34207",
+   "name": "福山市",
+   "osm_count": 326398,
+   "osm_area_m2": 37899775.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34208",
+   "name": "府中市",
+   "osm_count": 25069,
+   "osm_area_m2": 3372330.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34209",
+   "name": "三次市",
+   "osm_count": 32812,
+   "osm_area_m2": 3781643.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34210",
+   "name": "庄原市",
+   "osm_count": 3918,
+   "osm_area_m2": 814566.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34211",
+   "name": "大竹市",
+   "osm_count": 5262,
+   "osm_area_m2": 896219.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34212",
+   "name": "東広島市",
+   "osm_count": 57008,
+   "osm_area_m2": 8666486.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34213",
+   "name": "廿日市市",
+   "osm_count": 16236,
+   "osm_area_m2": 2516130.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34214",
+   "name": "安芸高田市",
+   "osm_count": 325,
+   "osm_area_m2": 163292.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34215",
+   "name": "江田島市",
+   "osm_count": 8519,
+   "osm_area_m2": 1017339.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34302",
+   "name": "府中町",
+   "osm_count": 2151,
+   "osm_area_m2": 529367.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34304",
+   "name": "海田町",
+   "osm_count": 9813,
+   "osm_area_m2": 1196120.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34307",
+   "name": "熊野町",
+   "osm_count": 8768,
+   "osm_area_m2": 938640.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34309",
+   "name": "坂町",
+   "osm_count": 5408,
+   "osm_area_m2": 920573.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34368",
+   "name": "安芸太田町",
+   "osm_count": 338,
+   "osm_area_m2": 101286.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34369",
+   "name": "北広島町",
+   "osm_count": 6174,
+   "osm_area_m2": 992501.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34431",
+   "name": "大崎上島町",
+   "osm_count": 2517,
+   "osm_area_m2": 371478.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34462",
+   "name": "世羅町",
+   "osm_count": 1270,
+   "osm_area_m2": 388689.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "34545",
+   "name": "神石高原町",
+   "osm_count": 839,
+   "osm_area_m2": 235920.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35201",
+   "name": "下関市",
+   "osm_count": 4869,
+   "osm_area_m2": 1310249.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35202",
+   "name": "宇部市",
+   "osm_count": 12727,
+   "osm_area_m2": 3206911.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35203",
+   "name": "山口市",
+   "osm_count": 104083,
+   "osm_area_m2": 14927710.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35204",
+   "name": "萩市",
+   "osm_count": 5738,
+   "osm_area_m2": 827606.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35206",
+   "name": "防府市",
+   "osm_count": 3805,
+   "osm_area_m2": 2526302.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35207",
+   "name": "下松市",
+   "osm_count": 2344,
+   "osm_area_m2": 1391536.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35208",
+   "name": "岩国市",
+   "osm_count": 2176,
+   "osm_area_m2": 1281366.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35210",
+   "name": "光市",
+   "osm_count": 2519,
+   "osm_area_m2": 626143.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35211",
+   "name": "長門市",
+   "osm_count": 1768,
+   "osm_area_m2": 467317.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35212",
+   "name": "柳井市",
+   "osm_count": 261,
+   "osm_area_m2": 99132.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35213",
+   "name": "美祢市",
+   "osm_count": 720,
+   "osm_area_m2": 213020.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35215",
+   "name": "周南市",
+   "osm_count": 5407,
+   "osm_area_m2": 2310784.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35216",
+   "name": "山陽小野田市",
+   "osm_count": 6175,
+   "osm_area_m2": 1272383.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35305",
+   "name": "周防大島町",
+   "osm_count": 567,
+   "osm_area_m2": 163246.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35321",
+   "name": "和木町",
+   "osm_count": 88,
+   "osm_area_m2": 69513.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35341",
+   "name": "上関町",
+   "osm_count": 169,
+   "osm_area_m2": 17575.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35343",
+   "name": "田布施町",
+   "osm_count": 736,
+   "osm_area_m2": 153087.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35344",
+   "name": "平生町",
+   "osm_count": 328,
+   "osm_area_m2": 129733.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "35502",
+   "name": "阿武町",
+   "osm_count": 198,
+   "osm_area_m2": 32525.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36201",
+   "name": "徳島市",
+   "osm_count": 77126,
+   "osm_area_m2": 8883393.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36202",
+   "name": "鳴門市",
+   "osm_count": 4395,
+   "osm_area_m2": 963194.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36203",
+   "name": "小松島市",
+   "osm_count": 1098,
+   "osm_area_m2": 362942.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36204",
+   "name": "阿南市",
+   "osm_count": 2038,
+   "osm_area_m2": 789882.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36205",
+   "name": "吉野川市",
+   "osm_count": 1227,
+   "osm_area_m2": 381981.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36206",
+   "name": "阿波市",
+   "osm_count": 4222,
+   "osm_area_m2": 791041.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36207",
+   "name": "美馬市",
+   "osm_count": 3595,
+   "osm_area_m2": 574343.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36208",
+   "name": "三好市",
+   "osm_count": 4335,
+   "osm_area_m2": 613287.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36301",
+   "name": "勝浦町",
+   "osm_count": 355,
+   "osm_area_m2": 82613.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36302",
+   "name": "上勝町",
+   "osm_count": 51,
+   "osm_area_m2": 29412.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36321",
+   "name": "佐那河内村",
+   "osm_count": 19,
+   "osm_area_m2": 15204.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36341",
+   "name": "石井町",
+   "osm_count": 290,
+   "osm_area_m2": 105057.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36342",
+   "name": "神山町",
+   "osm_count": 396,
+   "osm_area_m2": 80479.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36368",
+   "name": "那賀町",
+   "osm_count": 236,
+   "osm_area_m2": 73369.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36383",
+   "name": "牟岐町",
+   "osm_count": 1436,
+   "osm_area_m2": 169501.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36387",
+   "name": "美波町",
+   "osm_count": 2838,
+   "osm_area_m2": 302016.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36388",
+   "name": "海陽町",
+   "osm_count": 8926,
+   "osm_area_m2": 879550.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36401",
+   "name": "松茂町",
+   "osm_count": 4608,
+   "osm_area_m2": 792776.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36402",
+   "name": "北島町",
+   "osm_count": 4796,
+   "osm_area_m2": 548278.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36403",
+   "name": "藍住町",
+   "osm_count": 218,
+   "osm_area_m2": 262748.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36404",
+   "name": "板野町",
+   "osm_count": 428,
+   "osm_area_m2": 176276.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36405",
+   "name": "上板町",
+   "osm_count": 4035,
+   "osm_area_m2": 530611.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36468",
+   "name": "つるぎ町",
+   "osm_count": 476,
+   "osm_area_m2": 97496.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "36489",
+   "name": "東みよし町",
+   "osm_count": 1018,
+   "osm_area_m2": 203970.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37201",
+   "name": "高松市",
+   "osm_count": 29377,
+   "osm_area_m2": 5564242.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37202",
+   "name": "丸亀市",
+   "osm_count": 14455,
+   "osm_area_m2": 3029849.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37203",
+   "name": "坂出市",
+   "osm_count": 4198,
+   "osm_area_m2": 1649643.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37204",
+   "name": "善通寺市",
+   "osm_count": 2170,
+   "osm_area_m2": 540924.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37205",
+   "name": "観音寺市",
+   "osm_count": 2059,
+   "osm_area_m2": 1222670.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37206",
+   "name": "さぬき市",
+   "osm_count": 49924,
+   "osm_area_m2": 6158771.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37207",
+   "name": "東かがわ市",
+   "osm_count": 916,
+   "osm_area_m2": 264911.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37208",
+   "name": "三豊市",
+   "osm_count": 4168,
+   "osm_area_m2": 1038558.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37322",
+   "name": "土庄町",
+   "osm_count": 2252,
+   "osm_area_m2": 321802.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37324",
+   "name": "小豆島町",
+   "osm_count": 877,
+   "osm_area_m2": 185899.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37341",
+   "name": "三木町",
+   "osm_count": 374,
+   "osm_area_m2": 82286.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37364",
+   "name": "直島町",
+   "osm_count": 1383,
+   "osm_area_m2": 220160.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37386",
+   "name": "宇多津町",
+   "osm_count": 3605,
+   "osm_area_m2": 882725.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37387",
+   "name": "綾川町",
+   "osm_count": 435,
+   "osm_area_m2": 219999.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37403",
+   "name": "琴平町",
+   "osm_count": 741,
+   "osm_area_m2": 141991.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37404",
+   "name": "多度津町",
+   "osm_count": 2052,
+   "osm_area_m2": 514114.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "37406",
+   "name": "まんのう町",
+   "osm_count": 588,
+   "osm_area_m2": 147091.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38201",
+   "name": "松山市",
+   "osm_count": 70982,
+   "osm_area_m2": 10483969.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38202",
+   "name": "今治市",
+   "osm_count": 77709,
+   "osm_area_m2": 11742466.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38203",
+   "name": "宇和島市",
+   "osm_count": 49540,
+   "osm_area_m2": 5398520.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38204",
+   "name": "八幡浜市",
+   "osm_count": 8355,
+   "osm_area_m2": 868742.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38205",
+   "name": "新居浜市",
+   "osm_count": 1214,
+   "osm_area_m2": 988594.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38206",
+   "name": "西条市",
+   "osm_count": 1678,
+   "osm_area_m2": 1432715.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38207",
+   "name": "大洲市",
+   "osm_count": 36277,
+   "osm_area_m2": 4191959.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38210",
+   "name": "伊予市",
+   "osm_count": 6340,
+   "osm_area_m2": 919867.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38213",
+   "name": "四国中央市",
+   "osm_count": 793,
+   "osm_area_m2": 2152156.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38214",
+   "name": "西予市",
+   "osm_count": 30906,
+   "osm_area_m2": 3517909.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38215",
+   "name": "東温市",
+   "osm_count": 1293,
+   "osm_area_m2": 517347.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38356",
+   "name": "上島町",
+   "osm_count": 4313,
+   "osm_area_m2": 572032.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38386",
+   "name": "久万高原町",
+   "osm_count": 2869,
+   "osm_area_m2": 361036.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38401",
+   "name": "松前町",
+   "osm_count": 697,
+   "osm_area_m2": 191491.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38402",
+   "name": "砥部町",
+   "osm_count": 2632,
+   "osm_area_m2": 471535.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38422",
+   "name": "内子町",
+   "osm_count": 13791,
+   "osm_area_m2": 1593102.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38442",
+   "name": "伊方町",
+   "osm_count": 1610,
+   "osm_area_m2": 276529.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38484",
+   "name": "松野町",
+   "osm_count": 1023,
+   "osm_area_m2": 162531.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38488",
+   "name": "鬼北町",
+   "osm_count": 10006,
+   "osm_area_m2": 1120756.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "38506",
+   "name": "愛南町",
+   "osm_count": 4522,
+   "osm_area_m2": 638459.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39201",
+   "name": "高知市",
+   "osm_count": 44198,
+   "osm_area_m2": 5833408.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39202",
+   "name": "室戸市",
+   "osm_count": 3175,
+   "osm_area_m2": 378453.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39203",
+   "name": "安芸市",
+   "osm_count": 11517,
+   "osm_area_m2": 1262831.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39204",
+   "name": "南国市",
+   "osm_count": 1385,
+   "osm_area_m2": 553248.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39205",
+   "name": "土佐市",
+   "osm_count": 548,
+   "osm_area_m2": 335126.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39206",
+   "name": "須崎市",
+   "osm_count": 4308,
+   "osm_area_m2": 586215.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39208",
+   "name": "宿毛市",
+   "osm_count": 2124,
+   "osm_area_m2": 327734.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39209",
+   "name": "土佐清水市",
+   "osm_count": 761,
+   "osm_area_m2": 99414.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39210",
+   "name": "四万十市",
+   "osm_count": 524,
+   "osm_area_m2": 159613.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39211",
+   "name": "香南市",
+   "osm_count": 13442,
+   "osm_area_m2": 1352786.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39212",
+   "name": "香美市",
+   "osm_count": 564,
+   "osm_area_m2": 191422.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39301",
+   "name": "東洋町",
+   "osm_count": 1973,
+   "osm_area_m2": 199336.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39302",
+   "name": "奈半利町",
+   "osm_count": 81,
+   "osm_area_m2": 32255.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39303",
+   "name": "田野町",
+   "osm_count": 238,
+   "osm_area_m2": 60894.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39304",
+   "name": "安田町",
+   "osm_count": 232,
+   "osm_area_m2": 54311.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39305",
+   "name": "北川村",
+   "osm_count": 28,
+   "osm_area_m2": 4661.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39306",
+   "name": "馬路村",
+   "osm_count": 109,
+   "osm_area_m2": 15444.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39307",
+   "name": "芸西村",
+   "osm_count": 54,
+   "osm_area_m2": 43190.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39341",
+   "name": "本山町",
+   "osm_count": 105,
+   "osm_area_m2": 9385.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39344",
+   "name": "大豊町",
+   "osm_count": 34,
+   "osm_area_m2": 7197.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39363",
+   "name": "土佐町",
+   "osm_count": 129,
+   "osm_area_m2": 26927.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39364",
+   "name": "大川村",
+   "osm_count": 128,
+   "osm_area_m2": 13998.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39386",
+   "name": "いの町",
+   "osm_count": 16481,
+   "osm_area_m2": 1362197.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39387",
+   "name": "仁淀川町",
+   "osm_count": 287,
+   "osm_area_m2": 38972.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39401",
+   "name": "中土佐町",
+   "osm_count": 295,
+   "osm_area_m2": 48677.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39402",
+   "name": "佐川町",
+   "osm_count": 1694,
+   "osm_area_m2": 201302.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39403",
+   "name": "越知町",
+   "osm_count": 83,
+   "osm_area_m2": 31292.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39405",
+   "name": "檮原町",
+   "osm_count": 2368,
+   "osm_area_m2": 258140.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39410",
+   "name": "日高村",
+   "osm_count": 91,
+   "osm_area_m2": 92669.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39411",
+   "name": "津野町",
+   "osm_count": 6421,
+   "osm_area_m2": 628486.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39412",
+   "name": "四万十町",
+   "osm_count": 1883,
+   "osm_area_m2": 355478.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39424",
+   "name": "大月町",
+   "osm_count": 129,
+   "osm_area_m2": 22482.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39427",
+   "name": "三原村",
+   "osm_count": 5,
+   "osm_area_m2": 797.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "39428",
+   "name": "黒潮町",
+   "osm_count": 513,
+   "osm_area_m2": 95615.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40101",
+   "name": "北九州市門司区",
+   "osm_count": 4710,
+   "osm_area_m2": 1139409.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40103",
+   "name": "北九州市若松区",
+   "osm_count": 15904,
+   "osm_area_m2": 2743625.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40105",
+   "name": "北九州市戸畑区",
+   "osm_count": 2095,
+   "osm_area_m2": 373421.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40106",
+   "name": "北九州市小倉北区",
+   "osm_count": 16826,
+   "osm_area_m2": 3463194.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40107",
+   "name": "北九州市小倉南区",
+   "osm_count": 7264,
+   "osm_area_m2": 1610867.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40108",
+   "name": "北九州市八幡東区",
+   "osm_count": 635,
+   "osm_area_m2": 1418663.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40109",
+   "name": "北九州市八幡西区",
+   "osm_count": 14911,
+   "osm_area_m2": 2927422.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40131",
+   "name": "福岡市東区",
+   "osm_count": 76286,
+   "osm_area_m2": 10579585.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40132",
+   "name": "福岡市博多区",
+   "osm_count": 39413,
+   "osm_area_m2": 6622716.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40133",
+   "name": "福岡市中央区",
+   "osm_count": 24475,
+   "osm_area_m2": 4233651.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40134",
+   "name": "福岡市南区",
+   "osm_count": 59477,
+   "osm_area_m2": 6435427.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40135",
+   "name": "福岡市西区",
+   "osm_count": 61710,
+   "osm_area_m2": 7626168.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40136",
+   "name": "福岡市城南区",
+   "osm_count": 30649,
+   "osm_area_m2": 3360271.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40137",
+   "name": "福岡市早良区",
+   "osm_count": 56252,
+   "osm_area_m2": 5892622.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40202",
+   "name": "大牟田市",
+   "osm_count": 47013,
+   "osm_area_m2": 7003523.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40203",
+   "name": "久留米市",
+   "osm_count": 94493,
+   "osm_area_m2": 15090095.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40204",
+   "name": "直方市",
+   "osm_count": 2832,
+   "osm_area_m2": 571542.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40205",
+   "name": "飯塚市",
+   "osm_count": 3373,
+   "osm_area_m2": 1896509.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40206",
+   "name": "田川市",
+   "osm_count": 144,
+   "osm_area_m2": 153789.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40207",
+   "name": "柳川市",
+   "osm_count": 9728,
+   "osm_area_m2": 1555868.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40210",
+   "name": "八女市",
+   "osm_count": 8257,
+   "osm_area_m2": 1318599.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40211",
+   "name": "筑後市",
+   "osm_count": 32563,
+   "osm_area_m2": 4793709.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40212",
+   "name": "大川市",
+   "osm_count": 13067,
+   "osm_area_m2": 2522944.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40213",
+   "name": "行橋市",
+   "osm_count": 434,
+   "osm_area_m2": 280855.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40214",
+   "name": "豊前市",
+   "osm_count": 644,
+   "osm_area_m2": 185193.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40215",
+   "name": "中間市",
+   "osm_count": 110,
+   "osm_area_m2": 129856.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40216",
+   "name": "小郡市",
+   "osm_count": 26874,
+   "osm_area_m2": 3598748.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40217",
+   "name": "筑紫野市",
+   "osm_count": 3373,
+   "osm_area_m2": 867845.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40218",
+   "name": "春日市",
+   "osm_count": 1355,
+   "osm_area_m2": 630254.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40219",
+   "name": "大野城市",
+   "osm_count": 1038,
+   "osm_area_m2": 497842.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40220",
+   "name": "宗像市",
+   "osm_count": 2187,
+   "osm_area_m2": 519309.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40221",
+   "name": "太宰府市",
+   "osm_count": 4510,
+   "osm_area_m2": 886467.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40223",
+   "name": "古賀市",
+   "osm_count": 2041,
+   "osm_area_m2": 852374.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40224",
+   "name": "福津市",
+   "osm_count": 5121,
+   "osm_area_m2": 731753.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40225",
+   "name": "うきは市",
+   "osm_count": 24839,
+   "osm_area_m2": 3786520.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40226",
+   "name": "宮若市",
+   "osm_count": 205,
+   "osm_area_m2": 704208.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40227",
+   "name": "嘉麻市",
+   "osm_count": 104,
+   "osm_area_m2": 184254.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40228",
+   "name": "朝倉市",
+   "osm_count": 34372,
+   "osm_area_m2": 6556464.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40229",
+   "name": "みやま市",
+   "osm_count": 15010,
+   "osm_area_m2": 2453596.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40230",
+   "name": "糸島市",
+   "osm_count": 3657,
+   "osm_area_m2": 946521.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40231",
+   "name": "那珂川市",
+   "osm_count": 606,
+   "osm_area_m2": 316039.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40341",
+   "name": "宇美町",
+   "osm_count": 136,
+   "osm_area_m2": 105002.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40342",
+   "name": "篠栗町",
+   "osm_count": 148,
+   "osm_area_m2": 174507.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40343",
+   "name": "志免町",
+   "osm_count": 211,
+   "osm_area_m2": 135682.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40344",
+   "name": "須恵町",
+   "osm_count": 197,
+   "osm_area_m2": 166278.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40345",
+   "name": "新宮町",
+   "osm_count": 674,
+   "osm_area_m2": 404683.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40348",
+   "name": "久山町",
+   "osm_count": 621,
+   "osm_area_m2": 383426.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40349",
+   "name": "粕屋町",
+   "osm_count": 261,
+   "osm_area_m2": 330737.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40381",
+   "name": "芦屋町",
+   "osm_count": 157,
+   "osm_area_m2": 110561.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40382",
+   "name": "水巻町",
+   "osm_count": 144,
+   "osm_area_m2": 87889.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40383",
+   "name": "岡垣町",
+   "osm_count": 132,
+   "osm_area_m2": 105571.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40384",
+   "name": "遠賀町",
+   "osm_count": 73,
+   "osm_area_m2": 34205.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40401",
+   "name": "小竹町",
+   "osm_count": 23,
+   "osm_area_m2": 64817.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40402",
+   "name": "鞍手町",
+   "osm_count": 315,
+   "osm_area_m2": 239832.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40421",
+   "name": "桂川町",
+   "osm_count": 79,
+   "osm_area_m2": 62667.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40447",
+   "name": "筑前町",
+   "osm_count": 2388,
+   "osm_area_m2": 416376.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40448",
+   "name": "東峰村",
+   "osm_count": 2501,
+   "osm_area_m2": 324747.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40503",
+   "name": "大刀洗町",
+   "osm_count": 7282,
+   "osm_area_m2": 1213804.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40522",
+   "name": "大木町",
+   "osm_count": 6004,
+   "osm_area_m2": 1198632.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40544",
+   "name": "広川町",
+   "osm_count": 838,
+   "osm_area_m2": 445761.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40601",
+   "name": "香春町",
+   "osm_count": 39,
+   "osm_area_m2": 15472.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40602",
+   "name": "添田町",
+   "osm_count": 7104,
+   "osm_area_m2": 898676.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40604",
+   "name": "糸田町",
+   "osm_count": 12,
+   "osm_area_m2": 9114.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40605",
+   "name": "川崎町",
+   "osm_count": 1278,
+   "osm_area_m2": 195593.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40608",
+   "name": "大任町",
+   "osm_count": 463,
+   "osm_area_m2": 69267.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40609",
+   "name": "赤村",
+   "osm_count": 336,
+   "osm_area_m2": 56300.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40610",
+   "name": "福智町",
+   "osm_count": 558,
+   "osm_area_m2": 175100.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40621",
+   "name": "苅田町",
+   "osm_count": 1022,
+   "osm_area_m2": 1715762.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40625",
+   "name": "みやこ町",
+   "osm_count": 2394,
+   "osm_area_m2": 369158.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40642",
+   "name": "吉富町",
+   "osm_count": 256,
+   "osm_area_m2": 63834.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40646",
+   "name": "上毛町",
+   "osm_count": 1747,
+   "osm_area_m2": 339759.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "40647",
+   "name": "築上町",
+   "osm_count": 534,
+   "osm_area_m2": 111040.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41201",
+   "name": "佐賀市",
+   "osm_count": 101822,
+   "osm_area_m2": 15090527.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41202",
+   "name": "唐津市",
+   "osm_count": 58964,
+   "osm_area_m2": 10177293.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41203",
+   "name": "鳥栖市",
+   "osm_count": 30936,
+   "osm_area_m2": 5318241.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41204",
+   "name": "多久市",
+   "osm_count": 11177,
+   "osm_area_m2": 1777531.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41205",
+   "name": "伊万里市",
+   "osm_count": 24066,
+   "osm_area_m2": 3964272.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41206",
+   "name": "武雄市",
+   "osm_count": 16739,
+   "osm_area_m2": 2647364.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41207",
+   "name": "鹿島市",
+   "osm_count": 11746,
+   "osm_area_m2": 1706079.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41208",
+   "name": "小城市",
+   "osm_count": 20360,
+   "osm_area_m2": 2977815.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41209",
+   "name": "嬉野市",
+   "osm_count": 15078,
+   "osm_area_m2": 2043543.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41210",
+   "name": "神埼市",
+   "osm_count": 17045,
+   "osm_area_m2": 2603684.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41327",
+   "name": "吉野ヶ里町",
+   "osm_count": 8245,
+   "osm_area_m2": 1466972.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41341",
+   "name": "基山町",
+   "osm_count": 8591,
+   "osm_area_m2": 1246756.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41345",
+   "name": "上峰町",
+   "osm_count": 4226,
+   "osm_area_m2": 895448.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41346",
+   "name": "みやき町",
+   "osm_count": 14691,
+   "osm_area_m2": 2214579.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41387",
+   "name": "玄海町",
+   "osm_count": 1128,
+   "osm_area_m2": 296462.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41401",
+   "name": "有田町",
+   "osm_count": 13379,
+   "osm_area_m2": 1908955.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41423",
+   "name": "大町町",
+   "osm_count": 3097,
+   "osm_area_m2": 565345.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41424",
+   "name": "江北町",
+   "osm_count": 4346,
+   "osm_area_m2": 792677.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41425",
+   "name": "白石町",
+   "osm_count": 16306,
+   "osm_area_m2": 2466929.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "41441",
+   "name": "太良町",
+   "osm_count": 747,
+   "osm_area_m2": 148818.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42201",
+   "name": "長崎市",
+   "osm_count": 160151,
+   "osm_area_m2": 17218897.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42202",
+   "name": "佐世保市",
+   "osm_count": 7509,
+   "osm_area_m2": 2506835.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42203",
+   "name": "島原市",
+   "osm_count": 1124,
+   "osm_area_m2": 531869.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42204",
+   "name": "諫早市",
+   "osm_count": 14909,
+   "osm_area_m2": 2176645.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42205",
+   "name": "大村市",
+   "osm_count": 43767,
+   "osm_area_m2": 6035259.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42207",
+   "name": "平戸市",
+   "osm_count": 462,
+   "osm_area_m2": 100306.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42208",
+   "name": "松浦市",
+   "osm_count": 12191,
+   "osm_area_m2": 1719266.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42209",
+   "name": "対馬市",
+   "osm_count": 29103,
+   "osm_area_m2": 3159434.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42210",
+   "name": "壱岐市",
+   "osm_count": 30416,
+   "osm_area_m2": 3637040.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42211",
+   "name": "五島市",
+   "osm_count": 1663,
+   "osm_area_m2": 299697.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42212",
+   "name": "西海市",
+   "osm_count": 2156,
+   "osm_area_m2": 605084.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42213",
+   "name": "雲仙市",
+   "osm_count": 881,
+   "osm_area_m2": 397626.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42214",
+   "name": "南島原市",
+   "osm_count": 7325,
+   "osm_area_m2": 1248719.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42307",
+   "name": "長与町",
+   "osm_count": 1051,
+   "osm_area_m2": 247918.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42308",
+   "name": "時津町",
+   "osm_count": 6303,
+   "osm_area_m2": 1049223.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42321",
+   "name": "東彼杵町",
+   "osm_count": 496,
+   "osm_area_m2": 105526.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42322",
+   "name": "川棚町",
+   "osm_count": 170,
+   "osm_area_m2": 140615.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42323",
+   "name": "波佐見町",
+   "osm_count": 12054,
+   "osm_area_m2": 1618052.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42383",
+   "name": "小値賀町",
+   "osm_count": 354,
+   "osm_area_m2": 62713.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42391",
+   "name": "佐々町",
+   "osm_count": 894,
+   "osm_area_m2": 283149.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "42411",
+   "name": "新上五島町",
+   "osm_count": 156,
+   "osm_area_m2": 214949.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43101",
+   "name": "熊本市中央区",
+   "osm_count": 38041,
+   "osm_area_m2": 5871326.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43102",
+   "name": "熊本市東区",
+   "osm_count": 55930,
+   "osm_area_m2": 7998164.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43103",
+   "name": "熊本市西区",
+   "osm_count": 30624,
+   "osm_area_m2": 4464994.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43104",
+   "name": "熊本市南区",
+   "osm_count": 53406,
+   "osm_area_m2": 8499790.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43105",
+   "name": "熊本市北区",
+   "osm_count": 49422,
+   "osm_area_m2": 7722152.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43202",
+   "name": "八代市",
+   "osm_count": 82639,
+   "osm_area_m2": 15121159.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43203",
+   "name": "人吉市",
+   "osm_count": 17937,
+   "osm_area_m2": 2379458.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43204",
+   "name": "荒尾市",
+   "osm_count": 6063,
+   "osm_area_m2": 940210.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43205",
+   "name": "水俣市",
+   "osm_count": 12486,
+   "osm_area_m2": 1629391.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43206",
+   "name": "玉名市",
+   "osm_count": 51430,
+   "osm_area_m2": 6670485.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43208",
+   "name": "山鹿市",
+   "osm_count": 2258,
+   "osm_area_m2": 454367.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43210",
+   "name": "菊池市",
+   "osm_count": 15115,
+   "osm_area_m2": 2649229.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43211",
+   "name": "宇土市",
+   "osm_count": 13238,
+   "osm_area_m2": 2021783.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43212",
+   "name": "上天草市",
+   "osm_count": 836,
+   "osm_area_m2": 201010.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43213",
+   "name": "宇城市",
+   "osm_count": 28975,
+   "osm_area_m2": 4918715.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43214",
+   "name": "阿蘇市",
+   "osm_count": 23044,
+   "osm_area_m2": 4249028.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43215",
+   "name": "天草市",
+   "osm_count": 1585,
+   "osm_area_m2": 689989.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43216",
+   "name": "合志市",
+   "osm_count": 3802,
+   "osm_area_m2": 1004722.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43348",
+   "name": "美里町",
+   "osm_count": 591,
+   "osm_area_m2": 166681.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43364",
+   "name": "玉東町",
+   "osm_count": 1839,
+   "osm_area_m2": 288924.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43367",
+   "name": "南関町",
+   "osm_count": 147,
+   "osm_area_m2": 151152.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43368",
+   "name": "長洲町",
+   "osm_count": 835,
+   "osm_area_m2": 163709.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43369",
+   "name": "和水町",
+   "osm_count": 476,
+   "osm_area_m2": 131038.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43403",
+   "name": "大津町",
+   "osm_count": 15181,
+   "osm_area_m2": 3116975.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43404",
+   "name": "菊陽町",
+   "osm_count": 5645,
+   "osm_area_m2": 1268606.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43423",
+   "name": "南小国町",
+   "osm_count": 440,
+   "osm_area_m2": 79984.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43424",
+   "name": "小国町",
+   "osm_count": 209,
+   "osm_area_m2": 48270.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43425",
+   "name": "産山村",
+   "osm_count": 230,
+   "osm_area_m2": 67615.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43428",
+   "name": "高森町",
+   "osm_count": 6848,
+   "osm_area_m2": 1157876.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43432",
+   "name": "西原村",
+   "osm_count": 5077,
+   "osm_area_m2": 875825.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43433",
+   "name": "南阿蘇村",
+   "osm_count": 11241,
+   "osm_area_m2": 1819404.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43441",
+   "name": "御船町",
+   "osm_count": 12012,
+   "osm_area_m2": 1610318.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43442",
+   "name": "嘉島町",
+   "osm_count": 3860,
+   "osm_area_m2": 798244.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43443",
+   "name": "益城町",
+   "osm_count": 15646,
+   "osm_area_m2": 2415854.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43444",
+   "name": "甲佐町",
+   "osm_count": 1136,
+   "osm_area_m2": 189710.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43447",
+   "name": "山都町",
+   "osm_count": 8278,
+   "osm_area_m2": 1266048.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43468",
+   "name": "氷川町",
+   "osm_count": 7804,
+   "osm_area_m2": 1407219.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43482",
+   "name": "芦北町",
+   "osm_count": 6872,
+   "osm_area_m2": 961482.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43484",
+   "name": "津奈木町",
+   "osm_count": 3407,
+   "osm_area_m2": 440301.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43501",
+   "name": "錦町",
+   "osm_count": 6184,
+   "osm_area_m2": 1030810.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43505",
+   "name": "多良木町",
+   "osm_count": 7875,
+   "osm_area_m2": 942773.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43506",
+   "name": "湯前町",
+   "osm_count": 3394,
+   "osm_area_m2": 459432.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43507",
+   "name": "水上村",
+   "osm_count": 801,
+   "osm_area_m2": 105499.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43510",
+   "name": "相良村",
+   "osm_count": 1874,
+   "osm_area_m2": 296142.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43511",
+   "name": "五木村",
+   "osm_count": 1657,
+   "osm_area_m2": 159586.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43512",
+   "name": "山江村",
+   "osm_count": 236,
+   "osm_area_m2": 35217.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43513",
+   "name": "球磨村",
+   "osm_count": 2470,
+   "osm_area_m2": 260400.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43514",
+   "name": "あさぎり町",
+   "osm_count": 11773,
+   "osm_area_m2": 1805181.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "43531",
+   "name": "苓北町",
+   "osm_count": 170,
+   "osm_area_m2": 106383.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44201",
+   "name": "大分市",
+   "osm_count": 13680,
+   "osm_area_m2": 4999708.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44202",
+   "name": "別府市",
+   "osm_count": 44534,
+   "osm_area_m2": 5460944.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44203",
+   "name": "中津市",
+   "osm_count": 17016,
+   "osm_area_m2": 3234909.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44204",
+   "name": "日田市",
+   "osm_count": 38578,
+   "osm_area_m2": 5631280.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44205",
+   "name": "佐伯市",
+   "osm_count": 7157,
+   "osm_area_m2": 1520364.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44206",
+   "name": "臼杵市",
+   "osm_count": 18907,
+   "osm_area_m2": 2367359.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44207",
+   "name": "津久見市",
+   "osm_count": 728,
+   "osm_area_m2": 102298.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44208",
+   "name": "竹田市",
+   "osm_count": 1012,
+   "osm_area_m2": 254185.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44209",
+   "name": "豊後高田市",
+   "osm_count": 135,
+   "osm_area_m2": 94287.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44210",
+   "name": "杵築市",
+   "osm_count": 506,
+   "osm_area_m2": 161222.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44211",
+   "name": "宇佐市",
+   "osm_count": 5313,
+   "osm_area_m2": 935928.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44212",
+   "name": "豊後大野市",
+   "osm_count": 220,
+   "osm_area_m2": 153880.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44213",
+   "name": "由布市",
+   "osm_count": 25850,
+   "osm_area_m2": 3370279.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44214",
+   "name": "国東市",
+   "osm_count": 135,
+   "osm_area_m2": 99750.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44322",
+   "name": "姫島村",
+   "osm_count": 49,
+   "osm_area_m2": 11117.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44341",
+   "name": "日出町",
+   "osm_count": 413,
+   "osm_area_m2": 181554.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44461",
+   "name": "九重町",
+   "osm_count": 644,
+   "osm_area_m2": 108932.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "44462",
+   "name": "玖珠町",
+   "osm_count": 777,
+   "osm_area_m2": 190562.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45201",
+   "name": "宮崎市",
+   "osm_count": 19237,
+   "osm_area_m2": 4044288.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45202",
+   "name": "都城市",
+   "osm_count": 19229,
+   "osm_area_m2": 3805009.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45203",
+   "name": "延岡市",
+   "osm_count": 12255,
+   "osm_area_m2": 2410436.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45204",
+   "name": "日南市",
+   "osm_count": 1853,
+   "osm_area_m2": 354335.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45205",
+   "name": "小林市",
+   "osm_count": 47,
+   "osm_area_m2": 22192.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45206",
+   "name": "日向市",
+   "osm_count": 644,
+   "osm_area_m2": 275419.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45207",
+   "name": "串間市",
+   "osm_count": 738,
+   "osm_area_m2": 203400.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45208",
+   "name": "西都市",
+   "osm_count": 576,
+   "osm_area_m2": 223740.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45209",
+   "name": "えびの市",
+   "osm_count": 226,
+   "osm_area_m2": 163575.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45341",
+   "name": "三股町",
+   "osm_count": 1315,
+   "osm_area_m2": 286172.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45361",
+   "name": "高原町",
+   "osm_count": 20,
+   "osm_area_m2": 10604.4,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45382",
+   "name": "国富町",
+   "osm_count": 587,
+   "osm_area_m2": 175255.8,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45383",
+   "name": "綾町",
+   "osm_count": 42,
+   "osm_area_m2": 33281.5,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45401",
+   "name": "高鍋町",
+   "osm_count": 96,
+   "osm_area_m2": 89860.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45402",
+   "name": "新富町",
+   "osm_count": 8107,
+   "osm_area_m2": 1252904.0,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45403",
+   "name": "西米良村",
+   "osm_count": 61,
+   "osm_area_m2": 14318.2,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45404",
+   "name": "木城町",
+   "osm_count": 143,
+   "osm_area_m2": 50261.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45405",
+   "name": "川南町",
+   "osm_count": 35,
+   "osm_area_m2": 5542.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45406",
+   "name": "都農町",
+   "osm_count": 22,
+   "osm_area_m2": 15735.6,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45421",
+   "name": "門川町",
+   "osm_count": 84,
+   "osm_area_m2": 28457.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45429",
+   "name": "諸塚村",
+   "osm_count": 3,
+   "osm_area_m2": 410.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45430",
+   "name": "椎葉村",
+   "osm_count": 70,
+   "osm_area_m2": 22306.9,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45431",
+   "name": "美郷町",
+   "osm_count": 66,
+   "osm_area_m2": 14659.1,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45441",
+   "name": "高千穂町",
+   "osm_count": 157,
+   "osm_area_m2": 44938.3,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45442",
+   "name": "日之影町",
+   "osm_count": 48,
+   "osm_area_m2": 9744.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "45443",
+   "name": "五ヶ瀬町",
+   "osm_count": 204,
+   "osm_area_m2": 45695.7,
+   "updated": "2026-12-30"
+  },
+  {
+   "code": "46201",
+   "name": "鹿児島市",
+   "osm_count": 251367,
+   "osm_area_m2": 28130104.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46203",
+   "name": "鹿屋市",
+   "osm_count": 3583,
+   "osm_area_m2": 1067587.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46204",
+   "name": "枕崎市",
+   "osm_count": 195,
+   "osm_area_m2": 180130.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46206",
+   "name": "阿久根市",
+   "osm_count": 411,
+   "osm_area_m2": 274013.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46208",
+   "name": "出水市",
+   "osm_count": 1099,
+   "osm_area_m2": 425771.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46210",
+   "name": "指宿市",
+   "osm_count": 16451,
+   "osm_area_m2": 2209701.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46213",
+   "name": "西之表市",
+   "osm_count": 1256,
+   "osm_area_m2": 229499.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46214",
+   "name": "垂水市",
+   "osm_count": 7240,
+   "osm_area_m2": 808432.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46215",
+   "name": "薩摩川内市",
+   "osm_count": 6534,
+   "osm_area_m2": 1208585.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46216",
+   "name": "日置市",
+   "osm_count": 2288,
+   "osm_area_m2": 686367.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46217",
+   "name": "曽於市",
+   "osm_count": 7081,
+   "osm_area_m2": 1270046.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46218",
+   "name": "霧島市",
+   "osm_count": 81883,
+   "osm_area_m2": 11386034.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46219",
+   "name": "いちき串木野市",
+   "osm_count": 555,
+   "osm_area_m2": 180254.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46220",
+   "name": "南さつま市",
+   "osm_count": 10456,
+   "osm_area_m2": 1436944.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46221",
+   "name": "志布志市",
+   "osm_count": 1253,
+   "osm_area_m2": 505637.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46222",
+   "name": "奄美市",
+   "osm_count": 3876,
+   "osm_area_m2": 754589.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46223",
+   "name": "南九州市",
+   "osm_count": 3902,
+   "osm_area_m2": 763853.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46224",
+   "name": "伊佐市",
+   "osm_count": 223,
+   "osm_area_m2": 125365.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46225",
+   "name": "姶良市",
+   "osm_count": 41669,
+   "osm_area_m2": 5556504.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46303",
+   "name": "三島村",
+   "osm_count": 507,
+   "osm_area_m2": 50172.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46304",
+   "name": "十島村",
+   "osm_count": 1071,
+   "osm_area_m2": 91107.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46392",
+   "name": "さつま町",
+   "osm_count": 302,
+   "osm_area_m2": 96826.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46404",
+   "name": "長島町",
+   "osm_count": 1568,
+   "osm_area_m2": 285007.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46452",
+   "name": "湧水町",
+   "osm_count": 1053,
+   "osm_area_m2": 169383.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46468",
+   "name": "大崎町",
+   "osm_count": 178,
+   "osm_area_m2": 52098.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46482",
+   "name": "東串良町",
+   "osm_count": 69,
+   "osm_area_m2": 218487.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46490",
+   "name": "錦江町",
+   "osm_count": 2729,
+   "osm_area_m2": 326209.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46491",
+   "name": "南大隅町",
+   "osm_count": 364,
+   "osm_area_m2": 59763.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46492",
+   "name": "肝付町",
+   "osm_count": 5099,
+   "osm_area_m2": 773100.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46501",
+   "name": "中種子町",
+   "osm_count": 386,
+   "osm_area_m2": 119889.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46502",
+   "name": "南種子町",
+   "osm_count": 311,
+   "osm_area_m2": 120019.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46505",
+   "name": "屋久島町",
+   "osm_count": 3883,
+   "osm_area_m2": 640054.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46523",
+   "name": "大和村",
+   "osm_count": 336,
+   "osm_area_m2": 35216.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46524",
+   "name": "宇検村",
+   "osm_count": 201,
+   "osm_area_m2": 31213.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46525",
+   "name": "瀬戸内町",
+   "osm_count": 2484,
+   "osm_area_m2": 272030.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46527",
+   "name": "龍郷町",
+   "osm_count": 781,
+   "osm_area_m2": 160416.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46529",
+   "name": "喜界町",
+   "osm_count": 424,
+   "osm_area_m2": 172214.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46530",
+   "name": "徳之島町",
+   "osm_count": 436,
+   "osm_area_m2": 150852.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46531",
+   "name": "天城町",
+   "osm_count": 715,
+   "osm_area_m2": 156791.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46532",
+   "name": "伊仙町",
+   "osm_count": 1420,
+   "osm_area_m2": 261057.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46533",
+   "name": "和泊町",
+   "osm_count": 338,
+   "osm_area_m2": 106442.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46534",
+   "name": "知名町",
+   "osm_count": 210,
+   "osm_area_m2": 73552.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "46535",
+   "name": "与論町",
+   "osm_count": 5286,
+   "osm_area_m2": 825958.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47201",
+   "name": "那覇市",
+   "osm_count": 56457,
+   "osm_area_m2": 9507338.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47205",
+   "name": "宜野湾市",
+   "osm_count": 21202,
+   "osm_area_m2": 3582076.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47207",
+   "name": "石垣市",
+   "osm_count": 22575,
+   "osm_area_m2": 3780750.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47208",
+   "name": "浦添市",
+   "osm_count": 21184,
+   "osm_area_m2": 4247572.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47209",
+   "name": "名護市",
+   "osm_count": 2213,
+   "osm_area_m2": 928808.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47210",
+   "name": "糸満市",
+   "osm_count": 1063,
+   "osm_area_m2": 461795.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47211",
+   "name": "沖縄市",
+   "osm_count": 3499,
+   "osm_area_m2": 1279838.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47212",
+   "name": "豊見城市",
+   "osm_count": 5732,
+   "osm_area_m2": 1470002.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47213",
+   "name": "うるま市",
+   "osm_count": 3448,
+   "osm_area_m2": 1375691.4,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47214",
+   "name": "宮古島市",
+   "osm_count": 32031,
+   "osm_area_m2": 5832030.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47215",
+   "name": "南城市",
+   "osm_count": 1825,
+   "osm_area_m2": 475771.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47301",
+   "name": "国頭村",
+   "osm_count": 3050,
+   "osm_area_m2": 474942.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47302",
+   "name": "大宜味村",
+   "osm_count": 894,
+   "osm_area_m2": 142350.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47303",
+   "name": "東村",
+   "osm_count": 363,
+   "osm_area_m2": 89314.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47306",
+   "name": "今帰仁村",
+   "osm_count": 1409,
+   "osm_area_m2": 297386.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47308",
+   "name": "本部町",
+   "osm_count": 1387,
+   "osm_area_m2": 334456.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47311",
+   "name": "恩納村",
+   "osm_count": 2163,
+   "osm_area_m2": 565230.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47313",
+   "name": "宜野座村",
+   "osm_count": 363,
+   "osm_area_m2": 121412.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47314",
+   "name": "金武町",
+   "osm_count": 439,
+   "osm_area_m2": 325384.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47315",
+   "name": "伊江村",
+   "osm_count": 985,
+   "osm_area_m2": 215160.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47324",
+   "name": "読谷村",
+   "osm_count": 11152,
+   "osm_area_m2": 1806456.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47325",
+   "name": "嘉手納町",
+   "osm_count": 679,
+   "osm_area_m2": 369439.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47326",
+   "name": "北谷町",
+   "osm_count": 2112,
+   "osm_area_m2": 853903.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47327",
+   "name": "北中城村",
+   "osm_count": 4699,
+   "osm_area_m2": 861726.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47328",
+   "name": "中城村",
+   "osm_count": 8662,
+   "osm_area_m2": 1212138.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47329",
+   "name": "西原町",
+   "osm_count": 10538,
+   "osm_area_m2": 1878626.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47348",
+   "name": "与那原町",
+   "osm_count": 911,
+   "osm_area_m2": 231600.8,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47350",
+   "name": "南風原町",
+   "osm_count": 1641,
+   "osm_area_m2": 533079.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47353",
+   "name": "渡嘉敷村",
+   "osm_count": 969,
+   "osm_area_m2": 82542.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47354",
+   "name": "座間味村",
+   "osm_count": 1156,
+   "osm_area_m2": 92229.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47355",
+   "name": "粟国村",
+   "osm_count": 877,
+   "osm_area_m2": 113053.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47356",
+   "name": "渡名喜村",
+   "osm_count": 358,
+   "osm_area_m2": 38782.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47357",
+   "name": "南大東村",
+   "osm_count": 1077,
+   "osm_area_m2": 156008.7,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47358",
+   "name": "北大東村",
+   "osm_count": 94,
+   "osm_area_m2": 34240.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47359",
+   "name": "伊平屋村",
+   "osm_count": 1653,
+   "osm_area_m2": 188995.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47360",
+   "name": "伊是名村",
+   "osm_count": 1473,
+   "osm_area_m2": 225895.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47361",
+   "name": "久米島町",
+   "osm_count": 3429,
+   "osm_area_m2": 628566.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47362",
+   "name": "八重瀬町",
+   "osm_count": 4054,
+   "osm_area_m2": 631955.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47375",
+   "name": "多良間村",
+   "osm_count": 1184,
+   "osm_area_m2": 216735.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47381",
+   "name": "竹富町",
+   "osm_count": 4085,
+   "osm_area_m2": 661008.3,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "47382",
+   "name": "与那国町",
+   "osm_count": 1260,
+   "osm_area_m2": 216839.3,
    "updated": "2026-12-29"
   }
  ]

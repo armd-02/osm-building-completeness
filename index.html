@@ -7,6 +7,14 @@
 <style>
   body { font-family: sans-serif; max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.7; }
   code { background: #f0f0f0; padding: 0 .3em; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5em; }
+  th, td { border: 1px solid #ccc; padding: .3em .6em; text-align: right; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+  th { cursor: pointer; background: #f0f0f0; user-select: none; white-space: nowrap; }
+  th .arrow { font-size: .8em; }
+  #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
+  #table-status { margin-top: 1em; }
+  #table-summary { margin-top: 1em; color: #555; }
 </style>
 </head>
 <body>
@@ -18,6 +26,115 @@
   <li><code>by-code/&lt;自治体コード&gt;.json</code> — 自治体ごとの集計値と2kmメッシュ別内訳（例: <a href="by-code/27207.json">高槻市 27207</a>）</li>
 </ul>
 <p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
+
+<h2>データ一覧</h2>
+<p id="table-summary"></p>
+<input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
+<div id="table-status" role="status">読み込み中…</div>
+
+<script>
+(function () {
+  'use strict';
+  var summaryEl = document.getElementById('table-summary');
+  var statusEl = document.getElementById('table-status');
+  var filterEl = document.getElementById('table-filter');
+  var items = null;
+  var sortKey = 'code';   // 初期表示はコード昇順
+  var sortAsc = true;
+
+  var COLUMNS = [
+    { key: 'code', label: '自治体コード', type: 'text' },
+    { key: 'name', label: '自治体名', type: 'text' },
+    { key: 'osm_count', label: 'OSM建物棟数', type: 'number' },
+    { key: 'osm_area_m2', label: '面積（㎡）', type: 'number' },
+    { key: 'updated', label: '更新日', type: 'text' },
+  ];
+
+  function formatCount(n) {
+    return Number(n).toLocaleString('ja-JP');
+  }
+  function formatArea(n) {
+    // 面積は元の値そのままを小数第1位まで表示
+    return Number(n).toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  function visibleItems() {
+    var q = filterEl.value.trim().toLowerCase();
+    var list = items || [];
+    if (q) {
+      list = list.filter(function (it) {
+        return String(it.name).toLowerCase().indexOf(q) !== -1
+          || String(it.code).indexOf(q) !== -1;
+      });
+    }
+    list = list.slice();
+    var col = COLUMNS.filter(function (c) { return c.key === sortKey; })[0];
+    list.sort(function (a, b) {
+      var av = a[sortKey], bv = b[sortKey];
+      if (col.type === 'number') {
+        av = Number(av); bv = Number(bv);
+        return sortAsc ? av - bv : bv - av;
+      }
+      av = String(av); bv = String(bv);
+      return sortAsc ? av.localeCompare(bv, 'ja') : bv.localeCompare(av, 'ja');
+    });
+    return list;
+  }
+
+  function renderHead() {
+    return '<tr>' + COLUMNS.map(function (c) {
+      var arrow = (c.key === sortKey) ? (sortAsc ? ' ▲' : ' ▼') : '';
+      return '<th data-key="' + c.key + '" aria-sort="' +
+        (c.key === sortKey ? (sortAsc ? 'ascending' : 'descending') : 'none') +
+        '">' + c.label + '<span class="arrow">' + arrow + '</span></th>';
+    }).join('') + '</tr>';
+  }
+
+  function render() {
+    if (!items) return;
+    var list = visibleItems();
+    var rows = list.map(function (it) {
+      return '<tr>' +
+        '<td>' + it.code + '</td>' +
+        '<td><a href="by-code/' + encodeURIComponent(it.code) + '.json">' + it.name + '</a></td>' +
+        '<td>' + formatCount(it.osm_count) + '</td>' +
+        '<td>' + formatArea(it.osm_area_m2) + '</td>' +
+        '<td>' + it.updated + '</td>' +
+        '</tr>';
+    }).join('');
+    statusEl.innerHTML = '<table>' + renderHead() +
+      (rows ? rows : '<tr><td colspan="5">該当する自治体はありません</td></tr>') +
+      '</table>';
+    Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
+      th.addEventListener('click', function () {
+        var key = th.getAttribute('data-key');
+        if (sortKey === key) { sortAsc = !sortAsc; }
+        else { sortKey = key; sortAsc = true; }
+        render();
+      });
+    });
+  }
+
+  filterEl.addEventListener('input', render);
+
+  fetch('index.json', { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.items)) throw new Error('不正な形式');
+      items = data.items;
+      summaryEl.textContent = '全' + data.count + '件（一覧生成日: ' + data.generated + '）';
+      render();
+    })
+    .catch(function () {
+      statusEl.textContent = 'データ一覧の読み込みに失敗しました。時間をおいてもう一度お試しください。';
+      filterEl.disabled = true;
+    });
+})();
+</script>
+
 <p>地図データ: © OpenStreetMap contributors (ODbL)</p>
 </body>
 </html>

@@ -37,7 +37,13 @@
   // 1件でもあれば濃い青へ向かう。64件で最も濃く
   var DARKEST_COUNT = 64;
 
-  var map = L.map('map').setView([36.5, 138], 6);
+  var map = L.map('map');
+  // 初期表示は日本全体（南西 [31.0, 129.0] 〜 北東 [45.6, 146.0]）
+  map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
+  // 輪郭線用のペイン: 既定の overlayPane(zIndex 400) より下にして
+  // ダウンロード済みの塗り矩形より手前に来ないようにする
+  map.createPane('mesh-outlines');
+  map.getPane('mesh-outlines').style.zIndex = 350;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 14,
     attribution: '&copy; OpenStreetMap contributors',
@@ -84,6 +90,28 @@
     };
     legend.addTo(map);
   }
+
+  // 全国の1次メッシュの輪郭（塗りなし・細い灰色）を描く。
+  // primaries.json が無い/読めない場合は何も描かずに正常動作を継続する
+  fetch('primaries.json', { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      (data.codes || []).forEach(function (code) {
+        L.rectangle(meshBounds(code), {
+          pane: 'mesh-outlines',
+          color: '#999',
+          weight: 1,
+          fill: false, // 塗りなし
+          interactive: false,
+        }).addTo(map);
+      });
+    })
+    .catch(function () {
+      // 輪郭は任意要素なので失敗しても黙って続行
+    });
 
   fetch('mesh-status.json', { cache: 'no-cache' })
     .then(function (res) {

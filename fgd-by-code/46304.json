@@ -1,0 +1,18 @@
+{
+ "code": "46304",
+ "name": "十島村",
+ "fgd_count": 404,
+ "fgd_area_m2": 66898.8,
+ "by_type": {
+  "普通建物": {
+   "count": 401,
+   "area_m2": 66073.2
+  },
+  "普通無壁舎": {
+   "count": 3,
+   "area_m2": 825.6
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

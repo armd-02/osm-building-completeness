@@ -1,0 +1,18 @@
+{
+ "code": "33586",
+ "name": "新庄村",
+ "fgd_count": 486,
+ "fgd_area_m2": 106804.6,
+ "by_type": {
+  "普通無壁舎": {
+   "count": 6,
+   "area_m2": 4490.9
+  },
+  "普通建物": {
+   "count": 480,
+   "area_m2": 102313.7
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

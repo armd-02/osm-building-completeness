@@ -1,0 +1,14 @@
+{
+ "code": "46523",
+ "name": "大和村",
+ "fgd_count": 554,
+ "fgd_area_m2": 98397.1,
+ "by_type": {
+  "普通建物": {
+   "count": 554,
+   "area_m2": 98397.1
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

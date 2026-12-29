@@ -1,0 +1,14 @@
+{
+ "code": "01517",
+ "name": "礼文町",
+ "fgd_count": 1404,
+ "fgd_area_m2": 245772.2,
+ "by_type": {
+  "普通建物": {
+   "count": 1404,
+   "area_m2": 245772.2
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

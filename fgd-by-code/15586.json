@@ -1,0 +1,14 @@
+{
+ "code": "15586",
+ "name": "粟島浦村",
+ "fgd_count": 187,
+ "fgd_area_m2": 42568.1,
+ "by_type": {
+  "普通建物": {
+   "count": 187,
+   "area_m2": 42568.1
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

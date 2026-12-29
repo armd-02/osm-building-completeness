@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建物カバー率マップ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { padding: .6em 1em; }
+  h1 { font-size: 1.2em; margin: 0 0 .2em; }
+  #status { padding: 0 1em; color: #a00; }
+  #status:empty { display: none; }
+  #map { height: 70vh; }
+  .legend { background: #fff; padding: .5em .7em; border: 1px solid #ccc; border-radius: 4px; line-height: 1.5; font-size: .85em; }
+  .legend .gradient { height: 1em; width: 10em; background: linear-gradient(to right, #f00, #fa0, #0a0); }
+  .legend .labels { display: flex; justify-content: space-between; }
+  .legend .empty { display: inline-block; width: 1.4em; height: .8em; border: 1px solid #999; vertical-align: middle; }
+</style>
+</head>
+<body>
+<header>
+  <h1>建物カバー率マップ</h1>
+  <nav aria-label="関連ページ"><a href="index.html">トップ</a> | <a href="mesh.html">基盤地図情報ダウンロード状況</a></nav>
+</header>
+<div id="status" role="status"></div>
+<div id="map"></div>
+<p style="padding:.4em 1em; color:#555;">地図データ: © OpenStreetMap contributors</p>
+<script>
+(function () {
+  'use strict';
+  var map = L.map('map');
+  map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var municipalities = L.geoJSON(null, { style: style, onEachFeature: popup(false) }).addTo(map);
+  var meshes = L.geoJSON(null, { style: style, onEachFeature: popup(true) });
+  L.control.layers({ '自治体別': municipalities, '2kmメッシュ別': meshes }).addTo(map);
+
+  function hasRate(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+  function color(rate) {
+    var t = Math.max(0, Math.min(rate, 100)) / 100;
+    var r = Math.round(255 * Math.min(1, 2 * (1 - t)));
+    var g = Math.round(170 * Math.min(1, 2 * t));
+    return 'rgb(' + r + ',' + g + ',0)';
+  }
+  function style(feature) {
+    var rate = (feature.properties || {}).rate_count;
+    return hasRate(rate)
+      ? { color: '#666', weight: 1, fillColor: color(rate), fillOpacity: 0.7 }
+      : { color: '#999', weight: 1, fill: false };
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function number(value, suffix) {
+    return hasRate(value) ? value.toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + suffix : 'データなし';
+  }
+  function popup(isMesh) {
+    return function (feature, layer) {
+      var p = feature.properties || {};
+      var center = layer.getBounds().getCenter();
+      var name = isMesh ? 'セル位置: ' + center.lat.toFixed(5) + ', ' + center.lng.toFixed(5)
+        : (p.name == null ? '自治体名不明' : p.name);
+      layer.bindPopup('<strong>' + escapeHtml(name) + '</strong><br>' +
+        'OSM棟数: ' + number(isMesh ? p.count : p.osm_count, ' 棟') + '<br>' +
+        '基盤地図情報棟数: ' + number(p.gsi_count, ' 棟') + '<br>' +
+        'カバー率（棟数）: ' + number(p.rate_count, '%') + '<br>' +
+        'カバー率（面積）: ' + number(p.rate_area, '%'));
+    };
+  }
+  var legend = L.control({ position: 'bottomright' });
+  legend.onAdd = function () {
+    var div = L.DomUtil.create('div', 'legend');
+    div.innerHTML = '<strong>カバー率（棟数）</strong><div class="gradient"></div>' +
+      '<div class="labels"><span>0%</span><span>100%以上</span></div>' +
+      '<div><span class="empty"></span> データなし = 無色</div>';
+    return div;
+  };
+  legend.addTo(map);
+
+  var errors = [];
+  function load(url, layer, label) {
+    fetch(url, { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (!data || data.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('不正な形式');
+      layer.addData(data);
+    }).catch(function () {
+      errors.push(label);
+      document.getElementById('status').textContent = errors.join('・') + 'のデータを読み込めませんでした。';
+    });
+  }
+  load('coverage-municipality.geojson', municipalities, '自治体別');
+  load('coverage-mesh.geojson', meshes, '2kmメッシュ別');
+})();
+</script>
+</body>
+</html>

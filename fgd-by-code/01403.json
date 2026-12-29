@@ -1,0 +1,18 @@
+{
+ "code": "01403",
+ "name": "泊村",
+ "fgd_count": 785,
+ "fgd_area_m2": 209144.9,
+ "by_type": {
+  "普通建物": {
+   "count": 782,
+   "area_m2": 208478.5
+  },
+  "普通無壁舎": {
+   "count": 3,
+   "area_m2": 666.4
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

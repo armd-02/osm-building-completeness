@@ -1,0 +1,18 @@
+{
+ "code": "35502",
+ "name": "阿武町",
+ "fgd_count": 218,
+ "fgd_area_m2": 29735.9,
+ "by_type": {
+  "普通無壁舎": {
+   "count": 1,
+   "area_m2": 1526.0
+  },
+  "普通建物": {
+   "count": 217,
+   "area_m2": 28209.9
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

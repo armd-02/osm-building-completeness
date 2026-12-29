@@ -1,0 +1,18 @@
+{
+ "code": "46303",
+ "name": "三島村",
+ "fgd_count": 232,
+ "fgd_area_m2": 38969.5,
+ "by_type": {
+  "普通建物": {
+   "count": 224,
+   "area_m2": 33518.9
+  },
+  "普通無壁舎": {
+   "count": 8,
+   "area_m2": 5450.6
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

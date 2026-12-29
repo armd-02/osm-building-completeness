@@ -1,0 +1,18 @@
+{
+ "code": "39364",
+ "name": "大川村",
+ "fgd_count": 437,
+ "fgd_area_m2": 70933.6,
+ "by_type": {
+  "普通建物": {
+   "count": 422,
+   "area_m2": 54734.4
+  },
+  "普通無壁舎": {
+   "count": 15,
+   "area_m2": 16199.2
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

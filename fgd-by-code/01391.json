@@ -1,0 +1,18 @@
+{
+ "code": "01391",
+ "name": "島牧村",
+ "fgd_count": 908,
+ "fgd_area_m2": 163272.8,
+ "by_type": {
+  "普通建物": {
+   "count": 899,
+   "area_m2": 158115.3
+  },
+  "普通無壁舎": {
+   "count": 9,
+   "area_m2": 5157.5
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

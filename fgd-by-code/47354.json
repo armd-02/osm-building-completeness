@@ -1,0 +1,18 @@
+{
+ "code": "47354",
+ "name": "座間味村",
+ "fgd_count": 345,
+ "fgd_area_m2": 56490.1,
+ "by_type": {
+  "普通建物": {
+   "count": 344,
+   "area_m2": 55757.5
+  },
+  "堅ろう建物": {
+   "count": 1,
+   "area_m2": 732.6
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

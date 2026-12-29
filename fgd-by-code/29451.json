@@ -1,0 +1,14 @@
+{
+ "code": "29451",
+ "name": "上北山村",
+ "fgd_count": 445,
+ "fgd_area_m2": 71876.3,
+ "by_type": {
+  "普通建物": {
+   "count": 445,
+   "area_m2": 71876.3
+  }
+ },
+ "generated": "2026-12-29T16:22:08.329532+00:00",
+ "method": "centroid-exact"
+}

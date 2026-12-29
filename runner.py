@@ -3,7 +3,7 @@
 # in state.json (not committed). A lock file prevents overlapping runs;
 # the systemd timer fires every 5 minutes and overlapping invocations
 # simply skip.
-import fcntl, json, os, subprocess, sys, time
+import fcntl, json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIMEOUT = 1200  # first code of a prefecture also builds its boundary cache
@@ -52,6 +52,14 @@ def main():
     except subprocess.TimeoutExpired:
         ok = False
         log("%s %s TIMEOUT (>%ds)" % (entry["code"], entry["name"], TIMEOUT))
+    # The per-run output/<date>/<code>/ files duplicate by-code/<code>.json;
+    # remove them so dated folders do not accumulate.
+    day_dir = os.path.join(HERE, "output", time.strftime("%Y-%m-%d"))
+    shutil.rmtree(os.path.join(day_dir, entry["code"]), ignore_errors=True)
+    try:
+        os.rmdir(day_dir)
+    except OSError:
+        pass
     if not test_code:
         if ok:
             state["failures"].pop(entry["code"], None)

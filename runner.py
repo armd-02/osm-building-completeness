@@ -1,0 +1,66 @@
+# Rotation runner: run building_completeness.py for the next code in
+# codes.json, one code per invocation. State (next index, failures) is kept
+# in state.json (not committed). A lock file prevents overlapping runs;
+# the systemd timer fires every 5 minutes and overlapping invocations
+# simply skip.
+import fcntl, json, os, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TIMEOUT = 1200  # first code of a prefecture also builds its boundary cache
+
+
+def log(msg):
+    line = "%s %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), msg)
+    print(line, flush=True)
+    with open(os.path.join(HERE, "rotation.log"), "a") as f:
+        f.write(line + "\n")
+
+
+def main():
+    lock = open(os.path.join(HERE, ".runner.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log("skip: previous run still active")
+        return
+    codes = json.load(open(os.path.join(HERE, "codes.json")))
+    state_path = os.path.join(HERE, "state.json")
+    state = {"next": 0, "failures": {}}
+    if os.path.exists(state_path):
+        state = json.load(open(state_path))
+    test_code = sys.argv[1] if len(sys.argv) > 1 else None
+    if test_code:
+        entry = next((c for c in codes if c["code"] == test_code), None)
+        if entry is None:
+            log("test code not in codes.json: %s" % test_code)
+            return
+    else:
+        entry = codes[state["next"] % len(codes)]
+    t0 = time.time()
+    try:
+        r = subprocess.run(
+            [sys.executable, os.path.join(HERE, "building_completeness.py"),
+             "--code", entry["code"], "--work", HERE],
+            capture_output=True, text=True, timeout=TIMEOUT)
+        ok = r.returncode == 0 and "by-code files written: 1" in r.stdout
+        tail = (r.stdout.strip().splitlines() or [""])[-1]
+        log("%s %s %s (%.0fs) %s" % (entry["code"], entry["name"],
+                                     "OK" if ok else "FAIL", time.time() - t0, tail))
+        if not ok:
+            err = (r.stderr.strip().splitlines() or [""])[-1]
+            log("  stderr tail: %s" % err)
+    except subprocess.TimeoutExpired:
+        ok = False
+        log("%s %s TIMEOUT (>%ds)" % (entry["code"], entry["name"], TIMEOUT))
+    if not test_code:
+        if ok:
+            state["failures"].pop(entry["code"], None)
+        else:
+            state["failures"][entry["code"]] = state["failures"].get(entry["code"], 0) + 1
+        state["next"] = (state["next"] + 1) % len(codes)
+        state["last"] = {"code": entry["code"], "ok": ok, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+        json.dump(state, open(state_path, "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

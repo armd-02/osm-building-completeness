@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenStreetMap 建物マッピング率集計</title>
+<style>
+  body { font-family: sans-serif; max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.7; }
+  code { background: #f0f0f0; padding: 0 .3em; }
+</style>
+</head>
+<body>
+<h1>OpenStreetMap 建物マッピング率集計</h1>
+<p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。5分に1件ずつ更新し、約1週間で全国を一周します。</p>
+<h2>データ</h2>
+<ul>
+  <li><a href="index.json">index.json</a> — 全自治体の一覧（コード、名称、棟数、面積、更新日）</li>
+  <li><code>by-code/&lt;自治体コード&gt;.json</code> — 自治体ごとの集計値と2kmメッシュ別内訳（例: <a href="by-code/27207.json">高槻市 27207</a>）</li>
+</ul>
+<p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
+<p>地図データ: © OpenStreetMap contributors (ODbL)</p>
+</body>
+</html>

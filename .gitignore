@@ -1,0 +1,6 @@
+boundaries*.geojson
+output/
+state.json
+*.log
+.runner.lock
+__pycache__/

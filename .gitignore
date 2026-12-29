@@ -1,6 +1,1 @@
-boundaries/
-output/
-state.json
-*.log
-.runner.lock
-__pycache__/
+fgd/

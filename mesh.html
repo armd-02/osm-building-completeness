@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基盤地図情報ダウンロード状況マップ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { padding: .6em 1em; }
+  h1 { font-size: 1.2em; margin: 0 0 .2em; }
+  #summary { color: #555; margin: 0; }
+  #map { height: 70vh; }
+  .legend {
+    background: #fff; padding: .5em .7em; border: 1px solid #ccc;
+    border-radius: 4px; line-height: 1.5; font-size: .85em;
+  }
+  .legend .row { display: flex; align-items: center; gap: .4em; }
+  .legend .swatch { width: 1.4em; height: 1em; display: inline-block; border: 1px solid #999; }
+  #status { padding: .5em 1em; color: #a00; }
+</style>
+</head>
+<body>
+<header>
+  <h1>基盤地図情報（建築物ZIP）ダウンロード状況</h1>
+  <p id="summary">読み込み中…</p>
+</header>
+<div id="status"></div>
+<div id="map"></div>
+<p style="padding:.4em 1em; color:#555;">地図データ: © OpenStreetMap contributors</p>
+
+<script>
+(function () {
+  'use strict';
+
+  // 1件でもあれば濃い青へ向かう。64件で最も濃く
+  var DARKEST_COUNT = 64;
+
+  var map = L.map('map').setView([36.5, 138], 6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 14,
+    attribution: '&copy; OpenStreetMap contributors',
+  }).addTo(map);
+
+  // 件数 -> 濃淡（明るい青〜暗い青）
+  function fillColor(count) {
+    var t = Math.min(count / DARKEST_COUNT, 1); // 0..1
+    // 明るい青 #deebf7 〜 暗い青 #08519c の間を補間
+    var from = [222, 235, 247], to = [8, 81, 156];
+    var rgb = from.map(function (f, i) { return Math.round(f + (to[i] - f) * t); });
+    return 'rgb(' + rgb.join(',') + ')';
+  }
+
+  // 1次メッシュコード -> 南西角の緯度経度と矩形
+  // 緯度 = コード前2桁 × (2/3) 度、経度 = コード後2桁 + 100 度
+  // 大きさ: 緯度 2/3 度 × 経度 1 度
+  function meshBounds(code) {
+    var lat = Number(code.slice(0, 2)) * (2 / 3);
+    var lon = Number(code.slice(2)) + 100;
+    return [[lat, lon], [lat + 2 / 3, lon + 1]];
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderLegend(totalFiles) {
+    var legend = L.control({ position: 'bottomright' });
+    legend.onAdd = function () {
+      var div = L.DomUtil.create('div', 'legend');
+      var rows = '';
+      // 凡例の階級: 1 / 8 / 16 / 32 / 64件
+      [1, 8, 16, 32, 64].forEach(function (n, i, arr) {
+        var label = (i === arr.length - 1) ? n + '件〜' : n + '件';
+        rows += '<div class="row"><span class="swatch" style="background:' +
+          fillColor(n) + '"></span>' + label + '</div>';
+      });
+      div.innerHTML =
+        '<strong>ダウンロード済みZIP件数</strong>' + rows +
+        '<div class="row" style="margin-top:.3em">合計: ' + totalFiles + ' ファイル</div>';
+      return div;
+    };
+    legend.addTo(map);
+  }
+
+  fetch('mesh-status.json', { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var primary = data.primary || {};
+      var codes = Object.keys(primary).sort();
+      var drawn = 0;
+      codes.forEach(function (code) {
+        var info = primary[code];
+        var count = info.count || 0;
+        if (count === 0) return; // 0件は描かない
+        var bounds = meshBounds(code);
+        L.rectangle(bounds, {
+          color: '#08519c',
+          weight: 1,
+          fillColor: fillColor(count),
+          fillOpacity: 0.7,
+        }).addTo(map).bindPopup(
+          '1次メッシュコード: <strong>' + esc(code) + '</strong><br>' +
+          'ダウンロード済み: <strong>' + count + '</strong> 件<br>' +
+          '2次メッシュ: ' + esc((info.meshes || []).join('、'))
+        );
+        drawn++;
+      });
+      document.getElementById('summary').textContent =
+        '合計 ' + data.total_files + ' ファイル / 1次メッシュ ' + drawn +
+        ' か所（一覧生成日: ' + data.generated + '）';
+      renderLegend(data.total_files);
+    })
+    .catch(function () {
+      document.getElementById('status').textContent =
+        'ダウンロード状況（mesh-status.json）の読み込みに失敗しました。';
+      document.getElementById('summary').textContent = '';
+      renderLegend(0);
+    });
+})();
+</script>
+</body>
+</html>

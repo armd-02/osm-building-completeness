@@ -1,6 +1,6 @@
 # Building completeness pipeline v2 (numerator = OpenStreetMap, nightly).
 # Municipality boundary polygons are generated once and cached in
-# boundaries.geojson; nightly runs fetch all buildings in bbox tiles and
+# boundaries/<municipality code>.geojson; runs fetch all buildings in bbox tiles and
 # assign each building to a municipality locally (point-in-polygon on the
 # building centroid), and to a 2km mesh cell arithmetically.
 # Denominator (GSI) is fixed: denominator_municipality.csv /
@@ -113,12 +113,45 @@ MANUAL_CODES = {"米原市": "25214"}  # relation has no ref tag in OSM (checked
 MANUAL_WARD_CODES = {"天竜区": "22140"}  # OSM wikidata tag points at the former Tenryu City;
 # Hamamatsu City official: ward code 221406 since 2024-01-01
 
+PREF_CODE_BY_NAME = {v: k for k, v in PREF_BY_CODE.items()}
+
+# Boundary cache: one GeoJSON file per municipality code,
+# boundaries/<code>.geojson (wards share the same directory; their
+# features carry a "ward" property). No prefecture-named files.
+def save_split(work, fc):
+    bdir = os.path.join(work, "boundaries")
+    os.makedirs(bdir, exist_ok=True)
+    for f in fc["features"]:
+        code = f["properties"].get("code")
+        if code:
+            one = {"type": "FeatureCollection", "features": [f]}
+            json.dump(one, open(os.path.join(bdir, code + ".geojson"), "w"), ensure_ascii=False)
+
+def load_code_feature(work, code):
+    path = os.path.join(work, "boundaries", code + ".geojson")
+    if os.path.exists(path):
+        return json.load(open(path))["features"][0]
+    return None
+
+def load_cached(work, pref_code2, wards=False):
+    bdir = os.path.join(work, "boundaries")
+    feats = []
+    if os.path.isdir(bdir):
+        for fn in sorted(os.listdir(bdir)):
+            if fn[:2] == pref_code2 and fn.endswith(".geojson"):
+                try:
+                    f = json.load(open(os.path.join(bdir, fn)))["features"][0]
+                except Exception:
+                    continue
+                if ("ward" in f["properties"]) == wards:
+                    feats.append(f)
+    return feats
+
 def load_boundaries(work, prefecture, refresh=False):
-    path = os.path.join(work, "boundaries-%s.geojson" % prefecture)
-    if not os.path.exists(path) and prefecture == "大阪府" and os.path.exists(os.path.join(work, "boundaries.geojson")):
-        path = os.path.join(work, "boundaries.geojson")
-    if os.path.exists(path) and not refresh:
-        return json.load(open(path))
+    if not refresh:
+        feats = load_cached(work, PREF_CODE_BY_NAME[prefecture])
+        if feats:
+            return {"type": "FeatureCollection", "features": feats}
     lst = q("[out:json][timeout:300];area[\"name\"=\"%s\"]->.pref;rel(area.pref)[\"boundary\"=\"administrative\"][\"admin_level\"=\"7\"];out geom;" % prefecture)
     feats = []
     for el in lst["elements"]:
@@ -137,7 +170,7 @@ def load_boundaries(work, prefecture, refresh=False):
                           "geometry": {"type": "MultiPolygon", "coordinates": polys},
                           "properties": {"name": name, "code": code}})
     fc = {"type": "FeatureCollection", "features": feats}
-    json.dump(fc, open(os.path.join(work, "boundaries-%s.geojson" % prefecture), "w"), ensure_ascii=False)
+    save_split(work, fc)
     print("boundaries generated:", len(feats), flush=True)
     return fc
 
@@ -163,9 +196,10 @@ def wikidata_codes(qids):
     return out
 
 def load_wards(work, prefecture, city_fc, refresh=False):
-    path = os.path.join(work, "boundaries-wards-%s.geojson" % prefecture)
-    if os.path.exists(path) and not refresh:
-        return json.load(open(path))
+    if not refresh:
+        feats = load_cached(work, PREF_CODE_BY_NAME[prefecture], wards=True)
+        if feats:
+            return {"type": "FeatureCollection", "features": feats}
     cities = []
     for f in city_fc["features"]:
         rings = [[(c[1], c[0]) for c in poly[0]] for poly in f["geometry"]["coordinates"]]
@@ -198,7 +232,7 @@ def load_wards(work, prefecture, city_fc, refresh=False):
                       "geometry": {"type": "MultiPolygon", "coordinates": polys},
                       "properties": {"name": (city + name) if city else name, "code": code, "ward": name, "city": city}})
     fc = {"type": "FeatureCollection", "features": feats}
-    json.dump(fc, open(path, "w"), ensure_ascii=False)
+    save_split(work, fc)
     print("ward boundaries generated:", len(feats), "with code:", sum(1 for f in feats if f["properties"]["code"]), flush=True)
     return fc
 
@@ -234,32 +268,43 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     print("run", day, "prefecture", args.prefecture, "code", code5, flush=True)
 
-    fc = load_boundaries(work, args.prefecture, args.refresh_boundaries)
-    for f in fc["features"]:
-        if not f["properties"].get("code") and f["properties"].get("name") in MANUAL_CODES:
-            f["properties"]["code"] = MANUAL_CODES[f["properties"]["name"]]
-    if code5 and any(not f["properties"].get("code") for f in fc["features"]):
-        lst = q("[out:json][timeout:120];area[\"name\"=\"%s\"]->.pref;rel(area.pref)[\"boundary\"=\"administrative\"][\"admin_level\"=\"7\"];out tags;" % args.prefecture)
-        by_name = {}
-        for el in lst["elements"]:
-            t = el.get("tags") or {}
-            if t.get("name") and t.get("ref"):
-                by_name[t["name"]] = t["ref"][:5]
+    fc = None
+    if code5 and not args.refresh_boundaries:
+        one = load_code_feature(work, code5)
+        if one:
+            fc = {"type": "FeatureCollection", "features": [one]}
+            print("target (cached):", one["properties"]["name"], flush=True)
+    if fc is None:
+        fc = load_boundaries(work, args.prefecture, args.refresh_boundaries)
+        changed = False
         for f in fc["features"]:
-            if not f["properties"].get("code"):
-                f["properties"]["code"] = by_name.get(f["properties"]["name"], "")
-        json.dump(fc, open(os.path.join(work, "boundaries-%s.geojson" % args.prefecture), "w"), ensure_ascii=False)
-        print("codes backfilled", flush=True)
-    if code5:
-        hit = [f for f in fc["features"] if f["properties"].get("code") == code5]
-        if not hit:
-            wfc = load_wards(work, args.prefecture, fc, args.refresh_boundaries)
-            hit = [f for f in wfc["features"] if f["properties"].get("code") == code5]
-        if not hit:
-            print("municipality not found for code", code5)
-            return
-        fc = {"type": "FeatureCollection", "features": hit}
-        print("target:", hit[0]["properties"]["name"], flush=True)
+            if not f["properties"].get("code") and f["properties"].get("name") in MANUAL_CODES:
+                f["properties"]["code"] = MANUAL_CODES[f["properties"]["name"]]
+                changed = True
+        if code5 and any(not f["properties"].get("code") for f in fc["features"]):
+            lst = q("[out:json][timeout:120];area[\"name\"=\"%s\"]->.pref;rel(area.pref)[\"boundary\"=\"administrative\"][\"admin_level\"=\"7\"];out tags;" % args.prefecture)
+            by_name = {}
+            for el in lst["elements"]:
+                t = el.get("tags") or {}
+                if t.get("name") and t.get("ref"):
+                    by_name[t["name"]] = t["ref"][:5]
+            for f in fc["features"]:
+                if not f["properties"].get("code"):
+                    f["properties"]["code"] = by_name.get(f["properties"]["name"], "")
+            changed = True
+            print("codes backfilled", flush=True)
+        if changed:
+            save_split(work, fc)
+        if code5:
+            hit = [f for f in fc["features"] if f["properties"].get("code") == code5]
+            if not hit:
+                wfc = load_wards(work, args.prefecture, fc, args.refresh_boundaries)
+                hit = [f for f in wfc["features"] if f["properties"].get("code") == code5]
+            if not hit:
+                print("municipality not found for code", code5)
+                return
+            fc = {"type": "FeatureCollection", "features": hit}
+            print("target:", hit[0]["properties"]["name"], flush=True)
     munis = []
     all_pts = []
     for f in fc["features"]:

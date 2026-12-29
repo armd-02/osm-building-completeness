@@ -1,4 +1,4 @@
-boundaries*.geojson
+boundaries/
 output/
 state.json
 *.log

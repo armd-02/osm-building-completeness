@@ -20,7 +20,57 @@ import json
 import math
 import os
 
+from shapely.geometry import mapping, shape
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+
 HERE = os.path.dirname(os.path.abspath(__file__))
+LAND_PATH = os.path.join(HERE, "land-japan.geojson")
+
+_land_tree = None
+_land_geoms = None
+
+
+def land_clip(geom):
+    """Clip a geometry to the land polygons (removes sea areas).
+
+    Land polygons are simplified once (~50 m) for speed; results are
+    snapped to a ~1 m precision grid to keep the output compact.
+    """
+    global _land_tree, _land_geoms
+    if _land_tree is None:
+        with open(LAND_PATH) as f:
+            land = json.load(f)
+        if land["type"] == "FeatureCollection":
+            raw = [shape(feat["geometry"]) for feat in land["features"]]
+        elif land["type"] == "Feature":
+            raw = [shape(land["geometry"])]
+        else:  # bare geometry
+            raw = [shape(land)]
+        # Explode multipolygons into single polygons so the STRtree can
+        # actually discriminate by location (one Japan-wide multipolygon
+        # would make every query intersect the whole coastline).
+        geoms = []
+        for g in raw:
+            parts = g.geoms if g.geom_type in (
+                "MultiPolygon", "GeometryCollection") else [g]
+            for part in parts:
+                if part.geom_type != "Polygon":
+                    continue
+                s = part.simplify(0.003, preserve_topology=True)
+                if not s.is_empty:
+                    geoms.append(s)
+        _land_geoms = geoms
+        _land_tree = STRtree(geoms)
+    clipped = None
+    for idx in _land_tree.query(geom, predicate="intersects"):
+        inter = geom.intersection(_land_geoms[int(idx)])
+        if not inter.is_empty:
+            clipped = inter if clipped is None else unary_union([clipped, inter])
+    if clipped is None:
+        return None
+    from shapely import set_precision
+    return set_precision(clipped, 0.00001, mode="valid_output")
 
 
 def rate(num, den):
@@ -38,7 +88,12 @@ def build_municipality():
         bpath = os.path.join(HERE, "boundaries", f"{code}.geojson")
         if not os.path.exists(bpath):
             continue
-        geom = json.load(open(bpath))["features"][0]["geometry"]
+        geom = shape(json.load(open(bpath))["features"][0]["geometry"])
+        geom = geom.simplify(0.001, preserve_topology=True)
+        clipped = land_clip(geom)
+        if clipped is None or clipped.is_empty:
+            continue
+        geom = mapping(clipped)
         props = {
             "code": code,
             "name": osm["name"],
@@ -98,9 +153,11 @@ def build_mesh():
     for key, (cnt, area) in osm_cells.items():
         ilat, ilon = (int(x) for x in key.split(","))
         lon0, lat0 = ilon / 40.0, ilat / 60.0
-        rect = [[lon0, lat0], [lon0 + 1 / 40.0, lat0],
-                [lon0 + 1 / 40.0, lat0 + 1 / 60.0], [lon0, lat0 + 1 / 60.0],
-                [lon0, lat0]]
+        from shapely.geometry import box as shapely_box
+        clipped = land_clip(shapely_box(lon0, lat0, lon0 + 1 / 40.0,
+                                         lat0 + 1 / 60.0))
+        if clipped is None or clipped.is_empty:
+            continue
         props = {"count": cnt}
         g = fgd_cells.get(key)
         if g is not None:
@@ -110,7 +167,7 @@ def build_mesh():
             n_rate += 1
         features.append({
             "type": "Feature",
-            "geometry": {"type": "Polygon", "coordinates": [rect]},
+            "geometry": mapping(clipped),
             "properties": props,
         })
     out = {"type": "FeatureCollection", "features": features}

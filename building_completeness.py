@@ -118,13 +118,37 @@ PREF_CODE_BY_NAME = {v: k for k, v in PREF_BY_CODE.items()}
 # Boundary cache: one GeoJSON file per municipality code,
 # boundaries/<code>.geojson (wards share the same directory; their
 # features carry a "ward" property). No prefecture-named files.
+def enrich_feature(f):
+    props = f["properties"]
+    code = props.get("code") or ""
+    if "ward" in props:
+        level, kind = 8, "ward"
+    else:
+        name = props.get("name", "")
+        level = 7
+        kind = ("city" if name.endswith("市") else
+                "town" if name.endswith("町") else
+                "village" if name.endswith("村") else
+                "special_ward" if name.endswith("区") else "municipality")
+    props.setdefault("prefecture_code", code[:2])
+    props.setdefault("prefecture", PREF_BY_CODE.get(code[:2], ""))
+    props.setdefault("type", kind)
+    props.setdefault("admin_level", level)
+    return f
+
+
 def save_split(work, fc):
     bdir = os.path.join(work, "boundaries")
     os.makedirs(bdir, exist_ok=True)
     for f in fc["features"]:
         code = f["properties"].get("code")
         if code:
-            one = {"type": "FeatureCollection", "features": [f]}
+            one = {"type": "FeatureCollection",
+                   "features": [enrich_feature(f)],
+                   "metadata": {"source": "OpenStreetMap",
+                                "license": "ODbL-1.0",
+                                "attribution": "© OpenStreetMap contributors",
+                                "generated": time.strftime("%Y-%m-%d")}}
             json.dump(one, open(os.path.join(bdir, code + ".geojson"), "w"), ensure_ascii=False)
 
 def load_code_feature(work, code):
@@ -166,9 +190,12 @@ def load_boundaries(work, prefecture, refresh=False):
         for ring in outers:
             polys.append([[[lon, lat] for lat, lon in ring]])
         if polys:
+            props = {"name": name, "code": code, "osm_relation_id": el["id"]}
+            if tags.get("wikidata"):
+                props["wikidata"] = tags["wikidata"]
             feats.append({"type": "Feature",
                           "geometry": {"type": "MultiPolygon", "coordinates": polys},
-                          "properties": {"name": name, "code": code}})
+                          "properties": props})
     fc = {"type": "FeatureCollection", "features": feats}
     save_split(work, fc)
     print("boundaries generated:", len(feats), flush=True)
@@ -228,9 +255,13 @@ def load_wards(work, prefecture, city_fc, refresh=False):
         if not code and name in MANUAL_WARD_CODES:
             code = MANUAL_WARD_CODES[name]
         polys = [[[[lon, lat] for lat, lon in ring]] for ring in outers]
+        wprops = {"name": (city + name) if city else name, "code": code,
+                  "ward": name, "city": city, "osm_relation_id": el["id"]}
+        if tags.get("wikidata"):
+            wprops["wikidata"] = tags["wikidata"]
         feats.append({"type": "Feature",
                       "geometry": {"type": "MultiPolygon", "coordinates": polys},
-                      "properties": {"name": (city + name) if city else name, "code": code, "ward": name, "city": city}})
+                      "properties": wprops})
     fc = {"type": "FeatureCollection", "features": feats}
     save_split(work, fc)
     print("ward boundaries generated:", len(feats), "with code:", sum(1 for f in feats if f["properties"]["code"]), flush=True)

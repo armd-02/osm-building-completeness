@@ -19,6 +19,25 @@
   .legend .row { display: flex; align-items: center; gap: .4em; }
   .legend .swatch { width: 1.4em; height: 1em; display: inline-block; border: 1px solid #999; }
   #status { padding: .5em 1em; color: #a00; }
+  /* メッシュコードラベル: 背景・枠なしの文字だけ。地図の邪魔をしないよう
+     クリックも奪わない。ズームが十分高いときだけ表示する */
+  .mesh-label {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    color: #222;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    /* 青い塗り上でも読めるよう白い縁取り */
+    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff,
+                 -1px 1px 0 #fff, 1px 1px 0 #fff;
+    pointer-events: none;
+    display: none;
+  }
+  .mesh-label::before { display: none; } /* 吹き出しのくちばしを消す */
+  .labels-on .mesh-label { display: block; }
 </style>
 </head>
 <body>
@@ -36,6 +55,8 @@
 
   // 1件でもあれば濃い青へ向かう。64件で最も濃く
   var DARKEST_COUNT = 64;
+  // メッシュコードラベルを表示する最小ズーム（全国表示では重なるため非表示）
+  var LABEL_MIN_ZOOM = 7;
 
   var map = L.map('map');
   // 初期表示は日本全体（南西 [31.0, 129.0] 〜 北東 [45.6, 146.0]）
@@ -72,6 +93,27 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // メッシュコードラベル（permanent tooltip・矩形中央・文字のみ）。
+  // 同じコードは二重に付けない（輪郭と涂りの両方が存在しうる）
+  var labeled = {};
+  function addLabel(rect, code) {
+    if (labeled[code]) return;
+    labeled[code] = true;
+    rect.bindTooltip(esc(code), {
+      permanent: true,
+      direction: 'center',
+      className: 'mesh-label',
+    });
+  }
+
+  // ズームに応じたラベルの表示/非表示（CSS .labels-on で一括切替）
+  function updateLabels() {
+    var on = map.getZoom() >= LABEL_MIN_ZOOM;
+    if (on) map.getContainer().classList.add('labels-on');
+    else map.getContainer().classList.remove('labels-on');
+  }
+  map.on('zoomend load', updateLabels);
+
   function renderLegend(totalFiles) {
     var legend = L.control({ position: 'bottomright' });
     legend.onAdd = function () {
@@ -100,13 +142,14 @@
     })
     .then(function (data) {
       (data.codes || []).forEach(function (code) {
-        L.rectangle(meshBounds(code), {
+        var rect = L.rectangle(meshBounds(code), {
           pane: 'mesh-outlines',
           color: '#999',
           weight: 1,
           fill: false, // 塗りなし
           interactive: false,
         }).addTo(map);
+        addLabel(rect, code);
       });
     })
     .catch(function () {
@@ -127,7 +170,7 @@
         var count = info.count || 0;
         if (count === 0) return; // 0件は描かない
         var bounds = meshBounds(code);
-        L.rectangle(bounds, {
+        var rect = L.rectangle(bounds, {
           color: '#08519c',
           weight: 1,
           fillColor: fillColor(count),
@@ -137,6 +180,7 @@
           'ダウンロード済み: <strong>' + count + '</strong> 件<br>' +
           '2次メッシュ: ' + esc((info.meshes || []).join('、'))
         );
+        addLabel(rect, code);
         drawn++;
       });
       document.getElementById('summary').textContent =

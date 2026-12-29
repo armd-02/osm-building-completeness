@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "count": 21,
+ "count": 28,
  "items": [
   {
    "code": "01101",
@@ -126,6 +126,55 @@
    "name": "夕張市",
    "osm_count": 8889,
    "osm_area_m2": 1013037.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01210",
+   "name": "岩見沢市",
+   "osm_count": 56318,
+   "osm_area_m2": 5667925.9,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01211",
+   "name": "網走市",
+   "osm_count": 20111,
+   "osm_area_m2": 3262910.2,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01212",
+   "name": "留萌市",
+   "osm_count": 11937,
+   "osm_area_m2": 1508385.6,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01213",
+   "name": "苫小牧市",
+   "osm_count": 76860,
+   "osm_area_m2": 11557927.0,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01214",
+   "name": "稚内市",
+   "osm_count": 24618,
+   "osm_area_m2": 2839756.5,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01215",
+   "name": "美唄市",
+   "osm_count": 13884,
+   "osm_area_m2": 1763690.1,
+   "updated": "2026-12-29"
+  },
+  {
+   "code": "01216",
+   "name": "芦別市",
+   "osm_count": 15909,
+   "osm_area_m2": 1486029.2,
    "updated": "2026-12-29"
   },
   {

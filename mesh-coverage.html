@@ -30,6 +30,10 @@
     z-index: 900; background: rgba(255,255,255,.92); border: 1px solid #a0aec0;
     border-radius: 8px; padding: .35em .9em; font-size: .9em; display: none; }
   #detail-badge.on { display: block; }
+  .leaflet-popup-content a.popup-btn { display: block; margin-top: .6em; padding: .55em 1em;
+    text-align: center; background: #2b6cb0; color: #fff; text-decoration: none;
+    border-radius: 8px; font-weight: bold; }
+  .leaflet-popup-content a.popup-btn:active { background: #2c5282; }
   .spinner { width: 42px; height: 42px; border-radius: 50%;
     border: 5px solid #cbd5e0; border-top-color: #2b6cb0;
     animation: spin .9s linear infinite; }
@@ -221,6 +225,8 @@
     var bounds = layer.getBounds();
     var center = bounds.getCenter();
     var lat = center.lat.toFixed(5), lon = center.lng.toFixed(5);
+    var zoom = Math.max(9, Math.min(15, map.getBoundsZoom(bounds)));
+    var osmUrl = 'https://www.openstreetmap.org/#map=' + zoom + '/' + lat + '/' + lon;
     var idUrl = 'https://www.openstreetmap.org/edit?editor=id#map=15/' + lat + '/' + lon;
     var josmUrl = 'http://127.0.0.1:8111/load_and_zoom?left=' + bounds.getWest() +
       '&right=' + bounds.getEast() + '&top=' + bounds.getNorth() + '&bottom=' + bounds.getSouth();
@@ -232,7 +238,8 @@
       'カバー率（面積）: ' + number(p.rate_area, '%') + '<br>' +
       '編集: <a href="' + idUrl + '" target="_blank" rel="noopener">iD（OSM標準編集）</a><br>' +
       '編集: <a href="' + josmUrl + '" target="_blank" rel="noopener">遠隔制御（JOSMなど）</a><br>' +
-      '編集: <a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a>');
+      '編集: <a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a>' +
+      '<a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>');
   }
   var legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {

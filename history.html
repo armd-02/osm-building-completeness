@@ -32,6 +32,29 @@
 <div class="chart-panel"><div id="chart"></div></div>
 <p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約1週間で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
 <p>データ: © OpenStreetMap contributors（ODbL 1.0）と基盤地図情報（国土地理院）の集計値</p>
+<button id="about-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>説明</button>
+<div id="about-backdrop"></div>
+<section id="about-sheet" aria-label="このサイトの説明">
+  <div class="sheet-head"><span class="sheet-title">説明</span><button id="about-close" type="button" aria-label="閉じる">×</button></div>
+  <h2>データの出典</h2>
+  <ul>
+    <li>OpenStreetMap（自治体の境界と建物データ）: © OpenStreetMap contributors、ライセンス ODbL 1.0</li>
+    <li>基盤地図情報「建築物の外周線」（国土地理院）: 本サイトでは集計値のみを掲載しています（<a href="mesh.html">ダウンロード状況</a>）</li>
+  </ul>
+  <h2>計算方法</h2>
+  <p>カバー率（棟数）＝ OpenStreetMap の建物棟数 ÷ 基盤地図情報の建物棟数 × 100（%）。面積のカバー率も同様に、建物ポリゴンの面積合計どうしで計算しています。建物がどの自治体に属するかは、建物ポリゴンの重心の位置で判定しています。OpenStreetMap の集計は全自治体を約1週間で一巡します。サイトへの反映は1日1回です。基盤地図情報のデータは不定期に更新します。</p>
+  <h2>数値の目安と注意点</h2>
+  <ul>
+    <li>基盤地図情報のデータ日付はメッシュごとに異なります。自治体別カバー率マップでは、各自治体のポップアップに、その自治体の建物が属するメッシュの日付の範囲を表示しています。表の「更新日」は OpenStreetMap データの取得日です。</li>
+    <li>カバー率が100%を超える場合があります。基盤地図情報のデータ日付より後に建てられた（描かれた）建物があるためです。</li>
+    <li>基盤地図情報には小屋・車庫程度の小さな建物も含まれます。測量の精度は地域により 1/2500 と 1/25000 が混在します。</li>
+    <li>基盤地図情報では図郭（メッシュ）の境界で1棟が複数に分割されていることがあり、その場合は複数棟として数えられます。</li>
+    <li>本サイトの数値は目安であり、公式の統計ではありません。</li>
+  </ul>
+
+  <h2>ソースコード</h2>
+  <p>集計スクリプトとデータは GitHub で公開しています: <a href="https://github.com/armd-02/osm-building-completeness" target="_blank" rel="noopener">armd-02/osm-building-completeness</a></p>
+</section>
 <script>
 (function () {
   'use strict';
@@ -144,6 +167,32 @@
     draw();
   });
   load();
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var aboutSheet = document.getElementById('about-sheet');
+  var aboutBackdrop = document.getElementById('about-backdrop');
+  function syncLock() {
+    var open = aboutSheet.classList.contains('open');
+    document.documentElement.classList.toggle('sheet-lock', open);
+    document.body.classList.toggle('sheet-lock', open);
+  }
+  function closeAbout() {
+    aboutSheet.classList.remove('open');
+    aboutBackdrop.classList.remove('open');
+    syncLock();
+  }
+  document.getElementById('about-btn').addEventListener('click', function () {
+    aboutSheet.classList.add('open');
+    aboutBackdrop.classList.add('open');
+    syncLock();
+  });
+  document.getElementById('about-close').addEventListener('click', closeAbout);
+  aboutBackdrop.addEventListener('click', closeAbout);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAbout(); });
 })();
 </script>
 </body>

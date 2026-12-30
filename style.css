@@ -256,3 +256,4 @@ body.p-map header { flex: none; }
 .p-index .blk-name { flex: 0 0 5.5em; }
 .p-index .blk-rate { font-weight: bold; font-size: 1.15em; }
 header nav.main a svg { display: block; }
+#about-btn svg, .p-map .about-btn svg { vertical-align: -2px; margin-right: .35em; }

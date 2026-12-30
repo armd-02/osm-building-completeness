@@ -45,6 +45,9 @@
     <li>基盤地図情報では図郭（メッシュ）の境界で1棟が複数に分割されていることがあり、その場合は複数棟として数えられます。</li>
     <li>本ページの数値は目安であり、公式の統計ではありません。</li>
   </ul>
+
+  <h2>ソースコード</h2>
+  <p>集計スクリプトとデータは GitHub で公開しています: <a href="https://github.com/armd-02/osm-building-completeness" target="_blank" rel="noopener">armd-02/osm-building-completeness</a></p>
 </footer>
 <script>
 (function () {
@@ -128,7 +131,7 @@
   about.onAdd = function () {
     var b = L.DomUtil.create('button', 'about-btn');
     b.type = 'button';
-    b.textContent = '説明';
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>説明';
     L.DomEvent.on(b, 'click', function (e) { L.DomEvent.stop(e); openSheet(); });
     return b;
   };

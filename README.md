@@ -22,6 +22,12 @@
 - `codes.json` — ローテーション対象のコード一覧
 - `coverage-municipality.geojson` / `coverage-mesh.geojson` — カバー率マップ用の GeoJSON（自治体別／2kmメッシュ別）。各フィーチャに棟数・面積・カバー率と、OpenStreetMap データ取得日・基盤地図情報のデータ日付範囲を含みます。境界フィーチャには都道府県コード・種別・OpenStreetMap リレーション ID・Wikidata ID のメタ情報も付いています（出典: OpenStreetMap、ODbL）。
 - `coverage-dashboard.json` — トップページの日本地図（白地図＋地域ブロック表示）用の軽量データ。`make_coverage.py` の実行時に `make_dashboard_geojson.py` が生成します
+- `history/<自治体コード>.csv` — 自治体ごとの集計履歴。集計が成功するたびに `runner.py` が1行ずつ追記します。列は「集計日時,OSM建物数,OSM面積数,基盤地図建物数,基盤地図面積」で、集計日時は ISO 8601 形式です。初期データは `seed_history.py` で 2026-12-30 時点の集計値から作成しました。
+- `history/pref-<都道府県コード>.csv` — 都道府県ごとの集計履歴。毎日の公開時に `publish.py` が自治体の合計を1行追記します（同じ日に2行目を追記しない仕組みです）。全国合計は `history/pref-00.csv` です。
+
+## Webサイト
+
+GitHub Pages で公開しているサイト（https://armd-02.github.io/osm-building-completeness/）には、トップページ（全国と地域ブロックのカバー率、ブロックをタップすると都道府県別の内訳を表示）のほか、自治体別カバー率マップ、2kmメッシュ別カバー率マップ、自治体別の一覧表があります。「変遷」ページでは、`history/pref-*.csv` を読み込んで、都道府県ごと（と全国）の OSM 建物数とカバー率（棟数）の推移を棒グラフで表示します。
 
 GitHub Pages でも同じファイルを取得できます（例: `https://armd-02.github.io/osm-building-completeness/by-code/27207.json`）。
 
@@ -31,6 +37,8 @@ GitHub Pages でも同じファイルを取得できます（例: `https://armd-
 
 重心で振り分ける方式のため、市境をまたぐ大きな建物（工場・倉庫など）は隣の自治体に数えられる場合があります。
 
+なお、2kmメッシュ別の集計では北方領土（国後島・択捉島・色丹島・歯舞群島）を対象外としています（自治体別の集計対象にも含まれていません）。メッシュ側の OpenStreetMap の棟数は自治体ごとの集計を合成したものなので、どの自治体の境界にも属さない小島などでは実際より少なく表示される場合があります。
+
 ## 手動実行
 
 ```sh
@@ -38,6 +46,8 @@ python3 make_codes.py            # codes.json の生成（初回のみ）
 python3 building_completeness.py --code 27207   # 1 件だけ集計
 python3 runner.py                # ローテーションを 1 件進める
 python3 publish.py               # index.json を作り直して commit / push
+python3 seed_history.py          # 履歴 CSV の初期データ作成（初回のみ）
+python3 make_coverage.py         # マップ用 GeoJSON の再生成（境界の変更時など）
 ```
 
 ## ライセンスと出典

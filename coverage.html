@@ -42,6 +42,10 @@
   body { display: flex; flex-direction: column; }
   header { flex: none; }
   #mapwrap { flex: 1; min-height: 0; }
+  .leaflet-popup-content a.popup-btn { display: block; margin-top: .6em; padding: .55em 1em;
+    text-align: center; background: #2b6cb0; color: #fff; text-decoration: none;
+    border-radius: 8px; font-weight: bold; }
+  .leaflet-popup-content a.popup-btn:active { background: #2c5282; }
   .about-btn { background: #fff; border: 1px solid #a0aec0; border-radius: 4px;
     padding: .45em 1em; font-size: .95em; color: #2d3748; cursor: pointer;
     box-shadow: 0 1px 4px rgba(0,0,0,.25); }
@@ -135,13 +139,19 @@
   function popup(feature, layer) {
     var p = feature.properties || {};
     var name = p.name == null ? '自治体名不明' : p.name;
+    var bounds = layer.getBounds();
+    var center = bounds.getCenter();
+    var zoom = Math.max(9, Math.min(15, map.getBoundsZoom(bounds)));
+    var osmUrl = 'https://www.openstreetmap.org/#map=' + zoom + '/' +
+      center.lat.toFixed(5) + '/' + center.lng.toFixed(5);
     layer.bindPopup('<strong>' + escapeHtml(name) + '</strong><br>' +
       'OSM棟数: ' + number(p.osm_count, ' 棟') + '<br>' +
       '基盤地図情報棟数: ' + number(p.gsi_count, ' 棟') + '<br>' +
       'カバー率（棟数）: ' + number(p.rate_count, '%') + '<br>' +
       'カバー率（面積）: ' + number(p.rate_area, '%') + '<br>' +
       'OSMデータ取得日: ' + (p.osm_updated || 'データなし') + '<br>' +
-      '基盤地図情報データ日付: ' + dateRange(p.gsi_date_from, p.gsi_date_to));
+      '基盤地図情報データ日付: ' + dateRange(p.gsi_date_from, p.gsi_date_to) +
+      '<a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>');
   }
   var legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {

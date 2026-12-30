@@ -1,6 +1,6 @@
 #!/bin/bash
 # Full FGD refresh chain after the part-file extraction fix.
-cd /mnt/ugreen/Program/osm-building-completeness || exit 1
+cd "$(dirname "$0")" || exit 1
 exec > reextract.log 2>&1
 set -x
 python3 fgd_buildings.py &&

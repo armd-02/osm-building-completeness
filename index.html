@@ -10,7 +10,7 @@
   header h1 { font-size: 1.25em; margin: 0 0 .45em; line-height: 1.4; }
   nav.main { display: flex; flex-wrap: wrap; gap: .4em; }
   nav.main a { display: inline-block; padding: .3em .85em; border: 1px solid #a0aec0;
-    border-radius: 999px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; line-height: 1.4; }
+    border-radius: 8px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; line-height: 1.4; }
   nav.main a:hover { background: #edf2f7; }
   nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
   code { background: #f0f0f0; padding: 0 .3em; }
@@ -56,6 +56,9 @@
   #sheet dt { color: #555; }
   @media (prefers-color-scheme: dark) { #sheet dt { color: #aaa; } #sheet dl div { border-color: #444; } }
   #sheet dd { margin: 0; font-weight: bold; }
+  .sheet-btn { display: block; margin-top: 1em; padding: .7em 1em; text-align: center;
+    background: #2b6cb0; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+  .sheet-btn:active { background: #2c5282; }
   #table-summary { margin-top: 1em; color: #555; }
 </style>
 </head>
@@ -87,6 +90,7 @@
   <button id="sheet-close" type="button" aria-label="閉じる">×</button>
   <h2 id="sheet-title"></h2>
   <dl id="sheet-body"></dl>
+  <a id="sheet-map-link" class="sheet-btn" href="#">自治体カバー率マップで開く</a>
 </section>
 <script>
 (function () {
@@ -211,6 +215,8 @@
       formatRate(it.rate_area), it.updated,
     ];
     sheetTitle.textContent = it.name + '（' + it.code + '）';
+    document.getElementById('sheet-map-link').href =
+      'coverage.html?code=' + encodeURIComponent(it.code);
     sheetBody.innerHTML = COLUMNS.map(function (c, i) {
       return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
     }).join('');

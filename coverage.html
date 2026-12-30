@@ -12,7 +12,7 @@
   h1 { font-size: 1.25em; margin: 0 0 .45em; }
   nav.main { display: flex; flex-wrap: wrap; gap: .4em; }
   nav.main a { display: inline-block; padding: .3em .85em; border: 1px solid #a0aec0;
-    border-radius: 999px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; }
+    border-radius: 8px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; }
   nav.main a:hover { background: #edf2f7; }
   nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
   #status { padding: 0 1em; color: #a00; }
@@ -57,7 +57,7 @@
   .sheet-head { display: flex; justify-content: space-between; align-items: center;
     position: sticky; top: 0; background: #fff; padding: .1em 0 .5em; }
   .sheet-head .sheet-title { font-weight: bold; font-size: 1.05em; color: #222; }
-  #sheet-close { border: 1px solid #a0aec0; background: #fff; border-radius: 999px;
+  #sheet-close { border: 1px solid #a0aec0; background: #fff; border-radius: 8px;
     width: 2em; height: 2em; font-size: 1em; line-height: 1; cursor: pointer; flex: none; }
 </style>
 </head>
@@ -100,7 +100,11 @@
   var map = L.map('map');
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
 
-  var municipalities = L.geoJSON(null, { style: style, onEachFeature: popup }).addTo(map);
+  var byCode = {};
+  var municipalities = L.geoJSON(null, { style: style, onEachFeature: function (feature, layer) {
+    popup(feature, layer);
+    if (feature.properties && feature.properties.code) byCode[feature.properties.code] = layer;
+  } }).addTo(map);
 
   function hasRate(value) {
     return typeof value === 'number' && Number.isFinite(value);
@@ -177,6 +181,11 @@
     if (!data || data.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('不正な形式');
     municipalities.addData(data);
     done();
+    var target = new URLSearchParams(location.search).get('code');
+    if (target && byCode[target]) {
+      map.fitBounds(byCode[target].getBounds().pad(0.15));
+      byCode[target].openPopup();
+    }
   }).catch(function () {
     document.getElementById('status').textContent = '自治体別データを読み込めませんでした。';
     done();

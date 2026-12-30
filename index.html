@@ -11,6 +11,7 @@
   th, td { border: 1px solid #ccc; padding: .3em .6em; text-align: right; }
   th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
   th { cursor: pointer; background: #f0f0f0; user-select: none; white-space: nowrap; }
+  th:nth-child(6), td:nth-child(6) { border-left: 2px solid #bbb; }
   th .arrow { font-size: .8em; }
   #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
   #table-status { margin-top: 1em; }
@@ -47,10 +48,11 @@
   var COLUMNS = [
     { key: 'code', label: '自治体コード', type: 'text' },
     { key: 'name', label: '自治体名', type: 'text' },
-    { key: 'osm_count', label: 'OSM建物棟数', type: 'number' },
-    { key: 'osm_area_m2', label: '面積（㎡）', type: 'number' },
+    { key: 'osm_count', label: 'OSM 棟数', type: 'number' },
     { key: 'gsi_count', label: '基盤地図情報 棟数', type: 'number' },
     { key: 'rate_count', label: 'カバー率（棟数）', type: 'number' },
+    { key: 'osm_area_m2', label: 'OSM 面積（㎡）', type: 'number' },
+    { key: 'gsi_area_m2', label: '基盤地図情報 面積（㎡）', type: 'number' },
     { key: 'rate_area', label: 'カバー率（面積）', type: 'number' },
     { key: 'updated', label: '更新日', type: 'text' },
   ];
@@ -63,6 +65,9 @@
   }
   function formatCountOrDash(n) {
     return n == null ? '—' : formatCount(n);
+  }
+  function formatAreaOrDash(n) {
+    return n == null ? '—' : formatArea(n);
   }
   function formatArea(n) {
     // 面積は元の値そのままを小数第1位まで表示
@@ -110,15 +115,16 @@
         '<td>' + it.code + '</td>' +
         '<td>' + it.name + '</td>' +
         '<td>' + formatCount(it.osm_count) + '</td>' +
-        '<td>' + formatArea(it.osm_area_m2) + '</td>' +
         '<td>' + formatCountOrDash(it.gsi_count) + '</td>' +
         '<td>' + formatRate(it.rate_count) + '</td>' +
+        '<td>' + formatArea(it.osm_area_m2) + '</td>' +
+        '<td>' + formatAreaOrDash(it.gsi_area_m2) + '</td>' +
         '<td>' + formatRate(it.rate_area) + '</td>' +
         '<td>' + it.updated + '</td>' +
         '</tr>';
     }).join('');
     statusEl.innerHTML = '<table>' + renderHead() +
-      (rows ? rows : '<tr><td colspan="8">該当する自治体はありません</td></tr>') +
+      (rows ? rows : '<tr><td colspan="9">該当する自治体はありません</td></tr>') +
       '</table>';
     Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
       th.addEventListener('click', function () {

@@ -25,22 +25,22 @@ body.p-flow { padding: 0 10px 2em; }
 body.p-flow header { padding-left: 0; padding-right: 0; }
 
 /* ---------- 説明シート（トップ・データ一覧） ---------- */
-#sheet-backdrop, #about-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35);
+#sheet-backdrop, #about-backdrop, #block-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35);
   opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 900; }
-#sheet-backdrop.open, #about-backdrop.open { opacity: 1; pointer-events: auto; }
+#sheet-backdrop.open, #about-backdrop.open, #block-backdrop.open { opacity: 1; pointer-events: auto; }
 html.sheet-lock, body.sheet-lock { overflow: hidden; }
-#sheet, #about-sheet, #sheet-backdrop, #about-backdrop { overscroll-behavior: contain; }
+#sheet, #about-sheet, #block-sheet, #sheet-backdrop, #about-backdrop, #block-backdrop { overscroll-behavior: contain; }
 #about-btn { position: fixed; left: 10px; bottom: 10px; z-index: 800; }
 /* 説明ボタンは全ページ同じ見た目（地図ページは Leaflet コントロール内） */
 #about-btn, .p-map .about-btn {
   background: #23262d; color: #e6e6e6; border: 1px solid #4a5568; border-radius: 8px;
   padding: .45em .9em; font-size: 15px; cursor: pointer; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
 #about-btn:hover, .p-map .about-btn:hover { background: #2d3138; }
-#about-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+#about-sheet, #block-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
   background: #242830; color: #eee; border-radius: 14px 14px 0 0;
   box-shadow: 0 -4px 24px rgba(0,0,0,.25); max-height: 78dvh; overflow-y: auto;
   padding: 1em 1.2em 1.4em; transform: translateY(105%); transition: transform .25s; }
-#about-sheet.open { transform: translateY(0); }
+#about-sheet.open, #block-sheet.open { transform: translateY(0); }
 #about-sheet h2 { font-size: 1.05em; margin: 1em 0 .4em; }
 #about-sheet h2:first-of-type { margin-top: .2em; }
 #about-sheet ul { margin: .3em 0; padding-left: 1.3em; }
@@ -48,7 +48,7 @@ html.sheet-lock, body.sheet-lock { overflow: hidden; }
 #about-sheet p { margin: .3em 0; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; }
 .sheet-title { font-weight: bold; font-size: 1.1em; }
-#about-close { border: 1px solid #4a5568; background: #2d3138; border-radius: 8px;
+#about-close, #block-close { border: 1px solid #4a5568; background: #2d3138; border-radius: 8px;
   width: 2em; height: 2em; font-size: 1em; cursor: pointer; color: #eee; }
 
 /* ---------- トップ（ダッシュボード） ---------- */
@@ -246,3 +246,12 @@ body.p-map header { flex: none; }
 .p-history .seg-btn.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
 .p-history .chart-panel { background: #1d2026; border: 1px solid #2e333d;
   border-radius: 12px; padding: .8em 1em .4em; margin: .6em 0; }
+
+/* ダッシュボード: ブロック内訳シート */
+.p-index .blk { cursor: pointer; }
+.p-index .blk:hover rect { stroke: #7db3e8; }
+.p-index .blk-row { display: flex; align-items: baseline; gap: .7em;
+  padding: .5em 0; border-bottom: 1px solid #333a45; }
+.p-index .blk-row:last-child { border-bottom: none; }
+.p-index .blk-name { flex: 0 0 5.5em; }
+.p-index .blk-rate { font-weight: bold; font-size: 1.15em; }

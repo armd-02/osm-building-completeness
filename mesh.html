@@ -9,76 +9,9 @@
 <title>基盤地図情報ダウンロード状況マップ</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-  body { font-family: sans-serif; margin: 0; }
-  header { padding: .6em 1em; }
-  h1 { font-size: 1.2em; margin: 0 0 .2em; }
-  #summary { color: #555; margin: 0; }
-  #map { height: 70vh; }
-  .legend {
-    background: #fff; padding: .5em .7em; border: 1px solid #ccc;
-    border-radius: 4px; line-height: 1.5; font-size: .85em;
-  }
-  .legend .row { display: flex; align-items: center; gap: .4em; }
-  .legend .swatch { width: 1.4em; height: 1em; display: inline-block; border: 1px solid #999; }
-  #status { padding: .5em 1em; color: #a00; }
-  /* メッシュコードラベル: 背景・枠なしの文字だけ。地図の邪魔をしないよう
-     クリックも奪わない。ズームが十分高いときだけ表示する */
-  .mesh-label {
-    background: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    color: #222;
-    font-size: 10px;
-    font-weight: bold;
-    white-space: nowrap;
-    /* 青い塗り上でも読めるよう白い縁取り */
-    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff,
-                 -1px 1px 0 #fff, 1px 1px 0 #fff;
-    pointer-events: none;
-    display: none;
-  }
-  .mesh-label::before { display: none; } /* 吹き出しのくちばしを消す */
-  .labels-on .mesh-label { display: block; }
-  header { border-bottom: 1px solid #cbd5e0; padding-bottom: .6em; }
-  nav.main { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .45em; }
-  nav.main a { display: inline-block; padding: .3em .85em; border: 1px solid #a0aec0;
-    border-radius: 8px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; }
-  nav.main a:hover { background: #edf2f7; }
-  nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
-
-  /* dark theme (same as the dashboard) */
-  body { background: #16181d; color: #e6e6e6; }
-  header { border-bottom-color: #3a3f4a; }
-  nav.main a { background: #23262d; border-color: #4a5568; color: #e6e6e6; }
-  nav.main a:hover { background: #2d3138; }
-  nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
-  a { color: #7db3e8; }
-  .note { color: #9aa5b1; }
-  #about-btn { background: #23262d; color: #e6e6e6; border-color: #4a5568; }
-  #about-sheet { background: #242830; color: #eee; }
-  #about-close { background: #2d3138; color: #eee; border-color: #4a5568; }
-
-  .leaflet-popup-content-wrapper { background: #242830; color: #eee; border-radius: 8px; }
-  .leaflet-popup-tip { background: #242830; }
-  .leaflet-popup-content a { color: #7db3e8; }
-  .leaflet-popup-close-button { color: #9aa5b1 !important; }
-  .leaflet-bar a { background: #23262d; color: #e6e6e6; border-bottom-color: #4a5568; }
-  .leaflet-control-attribution { background: rgba(22,24,29,.75) !important; color: #9aa5b1; }
-  .leaflet-control-attribution a { color: #7db3e8; }
-
-  .legend { background: #23262d; color: #e6e6e6; border-color: #4a5568; border-radius: 8px; }
-  #summary { color: #9aa5b1; }
-  #status { color: #ff8080; }
-  .leaflet-tooltip { background: #242830; color: #eee; border-color: #4a5568; box-shadow: none; }
-  .leaflet-tooltip-top:before { border-top-color: #4a5568; }
-
-  header { padding-left: 10px; padding-right: 10px; }
-  #status { padding-left: 10px; padding-right: 10px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="p-mesh">
 <header>
   <h1>基盤地図情報（建築物ZIP）ダウンロード状況</h1>
   <nav class="main" aria-label="メインメニュー">

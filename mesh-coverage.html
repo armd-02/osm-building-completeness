@@ -126,12 +126,21 @@
   }
   function popup(feature, layer) {
     var p = feature.properties || {};
-    var center = layer.getBounds().getCenter();
-    layer.bindPopup('<strong>セル位置: ' + center.lat.toFixed(5) + ', ' + center.lng.toFixed(5) + '</strong><br>' +
+    var bounds = layer.getBounds();
+    var center = bounds.getCenter();
+    var lat = center.lat.toFixed(5), lon = center.lng.toFixed(5);
+    var idUrl = 'https://www.openstreetmap.org/edit?editor=id#map=15/' + lat + '/' + lon;
+    var josmUrl = 'http://127.0.0.1:8111/load_and_zoom?left=' + bounds.getWest() +
+      '&right=' + bounds.getEast() + '&top=' + bounds.getNorth() + '&bottom=' + bounds.getSouth();
+    var rapidUrl = 'https://rapid.nyampire.info/#map=17/' + lat + '/' + lon + '&datasets=plateauJapan';
+    layer.bindPopup('<strong>セル位置: ' + lat + ', ' + lon + '</strong><br>' +
       'OSM棟数: ' + number(p.count, ' 棟') + '<br>' +
       '基盤地図情報棟数: ' + number(p.gsi_count, ' 棟') + '<br>' +
       'カバー率（棟数）: ' + number(p.rate_count, '%') + '<br>' +
-      'カバー率（面積）: ' + number(p.rate_area, '%'));
+      'カバー率（面積）: ' + number(p.rate_area, '%') + '<br>' +
+      '編集: <a href="' + idUrl + '" target="_blank" rel="noopener">iD（OSM標準編集）</a><br>' +
+      '編集: <a href="' + josmUrl + '" target="_blank" rel="noopener">遠隔制御（JOSMなど）</a><br>' +
+      '編集: <a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a>');
   }
   var legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {

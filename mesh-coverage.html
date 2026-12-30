@@ -116,9 +116,12 @@
     return 'rgb(' + r + ',' + g + ',0)';
   }
   function style(feature) {
-    var rate = (feature.properties || {}).rate_count;
-    return hasRate(rate)
-      ? { color: '#555', weight: 0.5, fillColor: color(rate), fillOpacity: 0.5 }
+    var p = feature.properties || {};
+    if (p.gsi_count === 0 && (p.count || 0) === 0) {
+      return { color: '#999', weight: 0.5, fillColor: '#b8bec9', fillOpacity: 0.45 };
+    }
+    return hasRate(p.rate_count)
+      ? { color: '#555', weight: 0.5, fillColor: color(p.rate_count), fillOpacity: 0.5 }
       : { color: '#999', weight: 0.5, fill: false };
   }
   function number(value, suffix) {
@@ -147,7 +150,8 @@
     var div = L.DomUtil.create('div', 'legend');
     div.innerHTML = '<strong>カバー率（棟数）</strong><div class="gradient"></div>' +
       '<div class="labels"><span>0%</span><span>100%以上</span></div>' +
-      '<div><span class="empty"></span> データなし = 無色</div>';
+      '<div><span class="empty" style="background:#b8bec9"></span> 建物なし（両データとも0棟）</div>' +
+      '<div><span class="empty"></span> 基盤地図情報なし（OSMのみ） = 無色</div>';
     return div;
   };
   legend.addTo(map);

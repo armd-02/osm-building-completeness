@@ -184,16 +184,18 @@ def build_mesh():
                 cell[0] += 1
                 cell[1] += float(parts[3])
     print(f"mesh: {len(fgd_cells)} FGD cells")
+    from shapely.geometry import box as shapely_box
     features = []
     n_rate = 0
-    for key, (cnt, area) in osm_cells.items():
+    all_keys = set(osm_cells) | set(fgd_cells)
+    for key in all_keys:
         ilat, ilon = (int(x) for x in key.split(","))
         lon0, lat0 = ilon / 40.0, ilat / 60.0
-        from shapely.geometry import box as shapely_box
         clipped = land_clip(shapely_box(lon0, lat0, lon0 + 1 / 40.0,
                                          lat0 + 1 / 60.0))
         if clipped is None or clipped.is_empty:
             continue
+        cnt, area = osm_cells.get(key, [0, 0.0])
         props = {"count": cnt}
         g = fgd_cells.get(key)
         if g is not None:
@@ -206,10 +208,46 @@ def build_mesh():
             "geometry": mapping(clipped),
             "properties": props,
         })
+    # Land cells with no buildings in either dataset: grey features.
+    # Candidates are the 1'x1.5' cells inside the land secondary
+    # meshes listed in mesh-lists/*.txt (25 cells per mesh).
+    land = set()
+    list_dir = os.path.join(HERE, "mesh-lists")
+    if os.path.isdir(list_dir):
+        for name in sorted(os.listdir(list_dir)):
+            if not name.endswith(".txt"):
+                continue
+            with open(os.path.join(list_dir, name)) as f:
+                for code in f.read().replace("\n", ",").split(","):
+                    code = code.strip()
+                    if len(code) == 6 and code.isdigit():
+                        land.add(code)
+    n_empty = 0
+    for code in land:
+        ilat0 = int(code[:2]) * 40 + int(code[4]) * 5
+        ilon0 = (100 + int(code[2:4])) * 40 + int(code[5]) * 5
+        for a in range(5):
+            for b in range(5):
+                key = f"{ilat0 + a},{ilon0 + b}"
+                if key in all_keys:
+                    continue
+                lon0, lat0 = (ilon0 + b) / 40.0, (ilat0 + a) / 60.0
+                clipped = land_clip(shapely_box(lon0, lat0,
+                                                 lon0 + 1 / 40.0,
+                                                 lat0 + 1 / 60.0))
+                if clipped is None or clipped.is_empty:
+                    continue
+                features.append({
+                    "type": "Feature",
+                    "geometry": mapping(clipped),
+                    "properties": {"count": 0, "gsi_count": 0},
+                })
+                n_empty += 1
     out = {"type": "FeatureCollection", "features": features}
     with open(os.path.join(HERE, "coverage-mesh.geojson"), "w") as f:
         json.dump(out, f, ensure_ascii=False)
-    print(f"mesh: {len(features)} features, {n_rate} with rates")
+    print(f"mesh: {len(features)} features, {n_rate} with rates, "
+          f"{n_empty} no-building land cells")
 
 
 if __name__ == "__main__":

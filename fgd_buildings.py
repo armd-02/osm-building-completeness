@@ -94,10 +94,10 @@ def iter_blda_rows(zf, wanted, done, depth=0):
         code = m.group(1)
         if wanted and code not in wanted:
             continue
-        if code in done:
-            print(f"  {code}: スキップ済み（重複メッシュ）", flush=True)
+        if name in done:
+            print(f"  {name}: スキップ済み（重複ファイル）", flush=True)
             continue
-        done.add(code)
+        done.add(name)
         with zf.open(name) as fh:
             for _, elem in iterparse(fh, events=("end",)):
                 if local_name(elem.tag) != "BldA":
@@ -115,6 +115,7 @@ def main():
 
     count = 0
     meshes = set()
+    done_files = set()
     with gzip.open(OUTPUT_PATH, "wt", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["mesh", "lat", "lon", "area_m2", "type"])
@@ -129,7 +130,7 @@ def main():
                     print("  !! ZIPを開けないためスキップ", flush=True)
                     continue
                 with zf:
-                    for row in iter_blda_rows(zf, wanted, meshes):
+                    for row in iter_blda_rows(zf, wanted, done_files):
                         w.writerow(row)
                         count += 1
                         meshes.add(row[0])

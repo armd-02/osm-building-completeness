@@ -16,7 +16,10 @@ def q(ql, tries=3):
         try:
             req = urllib.request.Request(EP, data=data, headers={"User-Agent": "building-completeness/2.0"})
             with urllib.request.urlopen(req, timeout=900) as r:
-                return json.load(r)
+                d = json.load(r)
+            if isinstance(d, dict) and d.get("remark"):
+                raise RuntimeError("overpass remark: " + str(d["remark"]))
+            return d
         except Exception as e:
             last = e
             print("retry", i, e, flush=True)

@@ -62,14 +62,22 @@ def main():
         if not cand:
             r = ("none",)
         else:
-            # fully covered by a single candidate? (prefer the smallest,
-            # so city wards win over their parent city)
+            # Fast path: the smallest candidate covering the whole mesh
+            # wins — but only if no smaller candidate overlaps the mesh
+            # interior (e.g. a ward partially inside the mesh: its
+            # buildings must go through the per-building path, not be
+            # handed to the parent city wholesale).
             full = None
+            blocked = False
             for c in sorted(cand, key=lambda c: bounds_by_code[c][4]):
-                if bounds_by_code[c][2].covers(poly):
+                g = bounds_by_code[c][2]
+                if g.covers(poly):
                     full = c
                     break
-            r = ("one", full) if full else (
+                if g.intersection(poly).area > 0:
+                    blocked = True
+                    break
+            r = ("one", full) if (full and not blocked) else (
                 "multi", sorted(cand, key=lambda c: bounds_by_code[c][4]))
         mesh_cache[mesh] = r
         return r

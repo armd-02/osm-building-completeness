@@ -390,17 +390,6 @@
 </div>
 </div>
 </div>
-<div class="dash-bottom">
-<div class="dash-data">
-<h2>データ</h2>
-<div class="link-cards">
-  <a class="link-card" href="coverage.html"><span class="link-card-title">自治体別カバー率マップ</span><span class="link-card-desc">自治体ごとに色分け表示</span></a>
-  <a class="link-card" href="mesh-coverage.html"><span class="link-card-title">2kmメッシュ別カバー率マップ</span><span class="link-card-desc">2kmメッシュセルごとに色分け表示</span></a>
-  <a class="link-card" href="list.html"><span class="link-card-title">自治体別カバー率表</span><span class="link-card-desc">全自治体の棟数・面積・カバー率を表で表示</span></a>
-</div>
-</div>
-</div>
-<p class="note dash-foot"><span id="generated-note"></span>。方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
 
 <button id="about-btn" type="button">説明</button>
 <div id="about-backdrop"></div>
@@ -547,8 +536,6 @@
     var high = items.filter(function (i) { return i.rate_count != null; })
       .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 4);
     document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
-    document.getElementById('generated-note').textContent =
-      '集計データ: ' + data.generated + ' 生成（全' + fmt(data.count) + '自治体）';
   }).catch(function () {
     document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
     document.getElementById('pie-legend').innerHTML = '<li>データを読み込めませんでした。</li>';

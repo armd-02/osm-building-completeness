@@ -553,7 +553,7 @@
       ['中国', ['31', '32', '33', '34', '35'], -53, -2],
       ['四国', ['36', '37', '38', '39'], -14, 18],
       ['九州', ['40', '41', '42', '43', '44', '45', '46'], -38, -40],
-      ['沖縄', ['47'], -15, 34]
+      ['沖縄', ['47'], -21, 22]
     ];
   Promise.all([
     fetch('index.json').then(function (r) { return r.json(); }),
@@ -571,12 +571,11 @@
     geo.frames.forEach(function (f, fi) {
       svg.appendChild(el('rect', { x: f[0], y: f[1], width: f[2], height: f[3],
         fill: '#1d2026', stroke: '#3a4150', 'stroke-width': 0.4 }));
-      var lb = el('text', { x: f[0] + 1.5, y: f[1] - 1.8, fill: '#9aa7b4', 'font-size': 5.5 });
-      lb.textContent = fi === 0 ? '沖縄' : '小笠原';
-      svg.appendChild(lb);
     });
     svg.appendChild(el('path', { d: geo.path, fill: '#dde5ec',
       stroke: '#7e8b99', 'stroke-width': 0.25, 'fill-rule': 'evenodd' }));
+    svg.appendChild(el('path', { d: 'M35.5,45.3 L49,68 L49,100',
+      fill: 'none', stroke: '#6b7686', 'stroke-width': 0.55 }));
     var BW = 45, BH = 21;
     BLOCKS.forEach(function (bl) {
       var osm = 0, gsi = 0;

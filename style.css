@@ -255,3 +255,4 @@ body.p-map header { flex: none; }
 .p-index .blk-row:last-child { border-bottom: none; }
 .p-index .blk-name { flex: 0 0 5.5em; }
 .p-index .blk-rate { font-weight: bold; font-size: 1.15em; }
+header nav.main a svg { display: block; }

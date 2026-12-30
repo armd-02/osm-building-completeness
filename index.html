@@ -300,6 +300,13 @@
   }
 
   .dash-map2 { background: #1d2026; border: 1px solid #2e333d; border-radius: 12px; padding: .6em; }
+
+  .pie-wrap { display: block; }
+  .dash-col-pie .pie-svg { width: 345px; max-width: 100%; }
+  .pie-legend { align-content: start; row-gap: .35em; margin-top: .7em; width: 100%; }
+  @media (max-width: 700px) {
+    .dash-col-pie .pie-svg { width: 275px; }
+  }
 </style>
 </head>
 <body>
@@ -574,7 +581,7 @@
     });
     svg.appendChild(el('path', { d: geo.path, fill: '#dde5ec',
       stroke: '#7e8b99', 'stroke-width': 0.25, 'fill-rule': 'evenodd' }));
-    svg.appendChild(el('path', { d: 'M35.5,45.3 L49,68 L49,100',
+    svg.appendChild(el('path', { d: 'M35.5,45.3 L44,64 L52,100',
       fill: 'none', stroke: '#6b7686', 'stroke-width': 0.55 }));
     var BW = 45, BH = 21;
     BLOCKS.forEach(function (bl) {

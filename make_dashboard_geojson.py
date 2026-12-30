@@ -55,17 +55,43 @@ def geom_paths(geom, w):
     return out
 
 
+def polys_of(geom, w):
+    if geom.geom_type in ("Polygon", "MultiPolygon"):
+        return geom_paths(geom, w)
+    if geom.geom_type == "GeometryCollection":
+        out = []
+        for sub in geom.geoms:
+            out.extend(polys_of(sub, w))
+        return out
+    return []
+
+
 data = json.load(open(SRC, encoding="utf-8"))
-parts = []
+groups = {}
 for f in data["features"]:
-    g = shape(f["geometry"])
+    g0 = shape(f["geometry"])
+    if not g0.is_valid:
+        g0 = g0.buffer(0)
+    groups.setdefault(f["properties"]["code"][:2], []).append(g0)
+
+from shapely.geometry import box as shp_box
+from shapely.ops import unary_union
+import shapely
+
+parts = []
+for code in sorted(groups):
+    try:
+        g = unary_union(groups[code])
+    except Exception:
+        g = shapely.union_all(groups[code], grid_size=0.0001)
     if not g.is_valid:
         g = g.buffer(0)
-    cx, cy = g.centroid.x, g.centroid.y
     for name, w in WINDOWS.items():
-        if inside(cx, cy, w):
-            parts.extend(geom_paths(g, w))
-            break
+        clip = shp_box(w["lon"][0] - 0.3, w["lat"][0] - 0.3,
+                       w["lon"][1] + 0.3, w["lat"][1] + 0.3)
+        part = g.intersection(clip)
+        if not part.is_empty:
+            parts.extend(polys_of(part, w))
 
 ANCHORS_LONLAT = {
     "北海道": (141.35, 43.06, "main"),

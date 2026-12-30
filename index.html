@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenStreetMap 建物マッピング率集計</title>
 <style>
-  body { font-family: sans-serif; max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.7; }
+  body { font-family: sans-serif; font-size: 15px; color: #222; max-width: 78em; margin: 0 auto; padding: 0 1em 2em; line-height: 1.7; }
+  header { padding: .7em 0 .6em; border-bottom: 1px solid #cbd5e0; }
+  header h1 { font-size: 1.25em; margin: 0 0 .45em; line-height: 1.4; }
+  nav.main { display: flex; flex-wrap: wrap; gap: .4em; }
+  nav.main a { display: inline-block; padding: .3em .85em; border: 1px solid #a0aec0;
+    border-radius: 999px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; line-height: 1.4; }
+  nav.main a:hover { background: #edf2f7; }
+  nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
   code { background: #f0f0f0; padding: 0 .3em; }
   table { border-collapse: collapse; width: 100%; margin-top: .5em; }
   th, td { border: 1px solid #ccc; padding: .3em .6em; text-align: right; }
@@ -14,12 +21,21 @@
   th:nth-child(6), td:nth-child(6) { border-left: 2px solid #bbb; }
   th .arrow { font-size: .8em; }
   #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
-  #table-status { margin-top: 1em; }
+  #table-status { margin-top: 1em; overflow-x: auto; }
+  #table-status table { min-width: 62em; }
   #table-summary { margin-top: 1em; color: #555; }
 </style>
 </head>
 <body>
-<h1>OpenStreetMap 建物マッピング率集計</h1>
+<header>
+  <h1>OpenStreetMap 建物マッピング率集計</h1>
+  <nav class="main" aria-label="メインメニュー">
+    <a href="index.html" class="active">トップ</a>
+    <a href="coverage.html">自治体別カバー率</a>
+    <a href="mesh-coverage.html">2kmメッシュ別カバー率</a>
+    <a href="mesh.html">基盤地図情報ダウンロード状況</a>
+  </nav>
+</header>
 <p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。5分に1件ずつ更新し、約1週間で全国を一周します。</p>
 <h2>データ</h2>
 <ul>

@@ -65,8 +65,6 @@
 (function () {
   'use strict';
 
-  // 1件でもあれば濃い青へ向かう。64件で最も濃く
-  var DARKEST_COUNT = 64;
   // メッシュコードラベルを表示する最小ズーム（全国表示では重なるため非表示）
   var LABEL_MIN_ZOOM = 7;
 
@@ -82,13 +80,20 @@
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
 
-  // 件数 -> 濃淡（明るい青〜暗い青）
-  function fillColor(count) {
-    var t = Math.min(count / DARKEST_COUNT, 1); // 0..1
+  // 完了率 (0..1) -> 濃淡（明るい青〜暗い青）
+  function fillColor(rate) {
+    var t = Math.max(0, Math.min(rate, 1));
     // 明るい青 #deebf7 〜 暗い青 #08519c の間を補間
     var from = [222, 235, 247], to = [8, 81, 156];
     var rgb = from.map(function (f, i) { return Math.round(f + (to[i] - f) * t); });
     return 'rgb(' + rgb.join(',') + ')';
+  }
+
+  // 2次メッシュコード -> 矩形
+  function mesh2Bounds(code) {
+    var lat = Number(code.slice(0, 2)) * (2 / 3) + Number(code.charAt(4)) * (5 / 60);
+    var lon = 100 + Number(code.slice(2, 4)) + Number(code.charAt(5)) * (7.5 / 60);
+    return [[lat, lon], [lat + 5 / 60, lon + 7.5 / 60]];
   }
 
   // 1次メッシュコード -> 南西角の緯度経度と矩形
@@ -126,20 +131,26 @@
   }
   map.on('zoomend load', updateLabels);
 
-  function renderLegend(totalFiles) {
+  function renderLegend(data) {
     var legend = L.control({ position: 'bottomright' });
     legend.onAdd = function () {
       var div = L.DomUtil.create('div', 'legend');
       var rows = '';
-      // 凡例の階級: 1 / 8 / 16 / 32 / 64件
-      [1, 8, 16, 32, 64].forEach(function (n, i, arr) {
-        var label = (i === arr.length - 1) ? n + '件〜' : n + '件';
+      // 凡例の階級: 完了率 0 / 25 / 50 / 75 / 100%
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (r) {
         rows += '<div class="row"><span class="swatch" style="background:' +
-          fillColor(n) + '"></span>' + label + '</div>';
+          fillColor(r) + '"></span>' + Math.round(r * 100) + '%</div>';
+      });
+      rows += '<div class="row"><span class="swatch" style="background:#000"></span>データ無し（確定）</div>';
+      var gotTotal = 0;
+      Object.keys(data.primary || {}).forEach(function (k) {
+        gotTotal += (data.primary[k].got_land || 0);
       });
       div.innerHTML =
-        '<strong>ダウンロード済みZIP件数</strong>' + rows +
-        '<div class="row" style="margin-top:.3em">合計: ' + totalFiles + ' ファイル</div>';
+        '<strong>完了率（陸地2次メッシュの取得割合）</strong>' + rows +
+        '<div class="row" style="margin-top:.3em">陸地 ' + (data.land_total || 0) +
+        ' 件中 ' + gotTotal + ' 件取得済み<br>' +
+        'データ無し確定: ' + (data.nodata_meshes || []).length + ' 件</div>';
       return div;
     };
     legend.addTo(map);
@@ -179,32 +190,53 @@
       var drawn = 0;
       codes.forEach(function (code) {
         var info = primary[code];
-        var count = info.count || 0;
-        if (count === 0) return; // 0件は描かない
+        var land = info.land || 0;
+        if (land === 0) return; // 陸地メッシュが無い1次メッシュは塗らない
+        var got = info.got_land || 0;
+        var rate = land ? got / land : 0;
         var bounds = meshBounds(code);
         var rect = L.rectangle(bounds, {
           color: '#08519c',
           weight: 1,
-          fillColor: fillColor(count),
+          fillColor: fillColor(rate),
           fillOpacity: 0.7,
         }).addTo(map).bindPopup(
           '1次メッシュコード: <strong>' + esc(code) + '</strong><br>' +
-          'ダウンロード済み: <strong>' + count + '</strong> 件<br>' +
-          '2次メッシュ: ' + esc((info.meshes || []).join('、'))
+          '完了率: <strong>' + (rate * 100).toFixed(1) + '%</strong>' +
+          '（陸地2次メッシュ ' + land + ' 件中 ' + got + ' 件取得）<br>' +
+          'データ無し確定: ' + (info.nodata || 0) + ' 件<br>' +
+          'ダウンロード済み2次メッシュ: ' + esc((info.meshes || []).join('、'))
         );
         addLabel(rect, code);
         drawn++;
       });
+      // データ無し確定の2次メッシュを黒で描く
+      (data.nodata_meshes || []).forEach(function (code) {
+        L.rectangle(mesh2Bounds(code), {
+          color: '#000',
+          weight: 0.5,
+          fillColor: '#000',
+          fillOpacity: 0.85,
+          interactive: true,
+        }).addTo(map).bindPopup(
+          '2次メッシュコード: <strong>' + esc(code) + '</strong><br>' +
+          '基盤地図情報にデータ無し（確定）'
+        );
+      });
+      var gotTotal2 = 0;
+      codes.forEach(function (k) { gotTotal2 += (primary[k].got_land || 0); });
       document.getElementById('summary').textContent =
-        '合計 ' + data.total_files + ' ファイル / 1次メッシュ ' + drawn +
+        '陸地2次メッシュ ' + (data.land_total || 0) + ' 件中 ' +
+        gotTotal2 + ' 件取得済み / データ無し確定 ' +
+        (data.nodata_meshes || []).length + ' 件 / 1次メッシュ ' + drawn +
         ' か所（一覧生成日: ' + data.generated + '）';
-      renderLegend(data.total_files);
+      renderLegend(data);
     })
     .catch(function () {
       document.getElementById('status').textContent =
         'ダウンロード状況（mesh-status.json）の読み込みに失敗しました。';
       document.getElementById('summary').textContent = '';
-      renderLegend(0);
+      renderLegend({});
     });
 })();
 </script>

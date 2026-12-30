@@ -52,11 +52,49 @@ def collect():
     return len(meshes), primary
 
 
+def load_land():
+    """mesh-lists/*.txt から陸地2次メッシュの集合を読む。"""
+    land = set()
+    list_dir = Path(__file__).resolve().parent / "mesh-lists"
+    if list_dir.is_dir():
+        for path in sorted(list_dir.glob("*.txt")):
+            for code in path.read_text(encoding="utf-8").replace("\n", ",").split(","):
+                code = code.strip()
+                if code:
+                    land.add(code)
+    return land
+
+
+def load_nodata():
+    path = Path(__file__).resolve().parent / "nodata_meshes.txt"
+    if not path.is_file():
+        return set()
+    return {line.strip() for line in
+            path.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
 def main():
     total_files, primary = collect()
+    land = load_land()
+    nodata = load_nodata()
+    for code, entry in primary.items():
+        meshes = set(entry["meshes"])
+        entry["land"] = sum(1 for m in land if m[:4] == code)
+        entry["got_land"] = len(meshes & land)
+        entry["nodata"] = sum(1 for m in nodata if m[:4] == code)
+    # 1次メッシュ輪郭だけ存在しダウンロード実績が無い行にも分母を持たせる
+    for m in land:
+        code = m[:4]
+        if code not in primary:
+            primary[code] = {"count": 0, "meshes": [],
+                             "land": sum(1 for x in land if x[:4] == code),
+                             "got_land": 0,
+                             "nodata": sum(1 for x in nodata if x[:4] == code)}
     data = {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "total_files": total_files,
+        "land_total": len(land),
+        "nodata_meshes": sorted(nodata),
         "primary": primary,
     }
     OUTPUT_PATH.write_text(

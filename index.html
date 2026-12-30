@@ -145,6 +145,95 @@
   .chip { flex: 0 0 .9em; width: .9em; height: .9em; border-radius: 3px; align-self: center; }
   .pie-legend .pl-label { flex: 0 0 6.2em; }
   .pie-legend .pl-count { color: #c3cad2; }
+
+  h2 { margin: .85em 0 .4em; font-size: 1.18em; }
+  @media (min-width: 1024px) {
+    .dash-top { display: grid; grid-template-columns: 290px 340px 1fr; gap: 1.4em; align-items: start; }
+    .dash-top h2, .dash-ranks h2, .dash-bottom h2 { margin-top: 0; }
+    .dash-col-hero .cards { flex-direction: column; }
+    .hero { padding: .5em 0 .2em; }
+    .hero-value { font-size: 3.3em; }
+    .tilemap { max-width: 340px; }
+    .pie-svg { flex-basis: 175px; }
+    .pie-legend li { padding: .22em 0; }
+    .dash-ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+    .rank li { padding: .3em .2em; }
+    .dash-bottom { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.4em; align-items: start; }
+  }
+
+  @media (min-width: 1024px) {
+    .dash-col-hero .card { flex: 0 0 auto; padding: .55em .8em; }
+    .dash-col-hero .cards { gap: .5em; margin-top: .6em; }
+    .tilemap { max-width: 300px; }
+  }
+  @media (max-width: 700px) {
+    body { line-height: 1.6; }
+    h2 { margin: .7em 0 .3em; }
+    .hero { padding: .8em 0 .3em; }
+    .hero-value { font-size: 3.6em; }
+    .pie-svg { flex-basis: 148px; }
+    .pie-legend li { padding: .18em 0; font-size: .92em; }
+    .pie-legend .pl-label { flex-basis: 5.6em; }
+    .rank li { padding: .3em .2em; gap: .5em; }
+    .rank-sub { font-size: .85em; }
+    .link-card { padding: .6em .8em; }
+  }
+
+  body { padding-bottom: 1em; }
+  .dash-foot { margin-top: .9em; }
+  @media (min-width: 1024px) {
+    .tilemap { max-width: 270px; }
+    .hero-value { font-size: 3.05em; }
+    .dash-col-pie .pie-svg { flex-basis: 165px; }
+    .rank li { padding: .25em .2em; }
+    .link-card { padding: .55em .8em; }
+  }
+  @media (max-width: 700px) {
+    .tilemap { max-width: 300px; margin: 0 auto; }
+    .pie-legend .pl-pct { display: none; }
+    .pie-legend .pl-count { white-space: nowrap; }
+    .pie-svg { flex-basis: 132px; }
+  }
+
+  @media (min-width: 1024px) {
+    p { margin: .45em 0; }
+    h2 { margin: .6em 0 .3em; }
+    header { padding: .45em 0 .5em; }
+    header h1 { font-size: 1.15em; }
+    .dash-col-hero .card { padding: .45em .8em; }
+    .card-value.small { font-size: 1.15em; }
+    .hero-sub strong { font-size: 1.3em; }
+    .tilemap { max-width: 280px; }
+    .link-card { flex-basis: 12em; }
+    .link-card-desc { font-size: .85em; }
+  }
+  @media (max-width: 700px) {
+    .pie-legend { flex: 1 1 10em; }
+    .card { padding: .5em .7em; }
+    .tilemap { max-width: 270px; }
+    .rank a, .rank-rate { font-size: .95em; }
+    .rank-sub { font-size: .8em; }
+  }
+
+  @media (min-width: 1024px) {
+    .dash-foot { margin-top: .4em; }
+    .tilemap { max-width: 260px; }
+    .hero-value { font-size: 2.85em; }
+    .dash-col-hero .card { padding: .4em .8em; }
+    .dash-col-map .note { font-size: .88em; }
+  }
+  @media (max-width: 700px) {
+    .link-card-desc { display: none; }
+    .tilemap { max-width: 250px; }
+  }
+
+  @media (min-width: 1024px) {
+    body { padding-bottom: .3em; }
+    h2 { margin: .5em 0 .25em; }
+    .dash-foot { margin-top: .2em; }
+    .hero { padding-top: .2em; }
+    .rank li { padding: .2em; }
+  }
 </style>
 </head>
 <body>
@@ -158,6 +247,8 @@
   </nav>
 </header>
 <p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。サイトのデータは1日1回更新します（更新されるのは OpenStreetMap 側の集計結果で、全自治体を約1週間で一巡します）。基盤地図情報のデータは不定期に更新します。</p>
+<div class="dash-top">
+<div class="dash-col-hero">
 <div class="hero">
   <div class="hero-label">全国カバー率（棟数）</div>
   <div class="hero-value" id="sum-rate-count">読み込み中…</div>
@@ -168,36 +259,48 @@
   <div class="card"><div class="card-label">基盤地図情報の建物</div><div class="card-value small" id="sum-gsi">…</div></div>
   <div class="card"><div class="card-label">対象自治体</div><div class="card-value" id="sum-muni">…</div></div>
 </div>
-
+</div>
+<div class="dash-col-map">
 <h2>地域別の状況</h2>
 <div class="tilemap" id="tilemap"></div>
-<p class="note">都道府県を地域ブロックにまとめ、各ブロックの建物棟数を合計してカバー率（棟数）を計算しています。色は地図と同じで、赤が低く緑が高いことを示します。</p>
-
+<p class="note">都道府県を地域ブロックにまとめ、棟数を合計してカバー率（棟数）を出しています。色は地図と同じ赤→緑です。</p>
+</div>
+<div class="dash-col-pie">
 <h2>カバー率の分布</h2>
 <div class="pie-wrap">
   <div class="pie-svg" id="pie"></div>
   <ul class="pie-legend" id="pie-legend"><li>読み込み中…</li></ul>
 </div>
+</div>
+</div>
 
-<h2>カバー率が低い自治体</h2>
-<p class="note">基盤地図情報の建物が1,000棟以上ある自治体の中で、カバー率（棟数）が低い順です。自治体名をタップすると地図で開きます。</p>
+<div class="dash-ranks">
+<div class="dash-rank-box">
+<h2>カバー率が低い自治体トップ4</h2>
+<p class="note">基盤地図情報の建物が1,000棟以上ある自治体の中で低い順です。</p>
 <ol class="rank" id="low-list"></ol>
-
-<h2>カバー率が高い自治体</h2>
+</div>
+<div class="dash-rank-box">
+<h2>カバー率が高い自治体トップ4</h2>
 <ol class="rank" id="high-list"></ol>
-<p class="note">100%を超えるのは、基盤地図情報より OpenStreetMap に多く登録されている自治体です（基盤地図情報のデータ日付より後に描かれた建物がある場合など）。</p>
-
+<p class="note">100%超は、基盤地図情報より多く登録されている自治体です。</p>
+</div>
+</div>
+<div class="dash-bottom">
+<div class="dash-recent">
 <h2>最近更新された自治体</h2>
 <ul class="recent" id="recent-list"></ul>
-
+</div>
+<div class="dash-data">
 <h2>データ</h2>
 <div class="link-cards">
-  <a class="link-card" href="coverage.html"><span class="link-card-title">自治体別カバー率マップ</span><span class="link-card-desc">基盤地図情報の建物数に対する OpenStreetMap の建物カバー率を自治体別に色分け表示</span></a>
-  <a class="link-card" href="mesh-coverage.html"><span class="link-card-title">2kmメッシュ別カバー率マップ</span><span class="link-card-desc">同じカバー率を2kmメッシュ（第2次地域区画の1/2）セル別に色分け表示</span></a>
-  <a class="link-card" href="list.html"><span class="link-card-title">自治体別カバー率表</span><span class="link-card-desc">全自治体の棟数・面積・カバー率を表で表示（並び替え・絞り込みができます）</span></a>
+  <a class="link-card" href="coverage.html"><span class="link-card-title">自治体別カバー率マップ</span><span class="link-card-desc">自治体ごとに色分け表示</span></a>
+  <a class="link-card" href="mesh-coverage.html"><span class="link-card-title">2kmメッシュ別カバー率マップ</span><span class="link-card-desc">2kmメッシュセルごとに色分け表示</span></a>
+  <a class="link-card" href="list.html"><span class="link-card-title">自治体別カバー率表</span><span class="link-card-desc">全自治体の棟数・面積・カバー率を表で表示</span></a>
 </div>
-<p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
-<p id="generated-note" class="note"></p>
+</div>
+</div>
+<p class="note dash-foot"><span id="generated-note"></span>。方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
 
 <button id="about-btn" type="button">説明</button>
 <div id="about-backdrop"></div>
@@ -328,8 +431,8 @@
     document.getElementById('pie-legend').innerHTML = bands.map(function (b, k) {
       return '<li><span class="chip" style="background:' + color(b.rep) + '"></span>' +
         '<span class="pl-label">' + b.label + '</span>' +
-        '<span class="pl-count">' + fmt(counts[k]) + '自治体（' +
-        (total ? rate1(counts[k] / total * 100) : 0) + '%）</span></li>';
+        '<span class="pl-count">' + fmt(counts[k]) + '自治体</span>' +
+        '<span class="pl-pct">（' + (total ? rate1(counts[k] / total * 100) : 0) + '%）</span></li>';
     }).join('');
 
     // tile-grid map of regional blocks
@@ -381,13 +484,13 @@
         '<span class="rank-sub">OSM ' + fmt(i.osm_count) + '棟 / 基盤地図情報 ' + fmt(i.gsi_count) + '棟</span></li>';
     }
     var low = items.filter(function (i) { return i.rate_count != null && (i.gsi_count || 0) >= 1000; })
-      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 10);
+      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 4);
     document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
     var high = items.filter(function (i) { return i.rate_count != null; })
-      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 10);
+      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 4);
     document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
     var recent = items.slice()
-      .sort(function (a, b) { return a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0; }).slice(0, 10);
+      .sort(function (a, b) { return a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0; }).slice(0, 6);
     document.getElementById('recent-list').innerHTML = recent.map(function (i) {
       return '<li><a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) +
         '</a><span class="rdate">' + esc(i.updated) + '</span></li>';

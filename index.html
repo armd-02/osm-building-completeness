@@ -345,6 +345,13 @@
     .dash-col-hero .hero { text-align: center; }
     .dash-col-hero .hero-value { font-size: 4.4em; }
   }
+
+  .dash-row2 h2 { margin-top: 0; }
+  .hero-unit { font-size: .3em; font-weight: normal; color: #9aa5b1; margin-left: .18em; }
+  .hero-value.sub2 { font-size: 2.8em; margin-top: .15em; }
+  @media (max-width: 700px) {
+    .hero-value.sub2 { font-size: 2.2em; }
+  }
 </style>
 </head>
 <body>
@@ -359,10 +366,10 @@
 </header>
 <div class="dash-row2">
 <div class="dash-col-hero">
-<div class="hero-label">全国カバー率（棟数）</div>
+<h2>全国カバー率</h2>
 <div class="hero">
-  <div class="hero-value" id="sum-rate-count">読み込み中…</div>
-  <div class="hero-sub">面積では <strong id="sum-rate-area">…</strong></div>
+  <div class="hero-value"><span id="sum-rate-count">読み込み中…</span><span class="hero-unit">（棟数）</span></div>
+  <div class="hero-value sub2"><span id="sum-rate-area">…</span><span class="hero-unit">（面積）</span></div>
 </div>
 <div class="cards" aria-label="全国の集計">
   <div class="card"><div class="card-label">OpenStreetMap の建物</div><div class="card-value small" id="sum-osm">…</div></div>
@@ -386,7 +393,7 @@
 <div class="dash-ranks">
 <div class="dash-rank-box">
 <h2>カバー率が低い自治体トップ4</h2>
-<p class="note">基盤地図情報の建物が1,000棟以上ある自治体の中で低い順です。</p>
+<p class="note">全自治体の中で、カバー率（棟数）が低い順です。</p>
 <ol class="rank" id="low-list"></ol>
 </div>
 <div class="dash-rank-box">
@@ -535,7 +542,7 @@
         '<a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) + '</a>' +
         '<span class="rank-rate">' + i.rate_count + '%</span></li>';
     }
-    var low = items.filter(function (i) { return i.rate_count != null && (i.gsi_count || 0) >= 1000; })
+    var low = items.filter(function (i) { return i.rate_count != null; })
       .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 4);
     document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
     var high = items.filter(function (i) { return i.rate_count != null; })

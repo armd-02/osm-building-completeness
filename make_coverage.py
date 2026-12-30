@@ -98,6 +98,10 @@ def rate(num, den):
 def build_municipality():
     features = []
     n_rate = 0
+    dates_path = os.path.join(HERE, "fgd-dates.json")
+    gsi_dates = {}
+    if os.path.exists(dates_path):
+        gsi_dates = json.load(open(dates_path))
     codes = json.load(open(os.path.join(HERE, "codes.json")))
     for entry in codes:
         code = entry["code"]
@@ -120,6 +124,9 @@ def build_municipality():
             "gsi_area_m2": None,
             "rate_count": None,
             "rate_area": None,
+            "osm_updated": None,
+            "gsi_date_from": None,
+            "gsi_date_to": None,
         }
         osm = None
         opath = os.path.join(HERE, "by-code", f"{code}.json")
@@ -127,11 +134,16 @@ def build_municipality():
             osm = json.load(open(opath))
             props["osm_count"] = osm["osm_count"]
             props["osm_area_m2"] = osm["osm_area_m2"]
+            props["osm_updated"] = osm.get("updated")
         fpath = os.path.join(HERE, "fgd-by-code", f"{code}.json")
         if os.path.exists(fpath):
             fgd = json.load(open(fpath))
             props["gsi_count"] = fgd["fgd_count"]
             props["gsi_area_m2"] = fgd["fgd_area_m2"]
+            gd = gsi_dates.get(code)
+            if gd:
+                props["gsi_date_from"] = gd["from"]
+                props["gsi_date_to"] = gd["to"]
             if osm is not None:
                 props["rate_count"] = rate(osm["osm_count"], fgd["fgd_count"])
                 props["rate_area"] = rate(osm["osm_area_m2"], fgd["fgd_area_m2"])

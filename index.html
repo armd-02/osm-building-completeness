@@ -21,6 +21,11 @@
   th:nth-child(6), td:nth-child(6) { border-left: 2px solid #bbb; }
   th .arrow { font-size: .8em; }
   #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
+  #sort-bar { display: none; }
+  @media (max-width: 700px) {
+    #sort-bar { display: flex; gap: .6em; align-items: center; margin-top: .8em; flex-wrap: wrap; }
+    #sort-bar select, #sort-bar button { font-size: 1em; padding: .35em .5em; }
+  }
   #table-status { margin-top: 1em; overflow-x: auto; }
   #table-status table { min-width: 62em; }
   @media (max-width: 700px) {
@@ -66,6 +71,10 @@
 <h2>データ一覧</h2>
 <p id="table-summary"></p>
 <input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
+<div id="sort-bar">
+  <label>並び替え <select id="sort-select" aria-label="並び替えの項目"></select></label>
+  <button id="sort-dir" type="button">昇順 ▲</button>
+</div>
 <div id="table-status" role="status">読み込み中…</div>
 
 <script>
@@ -167,12 +176,38 @@
         var key = th.getAttribute('data-key');
         if (sortKey === key) { sortAsc = !sortAsc; }
         else { sortKey = key; sortAsc = true; }
+        syncSortBar();
         render();
       });
     });
   }
 
   filterEl.addEventListener('input', render);
+
+  var sortSelect = document.getElementById('sort-select');
+  var sortDirBtn = document.getElementById('sort-dir');
+  COLUMNS.forEach(function (c) {
+    var opt = document.createElement('option');
+    opt.value = c.key;
+    opt.textContent = c.label;
+    sortSelect.appendChild(opt);
+  });
+  sortSelect.value = sortKey;
+  function syncSortBar() {
+    sortSelect.value = sortKey;
+    sortDirBtn.textContent = sortAsc ? '昇順 ▲' : '降順 ▼';
+  }
+  sortSelect.addEventListener('change', function () {
+    sortKey = sortSelect.value;
+    sortAsc = true;
+    syncSortBar();
+    render();
+  });
+  sortDirBtn.addEventListener('click', function () {
+    sortAsc = !sortAsc;
+    syncSortBar();
+    render();
+  });
 
   fetch('index.json', { cache: 'no-cache' })
     .then(function (res) {

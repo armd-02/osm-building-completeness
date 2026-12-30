@@ -117,7 +117,7 @@
         '</tr>';
     }).join('');
     statusEl.innerHTML = '<table>' + renderHead() +
-      (rows ? rows : '<tr><td colspan="5">該当する自治体はありません</td></tr>') +
+      (rows ? rows : '<tr><td colspan="8">該当する自治体はありません</td></tr>') +
       '</table>';
     Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
       th.addEventListener('click', function () {

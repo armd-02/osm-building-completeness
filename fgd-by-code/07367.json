@@ -1,0 +1,14 @@
+{
+ "code": "07367",
+ "name": "只見町",
+ "fgd_count": 2119,
+ "fgd_area_m2": 362565.9,
+ "by_type": {
+  "普通建物": {
+   "count": 2119,
+   "area_m2": 362565.9
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

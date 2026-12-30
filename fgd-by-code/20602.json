@@ -1,0 +1,18 @@
+{
+ "code": "20602",
+ "name": "栄村",
+ "fgd_count": 1285,
+ "fgd_area_m2": 211678.9,
+ "by_type": {
+  "普通建物": {
+   "count": 1279,
+   "area_m2": 208143.0
+  },
+  "普通無壁舎": {
+   "count": 6,
+   "area_m2": 3535.9
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

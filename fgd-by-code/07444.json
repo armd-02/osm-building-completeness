@@ -1,0 +1,14 @@
+{
+ "code": "07444",
+ "name": "三島町",
+ "fgd_count": 940,
+ "fgd_area_m2": 137915.4,
+ "by_type": {
+  "普通建物": {
+   "count": 940,
+   "area_m2": 137915.4
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

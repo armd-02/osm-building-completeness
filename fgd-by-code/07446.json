@@ -1,0 +1,18 @@
+{
+ "code": "07446",
+ "name": "昭和村",
+ "fgd_count": 948,
+ "fgd_area_m2": 148772.2,
+ "by_type": {
+  "普通建物": {
+   "count": 947,
+   "area_m2": 147999.9
+  },
+  "普通無壁舎": {
+   "count": 1,
+   "area_m2": 772.3
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

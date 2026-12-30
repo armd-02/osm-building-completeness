@@ -1,0 +1,18 @@
+{
+ "code": "21604",
+ "name": "白川村",
+ "fgd_count": 926,
+ "fgd_area_m2": 182136.8,
+ "by_type": {
+  "普通建物": {
+   "count": 919,
+   "area_m2": 180105.7
+  },
+  "普通無壁舎": {
+   "count": 7,
+   "area_m2": 2031.1
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

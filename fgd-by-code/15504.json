@@ -1,22 +1,22 @@
 {
  "code": "15504",
  "name": "刈羽村",
- "fgd_count": 1195,
- "fgd_area_m2": 186852.4,
+ "fgd_count": 3286,
+ "fgd_area_m2": 522572.9,
  "by_type": {
   "普通建物": {
-   "count": 1184,
-   "area_m2": 184613.8
+   "count": 3216,
+   "area_m2": 475846.7
   },
   "堅ろう建物": {
-   "count": 2,
-   "area_m2": 1153.1
+   "count": 11,
+   "area_m2": 38105.0
   },
   "普通無壁舎": {
-   "count": 9,
-   "area_m2": 1085.5
+   "count": 59,
+   "area_m2": 8621.2
   }
  },
- "generated": "2026-12-29T16:22:08.329532+00:00",
+ "generated": "2026-12-30T02:09:42.885707+00:00",
  "method": "centroid-exact"
 }

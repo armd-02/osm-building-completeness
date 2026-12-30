@@ -1,0 +1,18 @@
+{
+ "code": "02343",
+ "name": "西目屋村",
+ "fgd_count": 959,
+ "fgd_area_m2": 151054.7,
+ "by_type": {
+  "普通建物": {
+   "count": 947,
+   "area_m2": 150172.9
+  },
+  "普通無壁舎": {
+   "count": 12,
+   "area_m2": 881.8
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

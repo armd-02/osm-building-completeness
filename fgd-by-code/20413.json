@@ -1,0 +1,14 @@
+{
+ "code": "20413",
+ "name": "天龍村",
+ "fgd_count": 1045,
+ "fgd_area_m2": 145795.8,
+ "by_type": {
+  "普通建物": {
+   "count": 1045,
+   "area_m2": 145795.8
+  }
+ },
+ "generated": "2026-12-30T02:09:42.885707+00:00",
+ "method": "centroid-exact"
+}

@@ -336,6 +336,15 @@
   }
 
   .dash-row3 h2 { margin-top: 0; }
+
+  .dash-col-hero .hero { text-align: left; padding: .2em 0 0; }
+  .dash-col-hero .hero-value { font-size: 5.6em; }
+  .dash-col-hero .cards { flex-direction: row; gap: .6em; margin-top: .9em; }
+  .dash-col-hero .card { flex: 1 1 0; }
+  @media (max-width: 700px) {
+    .dash-col-hero .hero { text-align: center; }
+    .dash-col-hero .hero-value { font-size: 4.4em; }
+  }
 </style>
 </head>
 <body>
@@ -351,7 +360,6 @@
 <div class="dash-row2">
 <div class="dash-col-hero">
 <div class="hero-label">全国カバー率（棟数）</div>
-<div class="hero-flex">
 <div class="hero">
   <div class="hero-value" id="sum-rate-count">読み込み中…</div>
   <div class="hero-sub">面積では <strong id="sum-rate-area">…</strong></div>
@@ -359,8 +367,6 @@
 <div class="cards" aria-label="全国の集計">
   <div class="card"><div class="card-label">OpenStreetMap の建物</div><div class="card-value small" id="sum-osm">…</div></div>
   <div class="card"><div class="card-label">基盤地図情報の建物</div><div class="card-value small" id="sum-gsi">…</div></div>
-  <div class="card"><div class="card-label">対象自治体</div><div class="card-value" id="sum-muni">…</div></div>
-</div>
 </div>
 </div>
 <div class="dash-col-pie">
@@ -464,7 +470,6 @@
     document.getElementById('sum-rate-area').textContent = gsiA ? rate1(osmA / gsiA * 100) + '%' : 'データなし';
     document.getElementById('sum-osm').textContent = fmt(osmC) + ' 棟';
     document.getElementById('sum-gsi').textContent = fmt(gsiC) + ' 棟';
-    document.getElementById('sum-muni').textContent = fmt(items.length);
 
     var bands = [
       { label: '100%以上', rep: 100, test: function (r) { return r >= 100; } },

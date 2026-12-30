@@ -78,6 +78,35 @@ from shapely.geometry import box as shp_box
 from shapely.ops import unary_union
 import shapely
 
+MIN_AREA = 1e-4  # deg^2, roughly 1 km^2
+
+
+def clean(geom):
+    from shapely.geometry import Polygon as ShpPolygon
+    from shapely.geometry import MultiPolygon as ShpMulti
+    polys = []
+    if geom.geom_type == "Polygon":
+        polys = [geom]
+    elif geom.geom_type == "MultiPolygon":
+        polys = list(geom.geoms)
+    elif geom.geom_type == "GeometryCollection":
+        for sub in geom.geoms:
+            c = clean(sub)
+            if c is not None and not c.is_empty:
+                polys.extend([c] if c.geom_type == "Polygon"
+                             else list(c.geoms))
+    kept = []
+    for p in polys:
+        if p.area < MIN_AREA:
+            continue
+        interiors = [r for r in p.interiors
+                     if ShpPolygon(r).area >= MIN_AREA]
+        kept.append(ShpPolygon(p.exterior, interiors))
+    if not kept:
+        return None
+    return kept[0] if len(kept) == 1 else ShpMulti(kept)
+
+
 parts = []
 for code in sorted(groups):
     try:
@@ -91,7 +120,9 @@ for code in sorted(groups):
                        w["lon"][1] + 0.3, w["lat"][1] + 0.3)
         part = g.intersection(clip)
         if not part.is_empty:
-            parts.extend(polys_of(part, w))
+            part = clean(part)
+            if part is not None:
+                parts.extend(polys_of(part, w))
 
 ANCHORS_LONLAT = {
     "北海道": (141.35, 43.06, "main"),

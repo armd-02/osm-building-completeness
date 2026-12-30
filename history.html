@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建物カバー率の変遷 - OpenStreetMap 建物マッピング率集計</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-history p-flow">
+<header>
+  <h1>OpenStreetMap 建物マッピング率集計</h1>
+  <nav class="main" aria-label="メインメニュー">
+    <a href="index.html">トップ</a>
+    <a href="coverage.html">自治体</a>
+    <a href="mesh-coverage.html">2kmメッシュ</a>
+    <a href="history.html" class="active">変遷</a>
+    <a href="list.html">データ一覧</a>
+  </nav>
+</header>
+<h2>建物カバー率の変遷</h2>
+<div class="controls">
+  <select id="pref-select" aria-label="都道府県"></select>
+  <div class="seg" role="group" aria-label="指標">
+    <button type="button" id="m-count" class="seg-btn active">OSM建物数</button>
+    <button type="button" id="m-rate" class="seg-btn">カバー率（棟数）</button>
+  </div>
+</div>
+<p id="hist-latest" class="note"></p>
+<div class="chart-panel"><div id="chart"></div></div>
+<p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約1週間で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
+<p>データ: © OpenStreetMap contributors（ODbL 1.0）と基盤地図情報（国土地理院）の集計値</p>
+<script>
+(function () {
+  'use strict';
+  var PREFS = ['全国', '北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県',
+    '茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県',
+    '新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県', '三重県',
+    '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県',
+    '鳥取県', '島根県', '岡山県', '広島県', '山口県',
+    '徳島県', '香川県', '愛媛県', '高知県',
+    '福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'];
+  var sel = document.getElementById('pref-select');
+  PREFS.forEach(function (name, i) {
+    var o = document.createElement('option');
+    o.value = ('0' + i).slice(-2);
+    o.textContent = name;
+    sel.appendChild(o);
+  });
+  var metric = 'count';
+  var rows = [];
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('ja-JP'); }
+  function rate1(n) { return (Math.round(n * 10) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }); }
+  function color(rate) {
+    var t = Math.max(0, Math.min(rate, 100)) / 100;
+    var r = Math.round(255 * Math.min(1, 2 * (1 - t)));
+    var g = Math.round(170 * Math.min(1, 2 * t));
+    return 'rgb(' + r + ',' + g + ',0)';
+  }
+  function valueOf(row) {
+    if (metric === 'count') return row.osm;
+    return row.gsi ? row.osm / row.gsi * 100 : null;
+  }
+  function draw() {
+    var box = document.getElementById('chart');
+    box.innerHTML = '';
+    var data = rows.map(function (r) { return { at: r.at, v: valueOf(r) }; })
+      .filter(function (d) { return d.v != null; });
+    var latest = document.getElementById('hist-latest');
+    if (!data.length) { latest.textContent = 'データを読み込めませんでした。'; return; }
+    var last = rows[rows.length - 1];
+    latest.textContent = '最新（' + last.at.slice(0, 10) + '）: OSM ' + fmt(last.osm) +
+      ' 棟 / 基盤地図情報 ' + fmt(last.gsi) + ' 棟 / カバー率（棟数） ' +
+      (last.gsi ? rate1(last.osm / last.gsi * 100) + '%' : '—');
+    var W = 720, H = 340, PL = 8, PR = 8, PT = 26, PB = 34;
+    var iw = W - PL - PR, ih = H - PT - PB;
+    var max = Math.max.apply(null, data.map(function (d) { return d.v; }));
+    if (metric === 'count') { max = max * 1.08; } else { max = Math.max(10, max * 1.15); }
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%' });
+    svg.appendChild(el('line', { x1: PL, y1: PT, x2: PL + iw, y2: PT, stroke: '#3a4150', 'stroke-width': 0.7 }));
+    svg.appendChild(el('text', { x: PL + iw, y: PT - 8, 'text-anchor': 'end', fill: '#9aa5b1', 'font-size': 12 },
+      metric === 'count' ? fmt(max) + ' 棟' : rate1(max) + '%'));
+    svg.appendChild(el('line', { x1: PL, y1: PT + ih, x2: PL + iw, y2: PT + ih, stroke: '#3a4150', 'stroke-width': 0.7 }));
+    var slot = iw / data.length;
+    var bw = Math.max(2, Math.min(46, slot * 0.68));
+    var labelEvery = Math.ceil(data.length / 12);
+    data.forEach(function (d, i) {
+      var h = Math.max(1, d.v / max * ih);
+      var x = PL + slot * i + (slot - bw) / 2;
+      var y = PT + ih - h;
+      var bar = el('rect', { x: x, y: y, width: bw, height: h, rx: 2,
+        fill: metric === 'count' ? '#2b6cb0' : color(d.v) });
+      bar.appendChild(el('title', {}, d.at.slice(0, 10) + ': ' +
+        (metric === 'count' ? fmt(d.v) + ' 棟' : rate1(d.v) + '%')));
+      svg.appendChild(bar);
+      if (data.length <= 20 || i === data.length - 1) {
+        svg.appendChild(el('text', { x: x + bw / 2, y: y - 5, 'text-anchor': 'middle',
+          fill: '#e6e6e6', 'font-size': 11.5 },
+          metric === 'count' ? fmt(d.v) : rate1(d.v) + '%'));
+      }
+      if (i % labelEvery === 0 || i === data.length - 1) {
+        svg.appendChild(el('text', { x: x + bw / 2, y: PT + ih + 20, 'text-anchor': 'middle',
+          fill: '#9aa5b1', 'font-size': 11 }, d.at.slice(5, 10).replace('-', '/')));
+      }
+    });
+    box.appendChild(svg);
+  }
+  function load() {
+    fetch('history/pref-' + sel.value + '.csv', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (text) {
+        rows = text.trim().split('\n').slice(1).map(function (ln) {
+          var p = ln.split(',');
+          return { at: p[0], osm: Number(p[1]), osmArea: Number(p[2]),
+                   gsi: Number(p[3]), gsiArea: Number(p[4]) };
+        }).filter(function (r) { return r.at && !isNaN(r.osm); });
+        draw();
+      })
+      .catch(function () {
+        document.getElementById('hist-latest').textContent = 'データを読み込めませんでした。';
+        document.getElementById('chart').innerHTML = '';
+      });
+  }
+  sel.addEventListener('change', load);
+  document.getElementById('m-count').addEventListener('click', function () {
+    metric = 'count';
+    this.classList.add('active');
+    document.getElementById('m-rate').classList.remove('active');
+    draw();
+  });
+  document.getElementById('m-rate').addEventListener('click', function () {
+    metric = 'rate';
+    this.classList.add('active');
+    document.getElementById('m-count').classList.remove('active');
+    draw();
+  });
+  load();
+})();
+</script>
+</body>
+</html>

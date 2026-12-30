@@ -2,8 +2,11 @@
 # when anything changed. Uses the desktop ssh-agent recorded in
 # ~/.ssh/agent-env for the git SSH remote.
 import glob, json, os, re, subprocess, time
+from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+HISTORY = os.path.join(HERE, "history")
+HISTORY_HEADER = ["集計日時", "OSM建物数", "OSM面積数", "基盤地図建物数", "基盤地図面積"]
 
 
 def run(cmd, env=None):
@@ -43,13 +46,20 @@ def main():
              "items": [merged(i) for i in items]}
     json.dump(index, open(os.path.join(HERE, "index.json"), "w"), ensure_ascii=False, indent=1)
 
+    # Append per-prefecture (and nation-wide) totals to history CSVs.
+    # Never let a failure here stop the publish itself.
+    try:
+        append_pref_history(index["items"])
+    except Exception as e:
+        print("warning: history append failed:", e)
+
     env = dict(os.environ)
     agent_env = os.path.expanduser("~/.ssh/agent-env")
     if os.path.exists(agent_env):
         m = re.search(r"SSH_AUTH_SOCK=([^;\s]+)", open(agent_env).read())
         if m:
             env["SSH_AUTH_SOCK"] = m.group(1)
-    run(["git", "add", "by-code", "index.json"])
+    run(["git", "add", "by-code", "history", "index.json"])
     diff = run(["git", "diff", "--cached", "--quiet"])
     if diff.returncode == 0:
         print("no changes to publish")
@@ -59,6 +69,86 @@ def main():
     print(c.stdout.strip(), c.stderr.strip())
     p = run(["git", "push", "origin", "main"], env=env)
     print("push rc=%d" % p.returncode, p.stderr.strip()[-300:])
+
+
+def _csv_last_row(path):
+    """Return the last non-empty row of a CSV file as a list of strings."""
+    rows = []
+    with open(path, newline="") as f:
+        for line in f:
+            if line.strip():
+                rows.append(line.rstrip("\n").rstrip("\r"))
+    if not rows:
+        return None
+    return rows[-1].split(",")
+
+
+def _append_csv_row(path, row):
+    """Append a row; write the header first if the file is new/empty.
+
+    Skip if the last row already has today's date (same-day guard).
+    """
+    today = time.strftime("%Y-%m-%d")
+    if os.path.exists(path):
+        last = _csv_last_row(path)
+        if last and last[0][:10] == today:
+            return
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        if new:
+            f.write(",".join(HISTORY_HEADER) + "\n")
+        f.write(",".join(str(v) for v in row) + "\n")
+
+
+def append_pref_history(items):
+    """Aggregate merged index items per prefecture and append to history CSVs.
+
+    Only prefectures that already have a history/pref-<2digit>.csv are
+    updated; pref-00.csv holds the nation-wide total.
+    """
+    os.makedirs(HISTORY, exist_ok=True)
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+
+    per_pref = {}
+    nat = {"osm_count": 0, "osm_area_m2": 0.0, "gsi_count": 0, "gsi_area_m2": 0.0}
+    for it in items:
+        pref = str(it["code"])[:2]
+        p = per_pref.setdefault(pref, {"osm_count": 0, "osm_area_m2": 0.0,
+                                       "gsi_count": 0, "gsi_area_m2": 0.0,
+                                       "has_gsi": False})
+        p["osm_count"] += it.get("osm_count", 0) or 0
+        p["osm_area_m2"] += it.get("osm_area_m2", 0) or 0
+        if it.get("gsi_count"):
+            p["has_gsi"] = True
+            p["gsi_count"] += it["gsi_count"]
+            p["gsi_area_m2"] += it.get("gsi_area_m2", 0) or 0
+        nat["osm_count"] += it.get("osm_count", 0) or 0
+        nat["osm_area_m2"] += it.get("osm_area_m2", 0) or 0
+        if it.get("gsi_count"):
+            nat["gsi_count"] += it["gsi_count"]
+            nat["gsi_area_m2"] += it.get("gsi_area_m2", 0) or 0
+
+    for pref in sorted(per_pref):
+        path = os.path.join(HISTORY, "pref-%s.csv" % pref)
+        if not os.path.exists(path):
+            continue  # only update prefectures that already have a file
+        p = per_pref[pref]
+        _append_csv_row(path, [
+            now,
+            p["osm_count"],
+            round(p["osm_area_m2"], 1),
+            p["gsi_count"] if p["has_gsi"] else "",
+            round(p["gsi_area_m2"], 1) if p["has_gsi"] else "",
+        ])
+
+    # Nation-wide total.
+    _append_csv_row(os.path.join(HISTORY, "pref-00.csv"), [
+        now,
+        nat["osm_count"],
+        round(nat["osm_area_m2"], 1),
+        nat["gsi_count"],
+        round(nat["gsi_area_m2"], 1),
+    ])
 
 
 if __name__ == "__main__":

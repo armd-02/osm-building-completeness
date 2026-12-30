@@ -235,3 +235,14 @@ body.p-map header { flex: none; }
   pointer-events: none; display: none; }
 .p-mesh .mesh-label::before { display: none; }
 .p-mesh .labels-on .mesh-label { display: block; }
+
+/* ---------- 変遷 ---------- */
+.p-history .controls { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; margin: .4em 0 .2em; }
+.p-history select { background: #23262d; color: #e6e6e6; border: 1px solid #4a5568;
+  border-radius: 8px; padding: .45em .7em; font: inherit; }
+.p-history .seg { display: flex; gap: .4em; }
+.p-history .seg-btn { background: #23262d; color: #e6e6e6; border: 1px solid #4a5568;
+  border-radius: 8px; padding: .45em .9em; font: inherit; cursor: pointer; }
+.p-history .seg-btn.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+.p-history .chart-panel { background: #1d2026; border: 1px solid #2e333d;
+  border-radius: 12px; padding: .8em 1em .4em; margin: .6em 0; }

@@ -201,6 +201,16 @@ def build_mesh():
     features = []
     n_rate = 0
     all_keys = set(osm_cells) | set(fgd_cells)
+    nt_keys = set()
+    nt_path = os.path.join(HERE, "nt_cells.txt")
+    if os.path.exists(nt_path):
+        with open(nt_path) as f:
+            nt_keys = {ln.strip() for ln in f if ln.strip()}
+    if nt_keys:
+        n_before = len(all_keys)
+        all_keys -= nt_keys
+        print(f"mesh: excluded {n_before - len(all_keys)} "
+              "Northern Territories cells")
     for key in all_keys:
         ilat, ilon = (int(x) for x in key.split(","))
         lon0, lat0 = ilon / 40.0, ilat / 60.0
@@ -242,7 +252,7 @@ def build_mesh():
         for a in range(5):
             for b in range(5):
                 key = f"{ilat0 + a},{ilon0 + b}"
-                if key in all_keys:
+                if key in all_keys or key in nt_keys:
                     continue
                 lon0, lat0 = (ilon0 + b) / 40.0, (ilat0 + a) / 60.0
                 clipped = land_clip(shapely_box(lon0, lat0,
@@ -282,6 +292,9 @@ def build_mesh():
         ilat0 = int(code[:2]) * 40 + int(code[4]) * 5
         ilon0 = (100 + int(code[2:4])) * 40 + int(code[5]) * 5
         if (ilat0, ilon0) in groups:
+            continue
+        if nt_keys and all(f"{ilat0 + a},{ilon0 + b}" in nt_keys
+                           for a in range(5) for b in range(5)):
             continue
         if not any(f"{ilat0 + a},{ilon0 + b}" in all_keys
                    for a in range(5) for b in range(5)):

@@ -3,7 +3,8 @@
 # in state.json (not committed). A lock file prevents overlapping runs;
 # the systemd timer fires every 5 minutes and overlapping invocations
 # simply skip.
-import fcntl, json, os, shutil, subprocess, sys, time
+import csv, fcntl, json, os, shutil, subprocess, sys, time
+from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIMEOUT = 1200  # first code of a prefecture also builds its boundary cache
@@ -14,6 +15,34 @@ def log(msg):
     print(line, flush=True)
     with open(os.path.join(HERE, "rotation.log"), "a") as f:
         f.write(line + "\n")
+
+
+HISTORY_HEADER = ["集計日時", "OSM建物数", "OSM面積数", "基盤地図建物数", "基盤地図面積"]
+
+
+def append_history(code):
+    """Append the current by-code/fgd-by-code values to history/<code>.csv."""
+    hist_dir = os.path.join(HERE, "history")
+    os.makedirs(hist_dir, exist_ok=True)
+    path = os.path.join(hist_dir, "%s.csv" % code)
+    data = json.load(open(os.path.join(HERE, "by-code", "%s.json" % code)))
+    fgd = {}
+    fgd_path = os.path.join(HERE, "fgd-by-code", "%s.json" % code)
+    if os.path.exists(fgd_path):
+        try:
+            fgd = json.load(open(fgd_path))
+        except Exception:
+            fgd = {}
+    new_file = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new_file:
+            w.writerow(HISTORY_HEADER)
+        w.writerow([datetime.now().astimezone().isoformat(timespec="seconds"),
+                    data.get("osm_count", ""),
+                    data.get("osm_area_m2", ""),
+                    fgd.get("fgd_count", ""),
+                    fgd.get("fgd_area_m2", "")])
 
 
 def main():
@@ -68,6 +97,11 @@ def main():
         state["next"] = (state["next"] + 1) % len(codes)
         state["last"] = {"code": entry["code"], "ok": ok, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
         json.dump(state, open(state_path, "w"), ensure_ascii=False, indent=1)
+    if ok and not test_code:
+        try:
+            append_history(entry["code"])
+        except Exception as e:
+            log("  history append failed for %s: %s" % (entry["code"], e))
 
 
 if __name__ == "__main__":

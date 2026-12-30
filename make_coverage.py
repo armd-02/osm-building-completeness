@@ -70,7 +70,23 @@ def land_clip(geom):
     if clipped is None:
         return None
     from shapely import set_precision
-    return set_precision(clipped, 0.00001, mode="valid_output")
+    result = set_precision(clipped, 0.00001, mode="valid_output")
+    if result.geom_type in ("Polygon", "MultiPolygon"):
+        return result
+    parts = []
+
+    def collect(g):
+        if g.geom_type == "Polygon":
+            if not g.is_empty:
+                parts.append(g)
+        elif hasattr(g, "geoms"):
+            for sub in g.geoms:
+                collect(sub)
+
+    collect(result)
+    if not parts:
+        return None
+    return unary_union(parts)
 
 
 def rate(num, den):
@@ -82,36 +98,44 @@ def rate(num, den):
 def build_municipality():
     features = []
     n_rate = 0
-    for path in sorted(glob.glob(os.path.join(HERE, "by-code", "*.json"))):
-        osm = json.load(open(path))
-        code = osm["code"]
+    codes = json.load(open(os.path.join(HERE, "codes.json")))
+    for entry in codes:
+        code = entry["code"]
         bpath = os.path.join(HERE, "boundaries", f"{code}.geojson")
         if not os.path.exists(bpath):
             continue
-        geom = shape(json.load(open(bpath))["features"][0]["geometry"])
+        bfeat = json.load(open(bpath))["features"][0]
+        geom = shape(bfeat["geometry"])
         geom = geom.simplify(0.001, preserve_topology=True)
         clipped = land_clip(geom)
         if clipped is None or clipped.is_empty:
-            continue
+            clipped = geom
         geom = mapping(clipped)
         props = {
             "code": code,
-            "name": osm["name"],
-            "osm_count": osm["osm_count"],
-            "osm_area_m2": osm["osm_area_m2"],
+            "name": bfeat["properties"].get("name") or entry["name"],
+            "osm_count": None,
+            "osm_area_m2": None,
             "gsi_count": None,
             "gsi_area_m2": None,
             "rate_count": None,
             "rate_area": None,
         }
+        osm = None
+        opath = os.path.join(HERE, "by-code", f"{code}.json")
+        if os.path.exists(opath):
+            osm = json.load(open(opath))
+            props["osm_count"] = osm["osm_count"]
+            props["osm_area_m2"] = osm["osm_area_m2"]
         fpath = os.path.join(HERE, "fgd-by-code", f"{code}.json")
         if os.path.exists(fpath):
             fgd = json.load(open(fpath))
             props["gsi_count"] = fgd["fgd_count"]
             props["gsi_area_m2"] = fgd["fgd_area_m2"]
-            props["rate_count"] = rate(osm["osm_count"], fgd["fgd_count"])
-            props["rate_area"] = rate(osm["osm_area_m2"], fgd["fgd_area_m2"])
-            n_rate += 1
+            if osm is not None:
+                props["rate_count"] = rate(osm["osm_count"], fgd["fgd_count"])
+                props["rate_area"] = rate(osm["osm_area_m2"], fgd["fgd_area_m2"])
+                n_rate += 1
         features.append({"type": "Feature", "geometry": geom,
                          "properties": props})
     out = {"type": "FeatureCollection", "features": features}

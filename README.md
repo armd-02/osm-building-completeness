@@ -21,6 +21,7 @@
 - `by-code/<自治体コード>.json` — 自治体ごとの集計値と2kmメッシュ別内訳。項目は `code`、`name`、`osm_count`、`osm_area_m2`、`updated` と、2kmメッシュコードをキーに棟数・面積を格納した `mesh` です。
 - `codes.json` — ローテーション対象のコード一覧
 - `coverage-municipality.geojson` / `coverage-mesh.geojson` — カバー率マップ用の GeoJSON（自治体別／2kmメッシュ別）。各フィーチャに棟数・面積・カバー率と、OpenStreetMap データ取得日・基盤地図情報のデータ日付範囲を含みます。境界フィーチャには都道府県コード・種別・OpenStreetMap リレーション ID・Wikidata ID のメタ情報も付いています（出典: OpenStreetMap、ODbL）。
+- `coverage-dashboard.json` — トップページの日本地図用に、自治体ごとの SVG パス（本土・沖縄・小笠原の3ウィンドウに投影済み）とカバー率（棟数）を収めた軽量データ。`make_dashboard_geojson.py` が `coverage-municipality.geojson` から生成します（`make_coverage.py` の実行時に自動で再生成されます）。
 
 GitHub Pages でも同じファイルを取得できます（例: `https://armd-02.github.io/osm-building-completeness/by-code/27207.json`）。
 

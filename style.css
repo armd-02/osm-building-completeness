@@ -62,14 +62,17 @@ html.sheet-lock, body.sheet-lock { overflow: hidden; }
 .p-index .hero-value { font-size: 5.6em; font-weight: bold; line-height: 1.15; }
 .p-index .hero-unit { font-size: .3em; font-weight: normal; color: #9aa5b1; margin-left: .18em; }
 .p-index .hero-value.sub2 { font-size: 2.8em; margin-top: .15em; }
-.p-index .dash-col-hero .hero { text-align: left; padding: .2em 0 0; }
-.p-index .dash-col-hero .cards { flex-direction: row; gap: .6em; margin-top: .9em; }
-.p-index .dash-col-hero .card { flex: 1 1 0; }
-.p-index .dash-row2 { display: grid; grid-template-columns: 1fr; gap: 1.4em; margin-bottom: .7em; }
+.p-index .dash-col-hero .hero { width: fit-content; margin: 0 auto; padding: .2em 0 0; text-align: left; }
+.p-index .dash-row2 > .cards { flex-direction: row; gap: .6em; margin-top: .9em; }
+.p-index .dash-row2 > .cards .card { flex: 1 1 0; }
+.p-index .dash-row2 { display: grid; grid-template-columns: 1fr; gap: 1.4em; margin-bottom: .7em;
+  border-bottom: 1px solid #4a5568; padding-bottom: .9em; }
 .p-index .dash-row3 { display: grid; grid-template-columns: 1fr; gap: 1.4em; margin-bottom: .7em; }
 .p-index .dash-row2 h2, .p-index .dash-row3 h2 { margin-top: 0; }
-.p-index .dash-col-hero { max-width: 42em; margin: 0 auto; width: 100%; }
 @media (min-width: 1024px) {
+  .p-index .dash-row2 { grid-template-columns: 1.55fr 1fr; align-items: center; }
+  .p-index .dash-row2 > .cards { flex-direction: column; margin-top: 0; }
+  .p-index .dash-row2 > .cards .card { flex: 1 1 auto; }
   .p-index .dash-row3 { grid-template-columns: 1.5fr 1fr; align-items: start; }
 }
 .p-index .rank { list-style: none; margin: .5em 0; padding: 0; }
@@ -91,7 +94,6 @@ html.sheet-lock, body.sheet-lock { overflow: hidden; }
 .p-index .map-btn:hover { border-color: #2b6cb0; color: #fff; }
 @media (max-width: 700px) {
   .p-index { line-height: 1.6; }
-  .p-index .dash-col-hero .hero { text-align: center; }
   .p-index .hero-value { font-size: 4.4em; }
   .p-index .hero-value.sub2 { font-size: 2.2em; }
   .p-index .card { padding: .5em .7em; }

@@ -17,11 +17,30 @@ def main():
             items.append(json.load(open(p)))
         except Exception as e:
             print("skip unreadable", p, e)
+    fgd = {}
+    for p in glob.glob(os.path.join(HERE, "fgd-by-code", "*.json")):
+        try:
+            d = json.load(open(p))
+            fgd[d["code"]] = d
+        except Exception:
+            pass
+
+    def merged(i):
+        item = {"code": i["code"], "name": i["name"],
+                "osm_count": i["osm_count"], "osm_area_m2": i["osm_area_m2"],
+                "updated": i["updated"]}
+        g = fgd.get(i["code"])
+        if g and g.get("fgd_count"):
+            item["gsi_count"] = g["fgd_count"]
+            item["gsi_area_m2"] = g["fgd_area_m2"]
+            item["rate_count"] = round(i["osm_count"] / g["fgd_count"] * 100, 1)
+            item["rate_area"] = (round(i["osm_area_m2"] / g["fgd_area_m2"] * 100, 1)
+                                 if g.get("fgd_area_m2") else None)
+        return item
+
     index = {"generated": time.strftime("%Y-%m-%d"),
              "count": len(items),
-             "items": [{"code": i["code"], "name": i["name"],
-                        "osm_count": i["osm_count"], "osm_area_m2": i["osm_area_m2"],
-                        "updated": i["updated"]} for i in items]}
+             "items": [merged(i) for i in items]}
     json.dump(index, open(os.path.join(HERE, "index.json"), "w"), ensure_ascii=False, indent=1)
 
     env = dict(os.environ)

@@ -48,11 +48,20 @@
     { key: 'name', label: '自治体名', type: 'text' },
     { key: 'osm_count', label: 'OSM建物棟数', type: 'number' },
     { key: 'osm_area_m2', label: '面積（㎡）', type: 'number' },
+    { key: 'gsi_count', label: '基盤地図情報 棟数', type: 'number' },
+    { key: 'rate_count', label: 'カバー率（棟数）', type: 'number' },
+    { key: 'rate_area', label: 'カバー率（面積）', type: 'number' },
     { key: 'updated', label: '更新日', type: 'text' },
   ];
 
   function formatCount(n) {
     return Number(n).toLocaleString('ja-JP');
+  }
+  function formatRate(v) {
+    return v == null ? '—' : Number(v).toFixed(1) + '%';
+  }
+  function formatCountOrDash(n) {
+    return n == null ? '—' : formatCount(n);
   }
   function formatArea(n) {
     // 面積は元の値そのままを小数第1位まで表示
@@ -73,7 +82,8 @@
     list.sort(function (a, b) {
       var av = a[sortKey], bv = b[sortKey];
       if (col.type === 'number') {
-        av = Number(av); bv = Number(bv);
+        av = (av == null ? -1 : Number(av));
+        bv = (bv == null ? -1 : Number(bv));
         return sortAsc ? av - bv : bv - av;
       }
       av = String(av); bv = String(bv);
@@ -100,6 +110,9 @@
         '<td>' + it.name + '</td>' +
         '<td>' + formatCount(it.osm_count) + '</td>' +
         '<td>' + formatArea(it.osm_area_m2) + '</td>' +
+        '<td>' + formatCountOrDash(it.gsi_count) + '</td>' +
+        '<td>' + formatRate(it.rate_count) + '</td>' +
+        '<td>' + formatRate(it.rate_area) + '</td>' +
         '<td>' + it.updated + '</td>' +
         '</tr>';
     }).join('');

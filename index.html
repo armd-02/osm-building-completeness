@@ -41,12 +41,12 @@
 </div>
 <div class="dash-ranks">
 <div class="dash-rank-box">
-<h2>カバー率が低い自治体トップ4</h2>
+<h2>カバー率が低い自治体トップ5</h2>
 <p class="note">全自治体の中で、カバー率（棟数）が低い順です。</p>
 <ol class="rank" id="low-list"></ol>
 </div>
 <div class="dash-rank-box">
-<h2>カバー率が高い自治体トップ4</h2>
+<h2>カバー率が高い自治体トップ5</h2>
 <ol class="rank" id="high-list"></ol>
 <p class="note">温室や小屋など分母が異なるので参考程度としてください。</p>
 </div>
@@ -142,10 +142,10 @@
         '<span class="rank-sub">（' + fmt(i.osm_count) + ' / ' + fmt(i.gsi_count) + '）</span></li>';
     }
     var low = items.filter(function (i) { return i.rate_count != null; })
-      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 4);
+      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 5);
     document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
     var high = items.filter(function (i) { return i.rate_count != null; })
-      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 4);
+      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 5);
     document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
   }).catch(function () {
     document.getElementById('sum-rate-count').textContent = '読み込めませんでした';

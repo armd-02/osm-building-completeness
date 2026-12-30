@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-30",
- "count": 1878,
+ "count": 1892,
  "items": [
   {
    "code": "01101",
@@ -2168,6 +2168,149 @@
    "gsi_area_m2": 4342184.4,
    "rate_count": 18.6,
    "rate_area": 28.7
+  },
+  {
+   "code": "02210",
+   "name": "平川市",
+   "osm_count": 3823,
+   "osm_area_m2": 784734.8,
+   "updated": "2026-12-30",
+   "gsi_count": 31323,
+   "gsi_area_m2": 3170392.7,
+   "rate_count": 12.2,
+   "rate_area": 24.8
+  },
+  {
+   "code": "02301",
+   "name": "平内町",
+   "osm_count": 6224,
+   "osm_area_m2": 822844.4,
+   "updated": "2026-12-30",
+   "gsi_count": 7907,
+   "gsi_area_m2": 964547.2,
+   "rate_count": 78.7,
+   "rate_area": 85.3
+  },
+  {
+   "code": "02303",
+   "name": "今別町",
+   "osm_count": 2590,
+   "osm_area_m2": 307909.9,
+   "updated": "2026-12-30",
+   "gsi_count": 1735,
+   "gsi_area_m2": 303927.0,
+   "rate_count": 149.3,
+   "rate_area": 101.3
+  },
+  {
+   "code": "02304",
+   "name": "蓬田村",
+   "osm_count": 3141,
+   "osm_area_m2": 407725.7,
+   "updated": "2026-12-30",
+   "gsi_count": 1608,
+   "gsi_area_m2": 444102.8,
+   "rate_count": 195.3,
+   "rate_area": 91.8
+  },
+  {
+   "code": "02307",
+   "name": "外ヶ浜町",
+   "osm_count": 4866,
+   "osm_area_m2": 548325.5,
+   "updated": "2026-12-30",
+   "gsi_count": 9600,
+   "gsi_area_m2": 782507.2,
+   "rate_count": 50.7,
+   "rate_area": 70.1
+  },
+  {
+   "code": "02321",
+   "name": "鰺ヶ沢町",
+   "osm_count": 4481,
+   "osm_area_m2": 517238.6,
+   "updated": "2026-12-30",
+   "gsi_count": 12119,
+   "gsi_area_m2": 1262604.1,
+   "rate_count": 37.0,
+   "rate_area": 41.0
+  },
+  {
+   "code": "02323",
+   "name": "深浦町",
+   "osm_count": 755,
+   "osm_area_m2": 119565.4,
+   "updated": "2026-12-30",
+   "gsi_count": 4671,
+   "gsi_area_m2": 786748.7,
+   "rate_count": 16.2,
+   "rate_area": 15.2
+  },
+  {
+   "code": "02343",
+   "name": "西目屋村",
+   "osm_count": 86,
+   "osm_area_m2": 36939.9,
+   "updated": "2026-12-30",
+   "gsi_count": 959,
+   "gsi_area_m2": 151054.7,
+   "rate_count": 9.0,
+   "rate_area": 24.5
+  },
+  {
+   "code": "02361",
+   "name": "藤崎町",
+   "osm_count": 436,
+   "osm_area_m2": 226692.0,
+   "updated": "2026-12-30",
+   "gsi_count": 13866,
+   "gsi_area_m2": 1534727.8,
+   "rate_count": 3.1,
+   "rate_area": 14.8
+  },
+  {
+   "code": "02362",
+   "name": "大鰐町",
+   "osm_count": 8169,
+   "osm_area_m2": 925210.3,
+   "updated": "2026-12-30",
+   "gsi_count": 10751,
+   "gsi_area_m2": 972432.1,
+   "rate_count": 76.0,
+   "rate_area": 95.1
+  },
+  {
+   "code": "02367",
+   "name": "田舎館村",
+   "osm_count": 814,
+   "osm_area_m2": 192662.3,
+   "updated": "2026-12-30",
+   "gsi_count": 6964,
+   "gsi_area_m2": 771701.0,
+   "rate_count": 11.7,
+   "rate_area": 25.0
+  },
+  {
+   "code": "02381",
+   "name": "板柳町",
+   "osm_count": 134,
+   "osm_area_m2": 80619.9,
+   "updated": "2026-12-30",
+   "gsi_count": 13077,
+   "gsi_area_m2": 1537541.0,
+   "rate_count": 1.0,
+   "rate_area": 5.2
+  },
+  {
+   "code": "02384",
+   "name": "鶴田町",
+   "osm_count": 202,
+   "osm_area_m2": 98627.5,
+   "updated": "2026-12-30",
+   "gsi_count": 13565,
+   "gsi_area_m2": 1402908.3,
+   "rate_count": 1.5,
+   "rate_area": 7.0
   },
   {
    "code": "02387",
@@ -7723,6 +7866,17 @@
    "gsi_area_m2": 34374.4,
    "rate_count": 112.2,
    "rate_area": 105.9
+  },
+  {
+   "code": "13421",
+   "name": "小笠原村",
+   "osm_count": 2417,
+   "osm_area_m2": 313417.1,
+   "updated": "2026-12-30",
+   "gsi_count": 2163,
+   "gsi_area_m2": 251429.9,
+   "rate_count": 111.7,
+   "rate_area": 124.7
   },
   {
    "code": "14101",

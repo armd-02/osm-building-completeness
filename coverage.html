@@ -12,7 +12,7 @@
   h1 { font-size: 1.2em; margin: 0 0 .2em; }
   #status { padding: 0 1em; color: #a00; }
   #status:empty { display: none; }
-  #map { height: 70vh; }
+  #map { height: 70vh; background: #e8eef2; }
   .legend { background: #fff; padding: .5em .7em; border: 1px solid #ccc; border-radius: 4px; line-height: 1.5; font-size: .85em; }
   .legend .gradient { height: 1em; width: 10em; background: linear-gradient(to right, #f00, #fa0, #0a0); }
   .legend .labels { display: flex; justify-content: space-between; }
@@ -32,9 +32,6 @@
   'use strict';
   var map = L.map('map');
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
 
   var municipalities = L.geoJSON(null, { style: style, onEachFeature: popup(false) }).addTo(map);
   var meshes = L.geoJSON(null, { style: style, onEachFeature: popup(true) });

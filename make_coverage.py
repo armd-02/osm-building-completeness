@@ -95,6 +95,16 @@ def rate(num, den):
     return round(num / den * 100, 2)
 
 
+def round_geom(geom_dict, ndigits=4):
+    def rc(c):
+        if isinstance(c, (int, float)):
+            return round(c, ndigits)
+        return [rc(x) for x in c]
+    geom_dict = dict(geom_dict)
+    geom_dict["coordinates"] = rc(geom_dict["coordinates"])
+    return geom_dict
+
+
 def build_municipality():
     features = []
     n_rate = 0
@@ -114,7 +124,10 @@ def build_municipality():
         clipped = land_clip(geom)
         if clipped is None or clipped.is_empty:
             clipped = geom
-        geom = mapping(clipped)
+        simp = clipped.simplify(0.0005, preserve_topology=True)
+        if not simp.is_empty:
+            clipped = simp
+        geom = round_geom(mapping(clipped))
         props = {
             "code": code,
             "name": bfeat["properties"].get("name") or entry["name"],
@@ -205,7 +218,7 @@ def build_mesh():
             n_rate += 1
         features.append({
             "type": "Feature",
-            "geometry": mapping(clipped),
+            "geometry": round_geom(mapping(clipped), 5),
             "properties": props,
         })
     # Land cells with no buildings in either dataset: grey features.
@@ -239,7 +252,7 @@ def build_mesh():
                     continue
                 features.append({
                     "type": "Feature",
-                    "geometry": mapping(clipped),
+                    "geometry": round_geom(mapping(clipped), 5),
                     "properties": {"count": 0, "gsi_count": 0},
                 })
                 n_empty += 1

@@ -101,7 +101,7 @@
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
 
   var byCode = {};
-  var municipalities = L.geoJSON(null, { style: style, onEachFeature: function (feature, layer) {
+  var municipalities = L.geoJSON(null, { renderer: L.canvas(), style: style, onEachFeature: function (feature, layer) {
     popup(feature, layer);
     if (feature.properties && feature.properties.code) byCode[feature.properties.code] = layer;
   } }).addTo(map);

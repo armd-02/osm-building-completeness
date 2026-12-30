@@ -262,6 +262,66 @@ def build_mesh():
     print(f"mesh: {len(features)} features, {n_rate} with rates, "
           f"{n_empty} no-building land cells")
 
+    # Overview for fast first display: aggregate cells into their
+    # parent secondary meshes (5x5 cells per mesh).
+    groups = {}
+    for key in all_keys:
+        ilat, ilon = (int(x) for x in key.split(","))
+        gkey = (ilat // 5 * 5, ilon // 5 * 5)
+        cnt, area = osm_cells.get(key, [0, 0.0])
+        acc = groups.setdefault(gkey, [0, 0.0, 0, 0.0, False])
+        acc[0] += cnt
+        acc[1] += area
+        g = fgd_cells.get(key)
+        if g is not None:
+            acc[2] += g[0]
+            acc[3] += g[1]
+            acc[4] = True
+    grey_groups = set()
+    for code in land:
+        ilat0 = int(code[:2]) * 40 + int(code[4]) * 5
+        ilon0 = (100 + int(code[2:4])) * 40 + int(code[5]) * 5
+        if (ilat0, ilon0) in groups:
+            continue
+        if not any(f"{ilat0 + a},{ilon0 + b}" in all_keys
+                   for a in range(5) for b in range(5)):
+            grey_groups.add((ilat0, ilon0))
+    ofeatures = []
+    for (ilat_g, ilon_g), acc in sorted(groups.items()):
+        lon0, lat0 = ilon_g / 40.0, ilat_g / 60.0
+        clipped = land_clip(shapely_box(lon0, lat0, lon0 + 5 / 40.0,
+                                         lat0 + 5 / 60.0))
+        if clipped is None or clipped.is_empty:
+            continue
+        simp = clipped.simplify(0.002, preserve_topology=True)
+        if not simp.is_empty:
+            clipped = simp
+        props = {"count": acc[0]}
+        if acc[4]:
+            props["gsi_count"] = acc[2]
+            props["rate_count"] = rate(acc[0], acc[2])
+            props["rate_area"] = rate(acc[1], acc[3])
+        ofeatures.append({"type": "Feature",
+                          "geometry": round_geom(mapping(clipped), 5),
+                          "properties": props})
+    for (ilat0, ilon0) in sorted(grey_groups):
+        lon0, lat0 = ilon0 / 40.0, ilat0 / 60.0
+        clipped = land_clip(shapely_box(lon0, lat0, lon0 + 5 / 40.0,
+                                         lat0 + 5 / 60.0))
+        if clipped is None or clipped.is_empty:
+            continue
+        simp = clipped.simplify(0.002, preserve_topology=True)
+        if not simp.is_empty:
+            clipped = simp
+        ofeatures.append({"type": "Feature",
+                          "geometry": round_geom(mapping(clipped), 5),
+                          "properties": {"count": 0, "gsi_count": 0}})
+    oout = {"type": "FeatureCollection", "features": ofeatures}
+    with open(os.path.join(HERE, "coverage-mesh-overview.geojson"),
+              "w") as f:
+        json.dump(oout, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"mesh overview: {len(ofeatures)} features")
+
 
 if __name__ == "__main__":
     build_municipality()

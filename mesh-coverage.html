@@ -23,6 +23,10 @@
     flex-direction: column; align-items: center; justify-content: center; gap: .8em;
     background: rgba(255,255,255,.72); color: #2d3748; font-size: .95em; }
   #loading.done { display: none; }
+  #detail-badge { position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 900; background: rgba(255,255,255,.92); border: 1px solid #a0aec0;
+    border-radius: 8px; padding: .35em .9em; font-size: .9em; display: none; }
+  #detail-badge.on { display: block; }
   .spinner { width: 42px; height: 42px; border-radius: 50%;
     border: 5px solid #cbd5e0; border-top-color: #2b6cb0;
     animation: spin .9s linear infinite; }
@@ -74,6 +78,7 @@
 <div id="mapwrap">
   <div id="map"></div>
   <div id="loading"><div class="spinner" aria-hidden="true"></div><div>データを読み込んでいます…</div></div>
+  <div id="detail-badge">詳細データを読み込んでいます…</div>
 </div>
 <div id="sheet-backdrop"></div>
 <footer id="sheet">
@@ -103,7 +108,84 @@
     maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
-  var meshes = L.geoJSON(null, { style: style, onEachFeature: popup }).addTo(map);
+  var overview = L.geoJSON(null, { renderer: L.canvas(), style: style, onEachFeature: popup });
+  var detail = L.geoJSON(null, { renderer: L.canvas(), style: style, onEachFeature: popup });
+  var DETAIL_ZOOM = 10;
+  var detailFeatures = null;
+  var detailBboxes = null;
+  var detailAdded = {};
+  var detailLoading = false;
+  var badge = document.getElementById('detail-badge');
+
+  function useDetail() { return map.getZoom() >= DETAIL_ZOOM; }
+  function syncLayers() {
+    if (useDetail()) {
+      if (map.hasLayer(overview)) map.removeLayer(overview);
+      if (!map.hasLayer(detail)) map.addLayer(detail);
+      ensureDetail();
+    } else {
+      if (map.hasLayer(detail)) map.removeLayer(detail);
+      if (!map.hasLayer(overview)) map.addLayer(overview);
+    }
+  }
+  function bboxOf(geom) {
+    var minLat = 90, minLon = 180, maxLat = -90, maxLon = -180;
+    (function walk(c) {
+      if (typeof c[0] === 'number') {
+        if (c[0] < minLon) minLon = c[0];
+        if (c[0] > maxLon) maxLon = c[0];
+        if (c[1] < minLat) minLat = c[1];
+        if (c[1] > maxLat) maxLat = c[1];
+      } else {
+        for (var i = 0; i < c.length; i++) walk(c[i]);
+      }
+    })(geom.coordinates);
+    return [minLat, minLon, maxLat, maxLon];
+  }
+  function ensureDetail() {
+    if (detailFeatures) { addVisibleDetail(); return; }
+    if (detailLoading) return;
+    detailLoading = true;
+    badge.classList.add('on');
+    fetch('coverage-mesh.geojson', { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (data) {
+      detailFeatures = data.features;
+      detailBboxes = detailFeatures.map(function (f) { return bboxOf(f.geometry); });
+      detailLoading = false;
+      badge.classList.remove('on');
+      if (useDetail()) addVisibleDetail();
+    }).catch(function () {
+      detailLoading = false;
+      badge.classList.remove('on');
+      document.getElementById('status').textContent = '2kmメッシュ別データを読み込めませんでした。';
+    });
+  }
+  function addVisibleDetail() {
+    if (!detailFeatures) return;
+    var b = map.getBounds().pad(0.3);
+    var batch = [];
+    for (var i = 0; i < detailFeatures.length; i++) {
+      if (detailAdded[i]) continue;
+      var bb = detailBboxes[i];
+      if (bb[2] < b.getSouth() || bb[0] > b.getNorth() ||
+          bb[3] < b.getWest() || bb[1] > b.getEast()) continue;
+      detailAdded[i] = true;
+      batch.push(detailFeatures[i]);
+    }
+    var j = 0;
+    function step() {
+      var chunk = batch.slice(j, j + 4000);
+      j += chunk.length;
+      if (chunk.length) {
+        detail.addData({ type: 'FeatureCollection', features: chunk });
+      }
+      if (j < batch.length) setTimeout(step, 0);
+    }
+    step();
+  }
+  map.on('moveend zoomend', syncLayers);
 
   function hasRate(value) {
     return typeof value === 'number' && Number.isFinite(value);
@@ -176,28 +258,14 @@
   function done() {
     document.getElementById('loading').classList.add('done');
   }
-  fetch('coverage-mesh.geojson', { cache: 'no-cache' }).then(function (response) {
+  fetch('coverage-mesh-overview.geojson', { cache: 'no-cache' }).then(function (response) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();
   }).then(function (data) {
     if (!data || data.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('不正な形式');
-    // Add in chunks so the loading indicator stays alive while the
-    // ~50k cells render.
-    var features = data.features;
-    var i = 0;
-    function step() {
-      var chunk = features.slice(i, i + 5000);
-      i += chunk.length;
-      if (chunk.length) {
-        meshes.addData({ type: 'FeatureCollection', features: chunk });
-      }
-      if (i < features.length) {
-        setTimeout(step, 0);
-      } else {
-        done();
-      }
-    }
-    step();
+    overview.addData(data);
+    done();
+    syncLayers();
   }).catch(function () {
     document.getElementById('status').textContent = '2kmメッシュ別データを読み込めませんでした。';
     done();

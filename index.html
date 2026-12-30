@@ -335,7 +335,7 @@
 <div class="dash-col-map">
 <h2>全国の状況</h2>
 <div class="tilemap" id="tilemap"></div>
-<p class="note">都道府県ごとに集計したカバー率（棟数）です。緑が充実している地域、赤がこれからの地域です。</p>
+<p class="note">地域ブロックごとに集計したカバー率（棟数）です。大都市圏は都道府県単位に分けています。緑が充実している地域、赤がこれからの地域です。</p>
 </div>
 <div class="dash-ranks">
 <div class="dash-rank-box">
@@ -547,73 +547,55 @@
       by[p].osm += it.osm_count || 0;
       by[p].gsi += it.gsi_count || 0;
     });
-    var PREFS = [
-      ['01', '北海道', 8, 0],
-      ['02', '青森', 8, 1],
-      ['03', '岩手', 8, 2],
-      ['04', '宮城', 8, 3],
-      ['05', '秋田', 7, 2],
-      ['06', '山形', 7, 3],
-      ['07', '福島', 8, 4],
-      ['08', '茨城', 8, 5],
-      ['09', '栃木', 8, 6],
-      ['10', '群馬', 7, 6],
-      ['11', '埼玉', 7, 7],
-      ['12', '千葉', 8, 7],
-      ['13', '東京', 7, 8],
-      ['14', '神奈川', 7, 9],
-      ['15', '新潟', 7, 4],
-      ['16', '富山', 6, 4],
-      ['17', '石川', 5, 4],
-      ['18', '福井', 5, 5],
-      ['19', '山梨', 6, 7],
-      ['20', '長野', 7, 5],
-      ['21', '岐阜', 6, 5],
-      ['22', '静岡', 6, 8],
-      ['23', '愛知', 6, 6],
-      ['24', '三重', 5, 7],
-      ['25', '滋賀', 5, 6],
-      ['26', '京都', 4, 6],
-      ['27', '大阪', 4, 7],
-      ['28', '兵庫', 3, 6],
-      ['29', '奈良', 5, 8],
-      ['30', '和歌山', 5, 9],
-      ['31', '鳥取', 2, 6],
-      ['32', '島根', 1, 6],
-      ['33', '広島', 1, 7],
-      ['34', '岡山', 2, 7],
-      ['35', '山口', 0, 7],
-      ['36', '徳島', 3, 8],
-      ['37', '香川', 2, 8],
-      ['38', '愛媛', 1, 8],
-      ['39', '高知', 2, 9],
-      ['40', '福岡', 1, 10],
-      ['41', '佐賀', 0, 10],
-      ['42', '長崎', 0, 11],
-      ['43', '熊本', 1, 11],
-      ['44', '大分', 2, 10],
-      ['45', '宮崎', 2, 11],
-      ['46', '鹿児島', 1, 12],
-      ['47', '沖縄', 0, 12]
+    var BLOCKS = [
+      ['北海道', ['01'], 6, 0, 2, 2],
+      ['北東北', ['02', '03', '05'], 6, 2, 2, 1],
+      ['南東北', ['04', '06', '07'], 6, 3, 2, 1],
+      ['北陸', ['16', '17', '18'], 4, 3, 2, 1],
+      ['甲信越', ['15', '19', '20'], 4, 4, 2, 1],
+      ['北関東', ['08', '09', '10'], 6, 4, 2, 1],
+      ['埼玉', ['11'], 6, 5, 1, 1],
+      ['千葉', ['12'], 7, 5, 1, 1],
+      ['東京', ['13'], 7, 6, 1, 1],
+      ['神奈川', ['14'], 7, 7, 1, 1],
+      ['静岡', ['22'], 6, 7, 1, 1],
+      ['中京', ['21', '23', '24'], 4, 5, 2, 1],
+      ['京滋', ['25', '26'], 3, 4, 1, 1],
+      ['大阪・南近畿', ['27', '29', '30'], 3, 5, 1, 2],
+      ['兵庫', ['28'], 2, 4, 1, 1],
+      ['山陰', ['31', '32'], 1, 4, 1, 1],
+      ['山陽', ['33', '34', '35'], 1, 5, 2, 1],
+      ['四国', ['36', '37', '38', '39'], 1, 6, 2, 1],
+      ['北部九州', ['40', '41', '42', '44'], 0, 6, 1, 2],
+      ['南部九州', ['43', '45', '46'], 1, 7, 1, 1],
+      ['沖縄', ['47'], 0, 8, 1, 1]
     ];
     var TILE = 96, GAP = 6;
-    var svg = el('svg', { viewBox: '0 0 ' + (9 * (TILE + GAP) - GAP) + ' ' + (13 * (TILE + GAP) - GAP), width: '100%' });
-    PREFS.forEach(function (pf) {
-      var agg = by[pf[0]];
-      var rate = agg && agg.gsi ? agg.osm / agg.gsi * 100 : null;
-      var x = pf[2] * (TILE + GAP), y = pf[3] * (TILE + GAP);
-      var rect = el('rect', { x: x, y: y, width: TILE, height: TILE, rx: 10,
+    var svg = el('svg', { viewBox: '0 0 ' + (8 * (TILE + GAP) - GAP) + ' ' + (9 * (TILE + GAP) - GAP), width: '100%' });
+    BLOCKS.forEach(function (bl) {
+      var osm = 0, gsi = 0;
+      bl[1].forEach(function (p) { if (by[p]) { osm += by[p].osm; gsi += by[p].gsi; } });
+      var rate = gsi ? osm / gsi * 100 : null;
+      var x = bl[2] * (TILE + GAP), y = bl[3] * (TILE + GAP);
+      var w = bl[4] * TILE + (bl[4] - 1) * GAP, h = bl[5] * TILE + (bl[5] - 1) * GAP;
+      var rect = el('rect', { x: x, y: y, width: w, height: h, rx: 10,
         fill: rate == null ? '#555' : tileColor(rate), stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 1 });
       var tt = el('title', {});
-      tt.textContent = pf[1] + ' ' + (rate == null ? 'データなし' : rate.toFixed(1) + '%');
+      tt.textContent = bl[0] + ' ' + (rate == null ? 'データなし' : rate.toFixed(1) + '%');
       rect.appendChild(tt);
       svg.appendChild(rect);
-      var t1 = el('text', { x: x + TILE / 2, y: y + 37, 'text-anchor': 'middle', fill: '#ffffff',
-        'font-size': 23, 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
-      t1.textContent = pf[1];
-      svg.appendChild(t1);
-      var t2 = el('text', { x: x + TILE / 2, y: y + 68, 'text-anchor': 'middle', fill: '#ffffff',
-        'font-size': 29, 'font-weight': 'bold', 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
+      var lines = (bl[4] === 1 && bl[0].indexOf('・') >= 0) ? bl[0].split('・') : [bl[0]];
+      var nameSize = bl[4] >= 2 ? 23 : (lines.length > 1 || bl[0].length > 3 ? 17 : 20);
+      lines.forEach(function (ln, li) {
+        var t = el('text', { x: x + w / 2, y: y + h / 2 - (lines.length - 1) * 12 + li * 24 - 8,
+          'text-anchor': 'middle', fill: '#ffffff', 'font-size': nameSize,
+          'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
+        t.textContent = ln;
+        svg.appendChild(t);
+      });
+      var t2 = el('text', { x: x + w / 2, y: y + h / 2 + (lines.length > 1 ? 38 : 22),
+        'text-anchor': 'middle', fill: '#ffffff', 'font-size': bl[4] >= 2 ? 30 : 26,
+        'font-weight': 'bold', 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
       t2.textContent = rate == null ? '—' : (Math.round(rate * 10) / 10) + '%';
       svg.appendChild(t2);
     });

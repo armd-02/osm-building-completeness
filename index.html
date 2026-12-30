@@ -23,6 +23,23 @@
   #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
   #table-status { margin-top: 1em; overflow-x: auto; }
   #table-status table { min-width: 62em; }
+  @media (max-width: 700px) {
+    #table-status table { min-width: 0; font-size: .95em; }
+    #table-status thead { display: none; }
+    #table-status table, #table-status tbody, #table-status tr, #table-status td { display: block; }
+    #table-status tr { border: 1px solid #ccc; margin-bottom: .8em; }
+    #table-status td { display: flex; justify-content: space-between; gap: 1em;
+      border: none; border-bottom: 1px solid #eee; border-left: none !important;
+      text-align: right; padding: .35em .6em; }
+    #table-status td:last-child { border-bottom: none; }
+    #table-status td::before { content: attr(data-label); color: #555; text-align: left; }
+    #table-status td:nth-child(1) { justify-content: flex-start; color: #718096;
+      font-size: .85em; padding-bottom: 0; border-bottom: none; }
+    #table-status td:nth-child(1)::before,
+    #table-status td:nth-child(2)::before { content: none; }
+    #table-status td:nth-child(2) { justify-content: flex-start; font-weight: bold;
+      font-size: 1.05em; text-align: left; padding-top: .1em; }
+  }
   #table-summary { margin-top: 1em; color: #555; }
 </style>
 </head>
@@ -127,21 +144,24 @@
     if (!items) return;
     var list = visibleItems();
     var rows = list.map(function (it) {
-      return '<tr>' +
-        '<td>' + it.code + '</td>' +
-        '<td>' + it.name + '</td>' +
-        '<td>' + formatCount(it.osm_count) + '</td>' +
-        '<td>' + formatCountOrDash(it.gsi_count) + '</td>' +
-        '<td>' + formatRate(it.rate_count) + '</td>' +
-        '<td>' + formatArea(it.osm_area_m2) + '</td>' +
-        '<td>' + formatAreaOrDash(it.gsi_area_m2) + '</td>' +
-        '<td>' + formatRate(it.rate_area) + '</td>' +
-        '<td>' + it.updated + '</td>' +
-        '</tr>';
+      var vals = [
+        it.code,
+        it.name,
+        formatCount(it.osm_count),
+        formatCountOrDash(it.gsi_count),
+        formatRate(it.rate_count),
+        formatArea(it.osm_area_m2),
+        formatAreaOrDash(it.gsi_area_m2),
+        formatRate(it.rate_area),
+        it.updated,
+      ];
+      return '<tr>' + vals.map(function (v, i) {
+        return '<td data-label="' + COLUMNS[i].label + '">' + v + '</td>';
+      }).join('') + '</tr>';
     }).join('');
-    statusEl.innerHTML = '<table>' + renderHead() +
+    statusEl.innerHTML = '<table><thead>' + renderHead() + '</thead><tbody>' +
       (rows ? rows : '<tr><td colspan="9">該当する自治体はありません</td></tr>') +
-      '</table>';
+      '</tbody></table>';
     Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
       th.addEventListener('click', function () {
         var key = th.getAttribute('data-key');

@@ -106,7 +106,7 @@
         rows += '<div class="row"><span class="swatch" style="background:' +
           fillColor(r) + '"></span>' + Math.round(r * 100) + '%</div>';
       });
-      rows += '<div class="row"><span class="swatch" style="background:#000"></span>データ無し（確定）</div>';
+      rows += '<div class="row"><span class="swatch" style="background:#000"></span>建物データなし</div>';
       var gotTotal = 0;
       Object.keys(data.primary || {}).forEach(function (k) {
         gotTotal += (data.primary[k].got_land || 0);
@@ -115,7 +115,7 @@
         '<strong>完了率（陸地2次メッシュの取得割合）</strong>' + rows +
         '<div class="row" style="margin-top:.3em">陸地 ' + (data.land_total || 0) +
         ' 件中 ' + gotTotal + ' 件取得済み<br>' +
-        'データ無し確定: ' + (data.nodata_meshes || []).length + ' 件</div>';
+        '建物データなし: ' + (data.nodata_meshes || []).length + ' 件</div>';
       return div;
     };
     legend.addTo(map);
@@ -169,13 +169,13 @@
           '1次メッシュコード: <strong>' + esc(code) + '</strong><br>' +
           '完了率: <strong>' + (rate * 100).toFixed(1) + '%</strong>' +
           '（陸地2次メッシュ ' + land + ' 件中 ' + got + ' 件取得）<br>' +
-          'データ無し確定: ' + (info.nodata || 0) + ' 件<br>' +
+          '建物データなし: ' + (info.nodata || 0) + ' 件<br>' +
           'ダウンロード済み2次メッシュ: ' + esc((info.meshes || []).join('、'))
         );
         addLabel(rect, code);
         drawn++;
       });
-      // データ無し確定の2次メッシュを黒で描く
+      // 建物データなしの2次メッシュを黒で描く
       (data.nodata_meshes || []).forEach(function (code) {
         L.rectangle(mesh2Bounds(code), {
           color: '#000',
@@ -185,14 +185,14 @@
           interactive: true,
         }).addTo(map).bindPopup(
           '2次メッシュコード: <strong>' + esc(code) + '</strong><br>' +
-          '基盤地図情報にデータ無し（確定）'
+          '基盤地図情報に建物データなし'
         );
       });
       var gotTotal2 = 0;
       codes.forEach(function (k) { gotTotal2 += (primary[k].got_land || 0); });
       document.getElementById('summary').textContent =
         '陸地2次メッシュ ' + (data.land_total || 0) + ' 件中 ' +
-        gotTotal2 + ' 件取得済み / データ無し確定 ' +
+        gotTotal2 + ' 件取得済み / 建物データなし ' +
         (data.nodata_meshes || []).length + ' 件 / 1次メッシュ ' + drawn +
         ' か所（一覧生成日: ' + data.generated + '）';
       renderLegend(data);

@@ -12,8 +12,7 @@ OUT = "coverage-dashboard.json"
 KX, S = 0.79, 10.0
 WINDOWS = {
     "main": dict(lon=(129.2, 149.3), lat=(29.0, 45.7), ox=30.0, oy=0.0, k=1.0),
-    "okinawa": dict(lon=(122.9, 131.4), lat=(23.9, 29.2), ox=0.0, oy=140.0, k=0.44),
-    "ogasawara": dict(lon=(135.9, 154.2), lat=(20.3, 27.4), ox=146.0, oy=140.0, k=0.32),
+    "okinawa": dict(lon=(122.9, 131.4), lat=(23.9, 29.2), ox=0.0, oy=10.0, k=0.44),
 }
 
 
@@ -144,7 +143,7 @@ for name, (lon, lat, wn) in ANCHORS_LONLAT.items():
     anchors[name] = [round(x, 1), round(y, 1)]
 
 frames = []
-for wn in ("okinawa", "ogasawara"):
+for wn in ("okinawa",):
     w = WINDOWS[wn]
     x0, y0 = proj(w["lon"][0], w["lat"][1], w)
     x1, y1 = proj(w["lon"][1], w["lat"][0], w)

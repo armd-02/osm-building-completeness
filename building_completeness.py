@@ -274,7 +274,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prefecture", default=None)
     ap.add_argument("--code", default=None, help="municipality code, 5 digits (or 6 with check digit)")
-    ap.add_argument("--work", default="/home/saka/osaka-buildings")
+    ap.add_argument("--work", default=".")
     ap.add_argument("--refresh-boundaries", action="store_true")
     args = ap.parse_args()
     work = args.work

@@ -540,7 +540,8 @@
     function rankRow(i, no) {
       return '<li><span class="rank-no">' + (no + 1) + '</span>' +
         '<a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) + '</a>' +
-        '<span class="rank-rate">' + i.rate_count + '%</span></li>';
+        '<span class="rank-rate">' + i.rate_count + '%</span>' +
+        '<span class="rank-sub">（' + fmt(i.osm_count) + ' / ' + fmt(i.gsi_count) + '）</span></li>';
     }
     var low = items.filter(function (i) { return i.rate_count != null; })
       .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 4);

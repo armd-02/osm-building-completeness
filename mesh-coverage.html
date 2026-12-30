@@ -107,7 +107,10 @@
 <script>
 (function () {
   'use strict';
-  var map = L.map('map');
+  var map = L.map('map', {
+    maxBounds: [[18.5, 120.5], [47.5, 156.5]],
+    maxBoundsViscosity: 1.0
+  });
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'

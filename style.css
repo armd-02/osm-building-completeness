@@ -4,6 +4,7 @@
    左右の余白は全ページ 10px（説明ボタンと同じ位置）。 */
 
 /* ---------- 共通 ---------- */
+.leaflet-container:focus { outline: none; }
 body { font-family: sans-serif; font-size: 15px; line-height: 1.7;
   margin: 0; background: #16181d; color: #e6e6e6; }
 header { padding: .7em 10px .35em; border-bottom: 1px solid #3a3f4a; }
@@ -65,6 +66,13 @@ html.sheet-lock, body.sheet-lock { overflow: hidden; }
 .p-index .dash-col-hero .hero { width: fit-content; margin: 0 auto; padding: .2em 0 0; text-align: left; }
 .p-index .dash-row2 > .cards { flex-direction: row; gap: .6em; margin-top: .9em; }
 .p-index .dash-row2 > .cards .card { flex: 1 1 0; }
+/* カード内はラベルと棟数を横並びにし、棟数の開始位置を揃える */
+.p-index .dash-row2 > .cards .card { display: flex; align-items: baseline; gap: 1em; }
+.p-index .dash-row2 > .cards .card-label { flex: 0 0 8.5em; }
+@media (max-width: 700px) {
+  .p-index .dash-row2 > .cards { flex-direction: column; }
+  .p-index .dash-row2 > .cards .card { flex: 1 1 auto; }
+}
 .p-index .dash-row2 { display: grid; grid-template-columns: 1fr; gap: 1.4em; margin-bottom: .7em;
   border-bottom: 1px solid #4a5568; padding-bottom: .9em; }
 .p-index .dash-row3 { display: grid; grid-template-columns: 1fr; gap: 1.4em; margin-bottom: .7em; }

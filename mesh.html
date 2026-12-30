@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基盤地図情報ダウンロード状況マップ</title>
+<title>基盤地図情報ダウンロード状況マップ - OpenStreetMap 建物マッピング率集計</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -24,7 +24,7 @@
 </header>
 <div id="status"></div>
 <div id="map"></div>
-<p style="padding:.4em 1em; color:#555;">地図データ: © OpenStreetMap contributors</p>
+<p style="padding:.4em 10px; color:#9aa5b1;">地図データ: © OpenStreetMap contributors (ODbL)</p>
 
 <script>
 (function () {
@@ -76,7 +76,7 @@
   }
 
   // メッシュコードラベル（permanent tooltip・矩形中央・文字のみ）。
-  // 同じコードは二重に付けない（輪郭と涂りの両方が存在しうる）
+  // 同じコードは二重に付けない（輪郭と塗りの両方が存在しうる）
   var labeled = {};
   function addLabel(rect, code) {
     if (labeled[code]) return;

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2kmメッシュ別 建物カバー率マップ | OSM建物コンプリート率</title>
+<title>2kmメッシュ別 建物カバー率マップ - OpenStreetMap 建物マッピング率集計</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -51,7 +51,8 @@
   'use strict';
   var map = L.map('map', {
     maxBounds: [[18.5, 120.5], [47.5, 156.5]],
-    maxBoundsViscosity: 1.0
+    maxBoundsViscosity: 1.0,
+    minZoom: 5
   });
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

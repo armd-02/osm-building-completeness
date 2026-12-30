@@ -22,7 +22,7 @@
 <h2>自治体別カバー率表</h2>
 <p id="table-summary"></p>
 <input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
-<p id="row-hint">行をタップすると全項目を表示します</p>
+<p id="row-hint">行をタップすると全項目を表示します。</p>
 <div id="table-status" role="status">読み込み中…</div>
 
 <button id="about-btn" type="button">説明</button>
@@ -144,7 +144,7 @@
       }).join('') + '</tr>';
     }).join('');
     statusEl.innerHTML = '<table><thead>' + renderHead() + '</thead><tbody>' +
-      (rows ? rows : '<tr><td colspan="9">該当する自治体はありません</td></tr>') +
+      (rows ? rows : '<tr><td colspan="9">該当する自治体はありません。</td></tr>') +
       '</tbody></table>';
     Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
       th.addEventListener('click', function () {

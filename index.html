@@ -358,6 +358,13 @@
 
   .dash-col-pie h2 { margin-bottom: .05em; }
   .pie-wrap { margin-top: -1em; }
+
+  .map-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4em; }
+  .map-head h2 { margin: 0; }
+  .map-btn { display: inline-block; padding: .35em .9em; margin-left: .5em;
+    border: 1px solid #3a3f4a; border-radius: 8px; background: #23262d;
+    color: #c9d4e0; text-decoration: none; font-size: .85em; }
+  .map-btn:hover { border-color: #2b6cb0; color: #fff; }
 </style>
 </head>
 <body>
@@ -392,7 +399,7 @@
 </div>
 <div class="dash-row3">
 <div class="dash-col-map">
-<h2>全国の状況</h2>
+<div class="map-head"><h2>全国の状況</h2><div class="map-btns"><a class="map-btn" href="coverage.html">自治体</a><a class="map-btn" href="mesh-coverage.html">2kmメッシュ</a></div></div>
 <div class="dash-map2" id="dashmap"></div>
 </div>
 <div class="dash-ranks">

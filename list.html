@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自治体別カバー率表 - OpenStreetMap 建物マッピング率集計</title>
+<style>
+  body { font-family: sans-serif; font-size: 15px; color: #222; max-width: 78em; margin: 0 auto; padding: 0 1em 2em; line-height: 1.7; }
+  header { padding: .7em 0 .6em; border-bottom: 1px solid #cbd5e0; }
+  header h1 { font-size: 1.25em; margin: 0 0 .45em; line-height: 1.4; }
+  nav.main { display: flex; flex-wrap: wrap; gap: .4em; }
+  nav.main a { display: inline-block; padding: .3em .85em; border: 1px solid #a0aec0;
+    border-radius: 8px; color: #2d3748; text-decoration: none; font-size: .9em; background: #fff; line-height: 1.4; }
+  nav.main a:hover { background: #edf2f7; }
+  nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+  code { background: #f0f0f0; padding: 0 .3em; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5em; }
+  th, td { border: 1px solid #ccc; padding: .3em .6em; text-align: right; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+  th { cursor: pointer; background: #f0f0f0; user-select: none; white-space: nowrap; }
+  th:nth-child(6), td:nth-child(6) { border-left: 2px solid #bbb; }
+  th .arrow { font-size: .8em; }
+  #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
+  #table-status { margin-top: 1em; overflow-x: auto; }
+  #table-status table { min-width: 62em; }
+  #table-status tbody tr { cursor: pointer; }
+  #table-status tbody tr:hover { background: #f5f8fa; }
+  #row-hint { display: none; }
+  @media (max-width: 700px) {
+    #table-status table { min-width: 0; }
+    #table-status th { white-space: normal; }
+    #table-status td { white-space: nowrap; }
+    #table-status th, #table-status td { padding: .3em .45em; }
+    #row-hint { display: block; color: #555; margin-top: .6em; }
+    #table-status th:nth-child(3), #table-status td:nth-child(3),
+    #table-status th:nth-child(4), #table-status td:nth-child(4),
+    #table-status th:nth-child(6), #table-status td:nth-child(6),
+    #table-status th:nth-child(7), #table-status td:nth-child(7),
+    #table-status th:nth-child(9), #table-status td:nth-child(9) { display: none; }
+  }
+  #sheet-backdrop, #about-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 900; }
+  #sheet-backdrop.open, #about-backdrop.open { opacity: 1; pointer-events: auto; }
+  html.sheet-lock, body.sheet-lock { overflow: hidden; }
+  #sheet, #about-sheet, #sheet-backdrop, #about-backdrop { overscroll-behavior: contain; }
+  #about-btn { position: fixed; left: 10px; bottom: 10px; z-index: 800;
+    background: #fff; color: #222; border: 1px solid #a0aec0; border-radius: 8px;
+    padding: .45em .9em; font-size: 15px; cursor: pointer; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+  #about-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    background: #fff; color: #222; border-radius: 14px 14px 0 0;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.25); max-height: 78dvh; overflow-y: auto;
+    padding: 1em 1.2em 1.4em; transform: translateY(105%); transition: transform .25s; }
+  #about-sheet.open { transform: translateY(0); }
+  @media (prefers-color-scheme: dark) { #about-sheet { background: #242424; color: #eee; } }
+  #about-sheet h2 { font-size: 1.05em; margin: 1em 0 .4em; }
+  #about-sheet h2:first-of-type { margin-top: .2em; }
+  #about-sheet ul { margin: .3em 0; padding-left: 1.3em; }
+  #about-sheet li { margin: .25em 0; }
+  #about-sheet p { margin: .3em 0; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; }
+  .sheet-title { font-weight: bold; font-size: 1.1em; }
+  #about-close { border: 1px solid #a0aec0; background: #fff; border-radius: 8px;
+    width: 2em; height: 2em; font-size: 1em; cursor: pointer; color: #222; }
+  #sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    background: #fff; color: #222; border-radius: 14px 14px 0 0;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.25); max-height: 78dvh; overflow-y: auto;
+    padding: 1em 1.2em 1.4em; transform: translateY(105%); transition: transform .25s; }
+  #sheet.open { transform: translateY(0); }
+  @media (prefers-color-scheme: dark) { #sheet { background: #242424; color: #eee; } }
+  #sheet-close { position: absolute; top: .4em; right: .6em; border: none; background: none;
+    font-size: 1.5em; line-height: 1; cursor: pointer; color: inherit; padding: .2em .35em; }
+  #sheet h2 { font-size: 1.15em; margin: .1em 2em .7em 0; }
+  #sheet dl { margin: 0; }
+  #sheet dl div { display: flex; justify-content: space-between; gap: 1em;
+    padding: .45em 0; border-bottom: 1px solid #ddd; }
+  #sheet dt { color: #555; }
+  @media (prefers-color-scheme: dark) { #sheet dt { color: #aaa; } #sheet dl div { border-color: #444; } }
+  #sheet dd { margin: 0; font-weight: bold; }
+  .sheet-btn { display: block; margin-top: 1em; padding: .7em 1em; text-align: center;
+    background: #2b6cb0; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+  .sheet-btn:active { background: #2c5282; }
+  #table-summary { margin-top: 1em; color: #555; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenStreetMap 建物マッピング率集計</h1>
+  <nav class="main" aria-label="メインメニュー">
+    <a href="index.html">トップ</a>
+    <a href="coverage.html">自治体</a>
+    <a href="mesh-coverage.html">2kmメッシュ</a>
+    <a href="list.html" class="active">一覧</a>
+  </nav>
+</header>
+<h2>自治体別カバー率表</h2>
+<p id="table-summary"></p>
+<input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
+<p id="row-hint">行をタップすると全項目を表示します</p>
+<div id="table-status" role="status">読み込み中…</div>
+
+<button id="about-btn" type="button">説明</button>
+<div id="about-backdrop"></div>
+<section id="about-sheet" aria-label="このサイトの説明">
+  <div class="sheet-head"><span class="sheet-title">説明</span><button id="about-close" type="button" aria-label="閉じる">×</button></div>
+  <h2>データの出典</h2>
+  <ul>
+    <li>OpenStreetMap（自治体の境界と建物データ）: © OpenStreetMap contributors、ライセンス ODbL 1.0</li>
+    <li>基盤地図情報「建築物の外周線」（国土地理院）: 本サイトでは集計値のみを掲載しています</li>
+  </ul>
+  <h2>計算方法</h2>
+  <p>カバー率（棟数）＝ OpenStreetMap の建物棟数 ÷ 基盤地図情報の建物棟数 × 100（%）。面積のカバー率も同様に、建物ポリゴンの面積合計どうしで計算しています。建物がどの自治体に属するかは、建物ポリゴンの重心の位置で判定しています。OpenStreetMap の集計は全自治体を約1週間で一巡します。サイトへの反映は1日1回です。基盤地図情報のデータは不定期に更新します。</p>
+  <h2>数値の目安と注意点</h2>
+  <ul>
+    <li>基盤地図情報のデータ日付はメッシュごとに異なります。自治体別カバー率マップでは、各自治体のポップアップに、その自治体の建物が属するメッシュの日付の範囲を表示しています。表の「更新日」は OpenStreetMap データの取得日です。</li>
+    <li>カバー率が100%を超える場合があります。基盤地図情報のデータ日付より後に建てられた（描かれた）建物があるためです。</li>
+    <li>基盤地図情報には小屋・車庫程度の小さな建物も含まれます。測量の精度は地域により 1/2500 と 1/25000 が混在します。</li>
+    <li>基盤地図情報では図郭（メッシュ）の境界で1棟が複数に分割されていることがあり、その場合は複数棟として数えられます。</li>
+    <li>本サイトの数値は目安であり、公式の統計ではありません。</li>
+  </ul>
+</section>
+<div id="sheet-backdrop"></div>
+<section id="sheet" aria-label="自治体の詳細">
+  <button id="sheet-close" type="button" aria-label="閉じる">×</button>
+  <h2 id="sheet-title"></h2>
+  <dl id="sheet-body"></dl>
+  <a id="sheet-map-link" class="sheet-btn" href="#">自治体カバー率マップで開く</a>
+</section>
+<script>
+(function () {
+  'use strict';
+  var summaryEl = document.getElementById('table-summary');
+  var statusEl = document.getElementById('table-status');
+  var filterEl = document.getElementById('table-filter');
+  var items = null;
+  var sortKey = 'code';   // 初期表示はコード昇順
+  var sortAsc = true;
+
+  var COLUMNS = [
+    { key: 'code', label: '自治体コード', type: 'text' },
+    { key: 'name', label: '自治体名', type: 'text' },
+    { key: 'osm_count', label: 'OSM 棟数', type: 'number' },
+    { key: 'gsi_count', label: '基盤地図情報 棟数', type: 'number' },
+    { key: 'rate_count', label: 'カバー率（棟数）', type: 'number' },
+    { key: 'osm_area_m2', label: 'OSM 面積（㎡）', type: 'number' },
+    { key: 'gsi_area_m2', label: '基盤地図情報 面積（㎡）', type: 'number' },
+    { key: 'rate_area', label: 'カバー率（面積）', type: 'number' },
+    { key: 'updated', label: '更新日', type: 'text' },
+  ];
+
+  function formatCount(n) {
+    return Number(n).toLocaleString('ja-JP');
+  }
+  function formatRate(v) {
+    return v == null ? '—' : Number(v).toFixed(1) + '%';
+  }
+  function formatCountOrDash(n) {
+    return n == null ? '—' : formatCount(n);
+  }
+  function formatAreaOrDash(n) {
+    return n == null ? '—' : formatArea(n);
+  }
+  function formatArea(n) {
+    // 面積は元の値そのままを小数第1位まで表示
+    return Number(n).toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  function visibleItems() {
+    var q = filterEl.value.trim().toLowerCase();
+    var list = items || [];
+    if (q) {
+      list = list.filter(function (it) {
+        return String(it.name).toLowerCase().indexOf(q) !== -1
+          || String(it.code).indexOf(q) !== -1;
+      });
+    }
+    list = list.slice();
+    var col = COLUMNS.filter(function (c) { return c.key === sortKey; })[0];
+    list.sort(function (a, b) {
+      var av = a[sortKey], bv = b[sortKey];
+      if (col.type === 'number') {
+        av = (av == null ? -1 : Number(av));
+        bv = (bv == null ? -1 : Number(bv));
+        return sortAsc ? av - bv : bv - av;
+      }
+      av = String(av); bv = String(bv);
+      return sortAsc ? av.localeCompare(bv, 'ja') : bv.localeCompare(av, 'ja');
+    });
+    return list;
+  }
+
+  function renderHead() {
+    return '<tr>' + COLUMNS.map(function (c) {
+      var arrow = (c.key === sortKey) ? (sortAsc ? ' ▲' : ' ▼') : '';
+      return '<th data-key="' + c.key + '" aria-sort="' +
+        (c.key === sortKey ? (sortAsc ? 'ascending' : 'descending') : 'none') +
+        '">' + c.label + '<span class="arrow">' + arrow + '</span></th>';
+    }).join('') + '</tr>';
+  }
+
+  function render() {
+    if (!items) return;
+    var list = visibleItems();
+    var rows = list.map(function (it) {
+      var vals = [
+        it.code,
+        it.name,
+        formatCount(it.osm_count),
+        formatCountOrDash(it.gsi_count),
+        formatRate(it.rate_count),
+        formatArea(it.osm_area_m2),
+        formatAreaOrDash(it.gsi_area_m2),
+        formatRate(it.rate_area),
+        it.updated,
+      ];
+      return '<tr data-code="' + it.code + '">' + vals.map(function (v) {
+        return '<td>' + v + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    statusEl.innerHTML = '<table><thead>' + renderHead() + '</thead><tbody>' +
+      (rows ? rows : '<tr><td colspan="9">該当する自治体はありません</td></tr>') +
+      '</tbody></table>';
+    Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
+      th.addEventListener('click', function () {
+        var key = th.getAttribute('data-key');
+        if (sortKey === key) { sortAsc = !sortAsc; }
+        else { sortKey = key; sortAsc = true; }
+        render();
+      });
+    });
+  }
+
+  filterEl.addEventListener('input', render);
+
+  var sheet = document.getElementById('sheet');
+  var backdrop = document.getElementById('sheet-backdrop');
+  var sheetTitle = document.getElementById('sheet-title');
+  var sheetBody = document.getElementById('sheet-body');
+  function syncSheetLock() {
+    var open = sheet.classList.contains('open') ||
+      document.getElementById('about-sheet').classList.contains('open');
+    document.documentElement.classList.toggle('sheet-lock', open);
+    document.body.classList.toggle('sheet-lock', open);
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    backdrop.classList.remove('open');
+    syncSheetLock();
+  }
+  function openSheet(it) {
+    var vals = [
+      it.code, it.name,
+      formatCount(it.osm_count), formatCountOrDash(it.gsi_count),
+      formatRate(it.rate_count),
+      formatArea(it.osm_area_m2), formatAreaOrDash(it.gsi_area_m2),
+      formatRate(it.rate_area), it.updated,
+    ];
+    sheetTitle.textContent = it.name + '（' + it.code + '）';
+    document.getElementById('sheet-map-link').href =
+      'coverage.html?code=' + encodeURIComponent(it.code);
+    sheetBody.innerHTML = COLUMNS.map(function (c, i) {
+      return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
+    }).join('');
+    sheet.classList.add('open');
+    backdrop.classList.add('open');
+    syncSheetLock();
+  }
+  statusEl.addEventListener('click', function (e) {
+    var tr = e.target.closest ? e.target.closest('tbody tr') : null;
+    if (!tr || !tr.getAttribute('data-code') || !items) return;
+    var code = tr.getAttribute('data-code');
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].code === code) { openSheet(items[i]); return; }
+    }
+  });
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+
+  var aboutSheet = document.getElementById('about-sheet');
+  var aboutBackdrop = document.getElementById('about-backdrop');
+  function closeAbout() {
+    aboutSheet.classList.remove('open');
+    aboutBackdrop.classList.remove('open');
+    syncSheetLock();
+  }
+  document.getElementById('about-btn').addEventListener('click', function () {
+    aboutSheet.classList.add('open');
+    aboutBackdrop.classList.add('open');
+    syncSheetLock();
+  });
+  document.getElementById('about-close').addEventListener('click', closeAbout);
+  aboutBackdrop.addEventListener('click', closeAbout);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); closeAbout(); }
+  });
+
+  fetch('index.json', { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.items)) throw new Error('不正な形式');
+      items = data.items;
+      summaryEl.textContent = '全' + data.count + '件（表生成日: ' + data.generated + '）';
+      render();
+    })
+    .catch(function () {
+      statusEl.textContent = '表の読み込みに失敗しました。時間をおいてもう一度お試しください。';
+      filterEl.disabled = true;
+    });
+})();
+</script>
+
+<p>地図データ: © OpenStreetMap contributors (ODbL)</p>
+</body>
+</html>

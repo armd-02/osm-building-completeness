@@ -83,6 +83,33 @@
     background: #2b6cb0; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
   .sheet-btn:active { background: #2c5282; }
   #table-summary { margin-top: 1em; color: #555; }
+
+  .cards { display: flex; flex-wrap: wrap; gap: .6em; margin-top: 1em; }
+  .card { flex: 1 1 10em; border: 1px solid #cbd5e0; border-radius: 8px; padding: .7em .9em; background: #f7fafc; }
+  .card-label { font-size: .85em; color: #555; }
+  .card-value { font-size: 1.7em; font-weight: bold; line-height: 1.35; }
+  .card-value.small { font-size: 1.25em; }
+  .band-row { display: flex; align-items: center; gap: .6em; margin: .3em 0; }
+  .band-label { flex: 0 0 6.2em; text-align: right; }
+  .band-bar-wrap { flex: 1; background: #edf2f7; border-radius: 4px; height: 1.1em; }
+  .band-bar { display: block; height: 100%; border-radius: 4px; }
+  .band-count { flex: 0 0 10em; font-size: .9em; color: #333; }
+  @media (max-width: 700px) { .band-count { flex-basis: 8.5em; } }
+  .rank { list-style: none; margin: .5em 0; padding: 0; }
+  .rank li { display: flex; align-items: baseline; gap: .7em; padding: .45em .2em; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+  .rank-no { color: #888; flex: 0 0 1.6em; text-align: right; }
+  .rank a { font-weight: bold; }
+  .rank-rate { font-weight: bold; }
+  .rank-sub { color: #555; font-size: .9em; }
+  .recent { list-style: none; margin: .5em 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4em 1.4em; }
+  .recent .rdate { color: #555; font-size: .9em; margin-left: .4em; }
+  .note { color: #555; font-size: .92em; }
+  .link-cards { display: flex; flex-wrap: wrap; gap: .6em; }
+  .link-card { flex: 1 1 14em; display: block; border: 1px solid #a0aec0; border-radius: 8px;
+    padding: .8em 1em; text-decoration: none; color: #222; background: #fff; }
+  .link-card:hover { background: #edf2f7; }
+  .link-card-title { display: block; font-weight: bold; color: #2b6cb0; font-size: 1.05em; }
+  .link-card-desc { display: block; font-size: .9em; color: #444; margin-top: .2em; }
 </style>
 </head>
 <body>
@@ -92,21 +119,40 @@
     <a href="index.html" class="active">トップ</a>
     <a href="coverage.html">自治体</a>
     <a href="mesh-coverage.html">2kmメッシュ</a>
+    <a href="list.html">一覧</a>
   </nav>
 </header>
 <p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。サイトのデータは1日1回更新します（更新されるのは OpenStreetMap 側の集計結果で、全自治体を約1週間で一巡します）。基盤地図情報のデータは不定期に更新します。</p>
-<h2>データ</h2>
-<ul>
-  <li><a href="coverage.html">自治体別カバー率マップ</a> — 基盤地図情報の建物数に対する OpenStreetMap の建物カバー率を自治体別に色分け表示</li>
-  <li><a href="mesh-coverage.html">2kmメッシュ別カバー率マップ</a> — 同じカバー率を2kmメッシュ（第2次地域区画の1/2）セル別に色分け表示</li>
-</ul>
-<p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
+<div class="cards" aria-label="全国の集計">
+  <div class="card"><div class="card-label">全国カバー率（棟数）</div><div class="card-value" id="sum-rate-count">読み込み中…</div></div>
+  <div class="card"><div class="card-label">全国カバー率（面積）</div><div class="card-value" id="sum-rate-area">…</div></div>
+  <div class="card"><div class="card-label">OpenStreetMap の建物</div><div class="card-value small" id="sum-osm">…</div></div>
+  <div class="card"><div class="card-label">基盤地図情報の建物</div><div class="card-value small" id="sum-gsi">…</div></div>
+  <div class="card"><div class="card-label">対象自治体</div><div class="card-value" id="sum-muni">…</div></div>
+</div>
 
-<h2>自治体別カバー率表</h2>
-<p id="table-summary"></p>
-<input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
-<p id="row-hint">行をタップすると全項目を表示します</p>
-<div id="table-status" role="status">読み込み中…</div>
+<h2>カバー率の分布</h2>
+<div id="bands"><p>読み込み中…</p></div>
+
+<h2>カバー率が低い自治体</h2>
+<p class="note">基盤地図情報の建物が1,000棟以上ある自治体の中で、カバー率（棟数）が低い順です。自治体名をタップすると地図で開きます。</p>
+<ol class="rank" id="low-list"></ol>
+
+<h2>カバー率が高い自治体</h2>
+<ol class="rank" id="high-list"></ol>
+<p class="note">100%を超えるのは、基盤地図情報より OpenStreetMap に多く登録されている自治体です（基盤地図情報のデータ日付より後に描かれた建物がある場合など）。</p>
+
+<h2>最近更新された自治体</h2>
+<ul class="recent" id="recent-list"></ul>
+
+<h2>データ</h2>
+<div class="link-cards">
+  <a class="link-card" href="coverage.html"><span class="link-card-title">自治体別カバー率マップ</span><span class="link-card-desc">基盤地図情報の建物数に対する OpenStreetMap の建物カバー率を自治体別に色分け表示</span></a>
+  <a class="link-card" href="mesh-coverage.html"><span class="link-card-title">2kmメッシュ別カバー率マップ</span><span class="link-card-desc">同じカバー率を2kmメッシュ（第2次地域区画の1/2）セル別に色分け表示</span></a>
+  <a class="link-card" href="list.html"><span class="link-card-title">自治体別カバー率表</span><span class="link-card-desc">全自治体の棟数・面積・カバー率を表で表示（並び替え・絞り込みができます）</span></a>
+</div>
+<p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
+<p id="generated-note" class="note"></p>
 
 <button id="about-btn" type="button">説明</button>
 <div id="about-backdrop"></div>
@@ -128,196 +174,107 @@
     <li>本サイトの数値は目安であり、公式の統計ではありません。</li>
   </ul>
 </section>
-<div id="sheet-backdrop"></div>
-<section id="sheet" aria-label="自治体の詳細">
-  <button id="sheet-close" type="button" aria-label="閉じる">×</button>
-  <h2 id="sheet-title"></h2>
-  <dl id="sheet-body"></dl>
-  <a id="sheet-map-link" class="sheet-btn" href="#">自治体カバー率マップで開く</a>
-</section>
 <script>
 (function () {
   'use strict';
-  var summaryEl = document.getElementById('table-summary');
-  var statusEl = document.getElementById('table-status');
-  var filterEl = document.getElementById('table-filter');
-  var items = null;
-  var sortKey = 'code';   // 初期表示はコード昇順
-  var sortAsc = true;
-
-  var COLUMNS = [
-    { key: 'code', label: '自治体コード', type: 'text' },
-    { key: 'name', label: '自治体名', type: 'text' },
-    { key: 'osm_count', label: 'OSM 棟数', type: 'number' },
-    { key: 'gsi_count', label: '基盤地図情報 棟数', type: 'number' },
-    { key: 'rate_count', label: 'カバー率（棟数）', type: 'number' },
-    { key: 'osm_area_m2', label: 'OSM 面積（㎡）', type: 'number' },
-    { key: 'gsi_area_m2', label: '基盤地図情報 面積（㎡）', type: 'number' },
-    { key: 'rate_area', label: 'カバー率（面積）', type: 'number' },
-    { key: 'updated', label: '更新日', type: 'text' },
-  ];
-
-  function formatCount(n) {
-    return Number(n).toLocaleString('ja-JP');
-  }
-  function formatRate(v) {
-    return v == null ? '—' : Number(v).toFixed(1) + '%';
-  }
-  function formatCountOrDash(n) {
-    return n == null ? '—' : formatCount(n);
-  }
-  function formatAreaOrDash(n) {
-    return n == null ? '—' : formatArea(n);
-  }
-  function formatArea(n) {
-    // 面積は元の値そのままを小数第1位まで表示
-    return Number(n).toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  }
-
-  function visibleItems() {
-    var q = filterEl.value.trim().toLowerCase();
-    var list = items || [];
-    if (q) {
-      list = list.filter(function (it) {
-        return String(it.name).toLowerCase().indexOf(q) !== -1
-          || String(it.code).indexOf(q) !== -1;
-      });
-    }
-    list = list.slice();
-    var col = COLUMNS.filter(function (c) { return c.key === sortKey; })[0];
-    list.sort(function (a, b) {
-      var av = a[sortKey], bv = b[sortKey];
-      if (col.type === 'number') {
-        av = (av == null ? -1 : Number(av));
-        bv = (bv == null ? -1 : Number(bv));
-        return sortAsc ? av - bv : bv - av;
-      }
-      av = String(av); bv = String(bv);
-      return sortAsc ? av.localeCompare(bv, 'ja') : bv.localeCompare(av, 'ja');
-    });
-    return list;
-  }
-
-  function renderHead() {
-    return '<tr>' + COLUMNS.map(function (c) {
-      var arrow = (c.key === sortKey) ? (sortAsc ? ' ▲' : ' ▼') : '';
-      return '<th data-key="' + c.key + '" aria-sort="' +
-        (c.key === sortKey ? (sortAsc ? 'ascending' : 'descending') : 'none') +
-        '">' + c.label + '<span class="arrow">' + arrow + '</span></th>';
-    }).join('') + '</tr>';
-  }
-
-  function render() {
-    if (!items) return;
-    var list = visibleItems();
-    var rows = list.map(function (it) {
-      var vals = [
-        it.code,
-        it.name,
-        formatCount(it.osm_count),
-        formatCountOrDash(it.gsi_count),
-        formatRate(it.rate_count),
-        formatArea(it.osm_area_m2),
-        formatAreaOrDash(it.gsi_area_m2),
-        formatRate(it.rate_area),
-        it.updated,
-      ];
-      return '<tr data-code="' + it.code + '">' + vals.map(function (v) {
-        return '<td>' + v + '</td>';
-      }).join('') + '</tr>';
-    }).join('');
-    statusEl.innerHTML = '<table><thead>' + renderHead() + '</thead><tbody>' +
-      (rows ? rows : '<tr><td colspan="9">該当する自治体はありません</td></tr>') +
-      '</tbody></table>';
-    Array.prototype.forEach.call(statusEl.querySelectorAll('th'), function (th) {
-      th.addEventListener('click', function () {
-        var key = th.getAttribute('data-key');
-        if (sortKey === key) { sortAsc = !sortAsc; }
-        else { sortKey = key; sortAsc = true; }
-        render();
-      });
-    });
-  }
-
-  filterEl.addEventListener('input', render);
-
-  var sheet = document.getElementById('sheet');
-  var backdrop = document.getElementById('sheet-backdrop');
-  var sheetTitle = document.getElementById('sheet-title');
-  var sheetBody = document.getElementById('sheet-body');
-  function syncSheetLock() {
-    var open = sheet.classList.contains('open') ||
-      document.getElementById('about-sheet').classList.contains('open');
+  var aboutSheet = document.getElementById('about-sheet');
+  var aboutBackdrop = document.getElementById('about-backdrop');
+  function syncLock() {
+    var open = aboutSheet.classList.contains('open');
     document.documentElement.classList.toggle('sheet-lock', open);
     document.body.classList.toggle('sheet-lock', open);
   }
-  function closeSheet() {
-    sheet.classList.remove('open');
-    backdrop.classList.remove('open');
-    syncSheetLock();
-  }
-  function openSheet(it) {
-    var vals = [
-      it.code, it.name,
-      formatCount(it.osm_count), formatCountOrDash(it.gsi_count),
-      formatRate(it.rate_count),
-      formatArea(it.osm_area_m2), formatAreaOrDash(it.gsi_area_m2),
-      formatRate(it.rate_area), it.updated,
-    ];
-    sheetTitle.textContent = it.name + '（' + it.code + '）';
-    document.getElementById('sheet-map-link').href =
-      'coverage.html?code=' + encodeURIComponent(it.code);
-    sheetBody.innerHTML = COLUMNS.map(function (c, i) {
-      return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
-    }).join('');
-    sheet.classList.add('open');
-    backdrop.classList.add('open');
-    syncSheetLock();
-  }
-  statusEl.addEventListener('click', function (e) {
-    var tr = e.target.closest ? e.target.closest('tbody tr') : null;
-    if (!tr || !tr.getAttribute('data-code') || !items) return;
-    var code = tr.getAttribute('data-code');
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].code === code) { openSheet(items[i]); return; }
-    }
-  });
-  document.getElementById('sheet-close').addEventListener('click', closeSheet);
-  backdrop.addEventListener('click', closeSheet);
-
-  var aboutSheet = document.getElementById('about-sheet');
-  var aboutBackdrop = document.getElementById('about-backdrop');
   function closeAbout() {
     aboutSheet.classList.remove('open');
     aboutBackdrop.classList.remove('open');
-    syncSheetLock();
+    syncLock();
   }
   document.getElementById('about-btn').addEventListener('click', function () {
     aboutSheet.classList.add('open');
     aboutBackdrop.classList.add('open');
-    syncSheetLock();
+    syncLock();
   });
   document.getElementById('about-close').addEventListener('click', closeAbout);
   aboutBackdrop.addEventListener('click', closeAbout);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); closeAbout(); }
-  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAbout(); });
 
-  fetch('index.json', { cache: 'no-cache' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.items)) throw new Error('不正な形式');
-      items = data.items;
-      summaryEl.textContent = '全' + data.count + '件（表生成日: ' + data.generated + '）';
-      render();
-    })
-    .catch(function () {
-      statusEl.textContent = '表の読み込みに失敗しました。時間をおいてもう一度お試しください。';
-      filterEl.disabled = true;
+  function fmt(n) { return n.toLocaleString('ja-JP'); }
+  function rate1(n) { return (Math.round(n * 10) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+  function color(rate) {
+    var t = Math.max(0, Math.min(rate, 100)) / 100;
+    var r = Math.round(255 * Math.min(1, 2 * (1 - t)));
+    var g = Math.round(170 * Math.min(1, 2 * t));
+    return 'rgb(' + r + ',' + g + ',0)';
+  }
+
+  fetch('index.json', { cache: 'no-cache' }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function (data) {
+    var items = data.items || [];
+    var osmC = 0, gsiC = 0, osmA = 0, gsiA = 0;
+    items.forEach(function (i) {
+      osmC += i.osm_count || 0;
+      osmA += i.osm_area_m2 || 0;
+      if (i.gsi_count != null) { gsiC += i.gsi_count; gsiA += i.gsi_area_m2 || 0; }
+    });
+    document.getElementById('sum-rate-count').textContent = gsiC ? rate1(osmC / gsiC * 100) + '%' : 'データなし';
+    document.getElementById('sum-rate-area').textContent = gsiA ? rate1(osmA / gsiA * 100) + '%' : 'データなし';
+    document.getElementById('sum-osm').textContent = fmt(osmC) + ' 棟';
+    document.getElementById('sum-gsi').textContent = fmt(gsiC) + ' 棟';
+    document.getElementById('sum-muni').textContent = fmt(items.length);
+
+    var bands = [
+      { label: '100%以上', rep: 100, test: function (r) { return r >= 100; } },
+      { label: '80〜100%', rep: 90, test: function (r) { return r >= 80 && r < 100; } },
+      { label: '50〜80%', rep: 65, test: function (r) { return r >= 50 && r < 80; } },
+      { label: '20〜50%', rep: 35, test: function (r) { return r >= 20 && r < 50; } },
+      { label: '5〜20%', rep: 12.5, test: function (r) { return r >= 5 && r < 20; } },
+      { label: '1〜5%', rep: 3, test: function (r) { return r >= 1 && r < 5; } },
+      { label: '1%未満', rep: 0.5, test: function (r) { return r < 1; } }
+    ];
+    var counts = bands.map(function (b) {
+      return items.filter(function (i) { return i.rate_count != null && b.test(i.rate_count); }).length;
+    });
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var max = Math.max.apply(null, counts);
+    document.getElementById('bands').innerHTML = bands.map(function (b, k) {
+      return '<div class="band-row"><span class="band-label">' + b.label + '</span>' +
+        '<span class="band-bar-wrap"><span class="band-bar" style="width:' +
+        (max ? counts[k] / max * 100 : 0) + '%;background:' + color(b.rep) + '"></span></span>' +
+        '<span class="band-count">' + fmt(counts[k]) + '自治体（' +
+        (total ? rate1(counts[k] / total * 100) : 0) + '%）</span></div>';
+    }).join('');
+
+    function rankRow(i, no) {
+      return '<li><span class="rank-no">' + (no + 1) + '</span>' +
+        '<a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) + '</a>' +
+        '<span class="rank-rate">' + i.rate_count + '%</span>' +
+        '<span class="rank-sub">OSM ' + fmt(i.osm_count) + '棟 / 基盤地図情報 ' + fmt(i.gsi_count) + '棟</span></li>';
+    }
+    var low = items.filter(function (i) { return i.rate_count != null && (i.gsi_count || 0) >= 1000; })
+      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 10);
+    document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
+    var high = items.filter(function (i) { return i.rate_count != null; })
+      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 10);
+    document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
+    var recent = items.slice()
+      .sort(function (a, b) { return a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0; }).slice(0, 10);
+    document.getElementById('recent-list').innerHTML = recent.map(function (i) {
+      return '<li><a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) +
+        '</a><span class="rdate">' + esc(i.updated) + '</span></li>';
+    }).join('');
+    document.getElementById('generated-note').textContent =
+      '集計データ: ' + data.generated + ' 生成（全' + fmt(data.count) + '自治体）';
+  }).catch(function () {
+    document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
+    document.getElementById('bands').innerHTML = '<p>データを読み込めませんでした。</p>';
+  });
 })();
 </script>
 

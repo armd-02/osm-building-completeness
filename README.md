@@ -27,7 +27,7 @@
 
 ## Webサイト
 
-GitHub Pages で公開しているサイト（https://armd-02.github.io/osm-building-completeness/）には、トップページ（全国と地域ブロックのカバー率、ブロックをタップすると都道府県別の内訳を表示）のほか、自治体別カバー率マップ、2kmメッシュ別カバー率マップ、自治体別の一覧表があります。「変遷」ページでは、`history/pref-*.csv` を読み込んで、都道府県ごと（と全国）の OSM 建物数とカバー率（棟数）の推移を棒グラフで表示します。
+GitHub Pages で公開している[サイト](https://armd-02.github.io/osm-building-completeness/)には、トップページ（全国と地域ブロックのカバー率、ブロックをタップすると都道府県別の内訳を表示）のほか、自治体別カバー率マップ、2kmメッシュ別カバー率マップ、自治体別の一覧表があります。「変遷」ページでは、`history/pref-*.csv` を読み込んで、都道府県ごと（と全国）の OSM 建物数とカバー率（棟数）の推移を棒グラフで表示します。
 
 GitHub Pages でも同じファイルを取得できます（例: `https://armd-02.github.io/osm-building-completeness/by-code/27207.json`）。
 

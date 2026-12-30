@@ -21,30 +21,38 @@
   th:nth-child(6), td:nth-child(6) { border-left: 2px solid #bbb; }
   th .arrow { font-size: .8em; }
   #table-filter { margin-top: 1em; padding: .3em .5em; width: 16em; max-width: 100%; }
-  #sort-bar { display: none; }
-  @media (max-width: 700px) {
-    #sort-bar { display: flex; gap: .6em; align-items: center; margin-top: .8em; flex-wrap: wrap; }
-    #sort-bar select, #sort-bar button { font-size: 1em; padding: .35em .5em; }
-  }
   #table-status { margin-top: 1em; overflow-x: auto; }
   #table-status table { min-width: 62em; }
+  #table-status tbody tr { cursor: pointer; }
+  #table-status tbody tr:hover { background: #f5f8fa; }
+  #row-hint { display: none; }
   @media (max-width: 700px) {
-    #table-status table { min-width: 0; font-size: .95em; }
-    #table-status thead { display: none; }
-    #table-status table, #table-status tbody, #table-status tr, #table-status td { display: block; }
-    #table-status tr { border: 1px solid #ccc; margin-bottom: .8em; }
-    #table-status td { display: flex; justify-content: space-between; gap: 1em;
-      border: none; border-bottom: 1px solid #eee; border-left: none !important;
-      text-align: right; padding: .35em .6em; }
-    #table-status td:last-child { border-bottom: none; }
-    #table-status td::before { content: attr(data-label); color: #555; text-align: left; }
-    #table-status td:nth-child(1) { justify-content: flex-start; color: #718096;
-      font-size: .85em; padding-bottom: 0; border-bottom: none; }
-    #table-status td:nth-child(1)::before,
-    #table-status td:nth-child(2)::before { content: none; }
-    #table-status td:nth-child(2) { justify-content: flex-start; font-weight: bold;
-      font-size: 1.05em; text-align: left; padding-top: .1em; }
+    #table-status table { min-width: 0; }
+    #row-hint { display: block; color: #555; margin-top: .6em; }
+    #table-status th:nth-child(3), #table-status td:nth-child(3),
+    #table-status th:nth-child(4), #table-status td:nth-child(4),
+    #table-status th:nth-child(6), #table-status td:nth-child(6),
+    #table-status th:nth-child(7), #table-status td:nth-child(7),
+    #table-status th:nth-child(9), #table-status td:nth-child(9) { display: none; }
   }
+  #sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 900; }
+  #sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+  #sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    background: #fff; color: #222; border-radius: 14px 14px 0 0;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.25); max-height: 78dvh; overflow-y: auto;
+    padding: 1em 1.2em 1.4em; transform: translateY(105%); transition: transform .25s; }
+  #sheet.open { transform: translateY(0); }
+  @media (prefers-color-scheme: dark) { #sheet { background: #242424; color: #eee; } }
+  #sheet-close { position: absolute; top: .4em; right: .6em; border: none; background: none;
+    font-size: 1.5em; line-height: 1; cursor: pointer; color: inherit; padding: .2em .35em; }
+  #sheet h2 { font-size: 1.15em; margin: .1em 2em .7em 0; }
+  #sheet dl { margin: 0; }
+  #sheet dl div { display: flex; justify-content: space-between; gap: 1em;
+    padding: .45em 0; border-bottom: 1px solid #ddd; }
+  #sheet dt { color: #555; }
+  @media (prefers-color-scheme: dark) { #sheet dt { color: #aaa; } #sheet dl div { border-color: #444; } }
+  #sheet dd { margin: 0; font-weight: bold; }
   #table-summary { margin-top: 1em; color: #555; }
 </style>
 </head>
@@ -61,22 +69,23 @@
 <p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。5分に1件ずつ更新し、約1週間で全国を一周します。</p>
 <h2>データ</h2>
 <ul>
-  <li><a href="index.json">index.json</a> — 全自治体の一覧（コード、名称、棟数、面積、更新日）</li>
-  <li><code>by-code/&lt;自治体コード&gt;.json</code> — 自治体ごとの集計値と2kmメッシュ別内訳（例: <a href="by-code/27207.json">高槻市 27207</a>）</li>
   <li><a href="coverage.html">自治体別カバー率マップ</a> — 基盤地図情報の建物数に対する OpenStreetMap の建物カバー率を自治体別に色分け表示</li>
   <li><a href="mesh-coverage.html">2kmメッシュ別カバー率マップ</a> — 同じカバー率を2kmメッシュ（第2次地域区画の1/2）セル別に色分け表示</li>
 </ul>
 <p>方法や手動実行の手順は <a href="https://github.com/armd-02/osm-building-completeness">GitHub リポジトリの README</a> を参照してください。</p>
 
-<h2>データ一覧</h2>
+<h2>自治体別カバー率表</h2>
 <p id="table-summary"></p>
 <input id="table-filter" type="search" placeholder="名前・コードで絞り込み" aria-label="名前・コードで絞り込み">
-<div id="sort-bar">
-  <label>並び替え <select id="sort-select" aria-label="並び替えの項目"></select></label>
-  <button id="sort-dir" type="button">昇順 ▲</button>
-</div>
+<p id="row-hint">行をタップすると全項目を表示します</p>
 <div id="table-status" role="status">読み込み中…</div>
 
+<div id="sheet-backdrop"></div>
+<section id="sheet" aria-label="自治体の詳細">
+  <button id="sheet-close" type="button" aria-label="閉じる">×</button>
+  <h2 id="sheet-title"></h2>
+  <dl id="sheet-body"></dl>
+</section>
 <script>
 (function () {
   'use strict';
@@ -164,8 +173,8 @@
         formatRate(it.rate_area),
         it.updated,
       ];
-      return '<tr>' + vals.map(function (v, i) {
-        return '<td data-label="' + COLUMNS[i].label + '">' + v + '</td>';
+      return '<tr data-code="' + it.code + '">' + vals.map(function (v) {
+        return '<td>' + v + '</td>';
       }).join('') + '</tr>';
     }).join('');
     statusEl.innerHTML = '<table><thead>' + renderHead() + '</thead><tbody>' +
@@ -176,7 +185,6 @@
         var key = th.getAttribute('data-key');
         if (sortKey === key) { sortAsc = !sortAsc; }
         else { sortKey = key; sortAsc = true; }
-        syncSortBar();
         render();
       });
     });
@@ -184,29 +192,41 @@
 
   filterEl.addEventListener('input', render);
 
-  var sortSelect = document.getElementById('sort-select');
-  var sortDirBtn = document.getElementById('sort-dir');
-  COLUMNS.forEach(function (c) {
-    var opt = document.createElement('option');
-    opt.value = c.key;
-    opt.textContent = c.label;
-    sortSelect.appendChild(opt);
-  });
-  sortSelect.value = sortKey;
-  function syncSortBar() {
-    sortSelect.value = sortKey;
-    sortDirBtn.textContent = sortAsc ? '昇順 ▲' : '降順 ▼';
+  var sheet = document.getElementById('sheet');
+  var backdrop = document.getElementById('sheet-backdrop');
+  var sheetTitle = document.getElementById('sheet-title');
+  var sheetBody = document.getElementById('sheet-body');
+  function closeSheet() {
+    sheet.classList.remove('open');
+    backdrop.classList.remove('open');
   }
-  sortSelect.addEventListener('change', function () {
-    sortKey = sortSelect.value;
-    sortAsc = true;
-    syncSortBar();
-    render();
+  function openSheet(it) {
+    var vals = [
+      it.code, it.name,
+      formatCount(it.osm_count), formatCountOrDash(it.gsi_count),
+      formatRate(it.rate_count),
+      formatArea(it.osm_area_m2), formatAreaOrDash(it.gsi_area_m2),
+      formatRate(it.rate_area), it.updated,
+    ];
+    sheetTitle.textContent = it.name + '（' + it.code + '）';
+    sheetBody.innerHTML = COLUMNS.map(function (c, i) {
+      return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
+    }).join('');
+    sheet.classList.add('open');
+    backdrop.classList.add('open');
+  }
+  statusEl.addEventListener('click', function (e) {
+    var tr = e.target.closest ? e.target.closest('tbody tr') : null;
+    if (!tr || !tr.getAttribute('data-code') || !items) return;
+    var code = tr.getAttribute('data-code');
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].code === code) { openSheet(items[i]); return; }
+    }
   });
-  sortDirBtn.addEventListener('click', function () {
-    sortAsc = !sortAsc;
-    syncSortBar();
-    render();
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSheet();
   });
 
   fetch('index.json', { cache: 'no-cache' })
@@ -217,11 +237,11 @@
     .then(function (data) {
       if (!data || !Array.isArray(data.items)) throw new Error('不正な形式');
       items = data.items;
-      summaryEl.textContent = '全' + data.count + '件（一覧生成日: ' + data.generated + '）';
+      summaryEl.textContent = '全' + data.count + '件（表生成日: ' + data.generated + '）';
       render();
     })
     .catch(function () {
-      statusEl.textContent = 'データ一覧の読み込みに失敗しました。時間をおいてもう一度お試しください。';
+      statusEl.textContent = '表の読み込みに失敗しました。時間をおいてもう一度お試しください。';
       filterEl.disabled = true;
     });
 })();

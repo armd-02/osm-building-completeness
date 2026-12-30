@@ -365,6 +365,8 @@
     border: 1px solid #3a3f4a; border-radius: 8px; background: #23262d;
     color: #c9d4e0; text-decoration: none; font-size: .85em; }
   .map-btn:hover { border-color: #2b6cb0; color: #fff; }
+
+  body { max-width: none; margin: 0; padding: 0 10px 2em; }
 </style>
 </head>
 <body>
@@ -542,6 +544,10 @@
       lt.textContent = rate1(share) + '%';
       svg.appendChild(lt);
     });
+    var ct = svgEl('text', { x: cx, y: cy, 'text-anchor': 'middle',
+      'dominant-baseline': 'central', fill: '#9aa5b1', 'font-size': 12.5 });
+    ct.textContent = '自治体の割合';
+    svg.appendChild(ct);
     document.getElementById('pie').appendChild(svg);
     document.getElementById('pie-legend').innerHTML = bands.map(function (b) {
       return '<li><span class="chip" style="background:' + color(b.rep) + '"></span>' +

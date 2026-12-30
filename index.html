@@ -257,6 +257,14 @@
   .tilemap svg { display: block; margin: 0 auto; max-width: 310px; }
   @media (min-width: 1024px) { .tilemap { max-width: none; } }
   @media (max-width: 700px) { .tilemap { max-width: none; } }
+
+  .pie-wrap { align-items: flex-end; }
+  .pie-legend { display: grid; grid-template-columns: 1fr 1fr;
+    column-gap: .9em; row-gap: .35em; align-content: end; }
+  .pie-legend li { border-bottom: none; padding: 0; font-size: .85em; white-space: nowrap; }
+  @media (max-width: 700px) {
+    .pie-legend li { font-size: .74em; }
+  }
 </style>
 </head>
 <body>

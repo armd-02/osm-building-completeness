@@ -110,6 +110,41 @@
   .link-card:hover { background: #edf2f7; }
   .link-card-title { display: block; font-weight: bold; color: #2b6cb0; font-size: 1.05em; }
   .link-card-desc { display: block; font-size: .9em; color: #444; margin-top: .2em; }
+
+  /* dashboard dark theme */
+  body { background: #16181d; color: #e6e6e6; }
+  header { border-bottom-color: #3a3f4a; }
+  nav.main a { background: #23262d; border-color: #4a5568; color: #e6e6e6; }
+  nav.main a:hover { background: #2d3138; }
+  nav.main a.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+  a { color: #7db3e8; }
+  .card { background: #23262d; border-color: #3a3f4a; }
+  .card-label { color: #9aa5b1; }
+  .note { color: #9aa5b1; }
+  .rank li { border-bottom-color: #2e333d; }
+  .rank-no { color: #718096; }
+  .rank-sub { color: #9aa5b1; }
+  .recent .rdate { color: #9aa5b1; }
+  .link-card { background: #23262d; border-color: #4a5568; color: #e6e6e6; }
+  .link-card:hover { background: #2d3138; }
+  .link-card-title { color: #7db3e8; }
+  .link-card-desc { color: #c3cad2; }
+  #about-btn { background: #23262d; color: #e6e6e6; border-color: #4a5568; }
+  #about-sheet { background: #242830; color: #eee; }
+  #about-close { background: #2d3138; color: #eee; border-color: #4a5568; }
+  .hero { text-align: center; padding: 1.4em 0 .6em; }
+  .hero-label { color: #9aa5b1; }
+  .hero-value { font-size: 4.4em; font-weight: bold; line-height: 1.15; }
+  .hero-sub { color: #9aa5b1; margin-top: .3em; }
+  .hero-sub strong { font-size: 1.6em; color: #e6e6e6; }
+  .tilemap { max-width: 540px; margin: 0 auto; }
+  .pie-wrap { display: flex; flex-wrap: wrap; gap: 1.2em; align-items: center; }
+  .pie-svg { flex: 0 0 240px; margin: 0 auto; }
+  .pie-legend { flex: 1 1 16em; list-style: none; margin: 0; padding: 0; }
+  .pie-legend li { display: flex; align-items: baseline; gap: .6em; padding: .35em 0; border-bottom: 1px solid #2e333d; }
+  .chip { flex: 0 0 .9em; width: .9em; height: .9em; border-radius: 3px; align-self: center; }
+  .pie-legend .pl-label { flex: 0 0 6.2em; }
+  .pie-legend .pl-count { color: #c3cad2; }
 </style>
 </head>
 <body>
@@ -123,16 +158,26 @@
   </nav>
 </header>
 <p>日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計して公開しています。サイトのデータは1日1回更新します（更新されるのは OpenStreetMap 側の集計結果で、全自治体を約1週間で一巡します）。基盤地図情報のデータは不定期に更新します。</p>
+<div class="hero">
+  <div class="hero-label">全国カバー率（棟数）</div>
+  <div class="hero-value" id="sum-rate-count">読み込み中…</div>
+  <div class="hero-sub">面積では <strong id="sum-rate-area">…</strong></div>
+</div>
 <div class="cards" aria-label="全国の集計">
-  <div class="card"><div class="card-label">全国カバー率（棟数）</div><div class="card-value" id="sum-rate-count">読み込み中…</div></div>
-  <div class="card"><div class="card-label">全国カバー率（面積）</div><div class="card-value" id="sum-rate-area">…</div></div>
   <div class="card"><div class="card-label">OpenStreetMap の建物</div><div class="card-value small" id="sum-osm">…</div></div>
   <div class="card"><div class="card-label">基盤地図情報の建物</div><div class="card-value small" id="sum-gsi">…</div></div>
   <div class="card"><div class="card-label">対象自治体</div><div class="card-value" id="sum-muni">…</div></div>
 </div>
 
+<h2>地域別の状況</h2>
+<div class="tilemap" id="tilemap"></div>
+<p class="note">都道府県を地域ブロックにまとめ、各ブロックの建物棟数を合計してカバー率（棟数）を計算しています。色は地図と同じで、赤が低く緑が高いことを示します。</p>
+
 <h2>カバー率の分布</h2>
-<div id="bands"><p>読み込み中…</p></div>
+<div class="pie-wrap">
+  <div class="pie-svg" id="pie"></div>
+  <ul class="pie-legend" id="pie-legend"><li>読み込み中…</li></ul>
+</div>
 
 <h2>カバー率が低い自治体</h2>
 <p class="note">基盤地図情報の建物が1,000棟以上ある自治体の中で、カバー率（棟数）が低い順です。自治体名をタップすると地図で開きます。</p>
@@ -242,14 +287,92 @@
       return items.filter(function (i) { return i.rate_count != null && b.test(i.rate_count); }).length;
     });
     var total = counts.reduce(function (a, b) { return a + b; }, 0);
-    var max = Math.max.apply(null, counts);
-    document.getElementById('bands').innerHTML = bands.map(function (b, k) {
-      return '<div class="band-row"><span class="band-label">' + b.label + '</span>' +
-        '<span class="band-bar-wrap"><span class="band-bar" style="width:' +
-        (max ? counts[k] / max * 100 : 0) + '%;background:' + color(b.rep) + '"></span></span>' +
-        '<span class="band-count">' + fmt(counts[k]) + '自治体（' +
-        (total ? rate1(counts[k] / total * 100) : 0) + '%）</span></div>';
+
+    // donut chart
+    var NS = 'http://www.w3.org/2000/svg';
+    function svgEl(tag, attrs) {
+      var el = document.createElementNS(NS, tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      return el;
+    }
+    var svg = svgEl('svg', { viewBox: '0 0 200 200', width: '100%' });
+    var cx = 100, cy = 100, R = 92, rr = 56;
+    function pt(rad, ang) { return [cx + rad * Math.sin(ang), cy - rad * Math.cos(ang)]; }
+    var acc = 0;
+    bands.forEach(function (b, k) {
+      if (!counts[k]) return;
+      var a0 = acc / total * Math.PI * 2;
+      acc += counts[k];
+      var a1 = acc / total * Math.PI * 2;
+      var large = (a1 - a0) > Math.PI ? 1 : 0;
+      var p1 = pt(R, a0), p2 = pt(R, a1), p3 = pt(rr, a1), p4 = pt(rr, a0);
+      var path = svgEl('path', {
+        d: 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+          ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) +
+          ' L' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) +
+          ' A' + rr + ' ' + rr + ' 0 ' + large + ' 0 ' + p4[0].toFixed(2) + ' ' + p4[1].toFixed(2) + ' Z',
+        fill: color(b.rep)
+      });
+      var tt = svgEl('title', {});
+      tt.textContent = b.label + ': ' + fmt(counts[k]) + '自治体';
+      path.appendChild(tt);
+      svg.appendChild(path);
+    });
+    var t1 = svgEl('text', { x: 100, y: 99, 'text-anchor': 'middle', fill: '#e6e6e6', 'font-size': 26, 'font-weight': 'bold' });
+    t1.textContent = fmt(total);
+    svg.appendChild(t1);
+    var t2 = svgEl('text', { x: 100, y: 121, 'text-anchor': 'middle', fill: '#9aa5b1', 'font-size': 12 });
+    t2.textContent = '自治体';
+    svg.appendChild(t2);
+    document.getElementById('pie').appendChild(svg);
+    document.getElementById('pie-legend').innerHTML = bands.map(function (b, k) {
+      return '<li><span class="chip" style="background:' + color(b.rep) + '"></span>' +
+        '<span class="pl-label">' + b.label + '</span>' +
+        '<span class="pl-count">' + fmt(counts[k]) + '自治体（' +
+        (total ? rate1(counts[k] / total * 100) : 0) + '%）</span></li>';
     }).join('');
+
+    // tile-grid map of regional blocks
+    var REGIONS = [
+      { name: '北海道', col: 4, row: 0, prefs: ['01'] },
+      { name: '東北', col: 4, row: 1, prefs: ['02', '03', '04', '05', '06', '07'] },
+      { name: '関東', col: 4, row: 2, prefs: ['08', '09', '10', '11', '12', '13', '14'] },
+      { name: '中部', col: 3, row: 2, prefs: ['15', '16', '17', '18', '19', '20', '21', '22', '23'] },
+      { name: '近畿', col: 2, row: 2, prefs: ['24', '25', '26', '27', '28', '29', '30'] },
+      { name: '中国', col: 1, row: 2, prefs: ['31', '32', '33', '34', '35'] },
+      { name: '四国', col: 1, row: 3, prefs: ['36', '37', '38', '39'] },
+      { name: '九州・沖縄', col: 0, row: 3, prefs: ['40', '41', '42', '43', '44', '45', '46', '47'] }
+    ];
+    var byPref = {};
+    items.forEach(function (i) {
+      var p = String(i.code).slice(0, 2);
+      if (!byPref[p]) byPref[p] = { osm: 0, gsi: 0 };
+      byPref[p].osm += i.osm_count || 0;
+      if (i.gsi_count != null) byPref[p].gsi += i.gsi_count;
+    });
+    var TILE = 96, GAP = 6;
+    var tsvg = svgEl('svg', { viewBox: '0 0 ' + (5 * (TILE + GAP) - GAP) + ' ' + (4 * (TILE + GAP) - GAP), width: '100%' });
+    REGIONS.forEach(function (rg) {
+      var osm = 0, gsi = 0;
+      rg.prefs.forEach(function (p) { if (byPref[p]) { osm += byPref[p].osm; gsi += byPref[p].gsi; } });
+      var rate = gsi ? osm / gsi * 100 : null;
+      var x = rg.col * (TILE + GAP), y = rg.row * (TILE + GAP);
+      var rect = svgEl('rect', { x: x, y: y, width: TILE, height: TILE, rx: 10, fill: rate == null ? '#555' : color(rate) });
+      var tt = svgEl('title', {});
+      tt.textContent = rg.name + ': ' + (rate == null ? 'データなし' : rate1(rate) + '%') +
+        '（OSM ' + fmt(osm) + '棟 / 基盤地図情報 ' + fmt(gsi) + '棟）';
+      rect.appendChild(tt);
+      tsvg.appendChild(rect);
+      var name = svgEl('text', { x: x + TILE / 2, y: y + 38, 'text-anchor': 'middle', fill: '#fff',
+        'font-size': 15, 'font-weight': 'bold', 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 3 });
+      name.textContent = rg.name;
+      tsvg.appendChild(name);
+      var val = svgEl('text', { x: x + TILE / 2, y: y + 66, 'text-anchor': 'middle', fill: '#fff',
+        'font-size': 20, 'font-weight': 'bold', 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 3 });
+      val.textContent = rate == null ? '—' : rate1(rate) + '%';
+      tsvg.appendChild(val);
+    });
+    document.getElementById('tilemap').appendChild(tsvg);
 
     function rankRow(i, no) {
       return '<li><span class="rank-no">' + (no + 1) + '</span>' +
@@ -273,7 +396,7 @@
       '集計データ: ' + data.generated + ' 生成（全' + fmt(data.count) + '自治体）';
   }).catch(function () {
     document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
-    document.getElementById('bands').innerHTML = '<p>データを読み込めませんでした。</p>';
+    document.getElementById('pie-legend').innerHTML = '<li>データを読み込めませんでした。</li>';
   });
 })();
 </script>

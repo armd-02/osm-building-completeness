@@ -281,6 +281,23 @@
   .japanmap svg { width: 100%; height: auto; display: block; }
   .japanmap path { cursor: pointer; stroke: rgba(22,24,29,.5); stroke-width: .3; }
   .japanmap path:hover { stroke: #ffffff; stroke-width: .9; }
+
+  .tilemap svg { max-width: none; }
+
+  .pie-wrap { gap: .8em; }
+  .pie-svg { flex-basis: 230px; }
+  .pie-legend { column-gap: .7em; row-gap: .2em; }
+  .pie-legend li { font-size: .78em; gap: .35em; }
+  .chip { flex-basis: .6em; width: .6em; height: .6em; }
+  @media (max-width: 700px) {
+    .pie-svg { flex-basis: 185px; }
+    .pie-legend li { font-size: .68em; gap: .3em; }
+  }
+
+  .dash-col-pie .pie-svg { flex-basis: 230px; }
+  @media (max-width: 700px) {
+    .dash-col-pie .pie-svg { flex-basis: 185px; }
+  }
 </style>
 </head>
 <body>
@@ -317,18 +334,8 @@
 <div class="dash-row3">
 <div class="dash-col-map">
 <h2>全国の状況</h2>
-<div class="japanmap" id="japanmap">
-<svg viewBox="0 0 196 170" width="100%" role="img" aria-label="自治体別カバー率の日本地図">
-<g id="g-main"></g>
-<rect x="0" y="140" width="29.5" height="23.3" fill="#1d2026" stroke="#2e333d"></rect>
-<text x="1" y="135" fill="#9aa5b1" font-size="6.5">沖縄</text>
-<g id="g-oki"></g>
-<rect x="146" y="140" width="46.3" height="22.7" fill="#1d2026" stroke="#2e333d"></rect>
-<text x="147" y="135" fill="#9aa5b1" font-size="6.5">小笠原</text>
-<g id="g-oga"></g>
-</svg>
-</div>
-<p class="note">自治体ごとのカバー率（棟数）で塗り分けています。緑が充実している地域、赤がこれからの地域です。自治体を選ぶと、自治体マップで開きます。</p>
+<div class="tilemap" id="tilemap"></div>
+<p class="note">都道府県ごとに集計したカバー率（棟数）です。緑が充実している地域、赤がこれからの地域です。</p>
 </div>
 <div class="dash-ranks">
 <div class="dash-rank-box">
@@ -519,24 +526,98 @@
     var g = Math.round(170 * Math.min(1, 2 * t));
     return 'rgb(' + r + ',' + g + ',0)';
   }
+  function tileColor(rate) {
+    var c = color(rate).match(/\d+/g).map(Number);
+    var r = Math.min(255, Math.round(c[0] * 1.05 + 12));
+    var g = Math.min(255, Math.round(c[1] * 1.12 + 16));
+    var b = Math.min(255, Math.round(c[2] + 8));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
   var NS = 'http://www.w3.org/2000/svg';
-  fetch('coverage-dashboard.json').then(function (r) { return r.json(); }).then(function (data) {
-    var groups = [document.getElementById('g-main'), document.getElementById('g-oki'), document.getElementById('g-oga')];
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    return e;
+  }
+  fetch('index.json').then(function (r) { return r.json(); }).then(function (data) {
+    var by = {};
     data.items.forEach(function (it) {
-      for (var w = 0; w < 3; w++) {
-        var d = it[3 + w];
-        if (!d) continue;
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', d);
-        p.setAttribute('fill', color(it[2]));
-        p.setAttribute('fill-rule', 'evenodd');
-        var t = document.createElementNS(NS, 'title');
-        t.textContent = it[1] + ' ' + it[2] + '%';
-        p.appendChild(t);
-        p.addEventListener('click', function () { location.href = 'coverage.html?code=' + it[0]; });
-        groups[w].appendChild(p);
-      }
+      var p = it.code.slice(0, 2);
+      if (!by[p]) by[p] = { osm: 0, gsi: 0 };
+      by[p].osm += it.osm_count || 0;
+      by[p].gsi += it.gsi_count || 0;
     });
+    var PREFS = [
+      ['01', '北海道', 8, 0],
+      ['02', '青森', 8, 1],
+      ['03', '岩手', 8, 2],
+      ['04', '宮城', 8, 3],
+      ['05', '秋田', 7, 2],
+      ['06', '山形', 7, 3],
+      ['07', '福島', 8, 4],
+      ['08', '茨城', 8, 5],
+      ['09', '栃木', 8, 6],
+      ['10', '群馬', 7, 6],
+      ['11', '埼玉', 7, 7],
+      ['12', '千葉', 8, 7],
+      ['13', '東京', 7, 8],
+      ['14', '神奈川', 7, 9],
+      ['15', '新潟', 7, 4],
+      ['16', '富山', 6, 4],
+      ['17', '石川', 5, 4],
+      ['18', '福井', 5, 5],
+      ['19', '山梨', 6, 7],
+      ['20', '長野', 7, 5],
+      ['21', '岐阜', 6, 5],
+      ['22', '静岡', 6, 8],
+      ['23', '愛知', 6, 6],
+      ['24', '三重', 5, 7],
+      ['25', '滋賀', 5, 6],
+      ['26', '京都', 4, 6],
+      ['27', '大阪', 4, 7],
+      ['28', '兵庫', 3, 6],
+      ['29', '奈良', 5, 8],
+      ['30', '和歌山', 5, 9],
+      ['31', '鳥取', 2, 6],
+      ['32', '島根', 1, 6],
+      ['33', '広島', 1, 7],
+      ['34', '岡山', 2, 7],
+      ['35', '山口', 0, 7],
+      ['36', '徳島', 3, 8],
+      ['37', '香川', 2, 8],
+      ['38', '愛媛', 1, 8],
+      ['39', '高知', 2, 9],
+      ['40', '福岡', 1, 10],
+      ['41', '佐賀', 0, 10],
+      ['42', '長崎', 0, 11],
+      ['43', '熊本', 1, 11],
+      ['44', '大分', 2, 10],
+      ['45', '宮崎', 2, 11],
+      ['46', '鹿児島', 1, 12],
+      ['47', '沖縄', 0, 12]
+    ];
+    var TILE = 96, GAP = 6;
+    var svg = el('svg', { viewBox: '0 0 ' + (9 * (TILE + GAP) - GAP) + ' ' + (13 * (TILE + GAP) - GAP), width: '100%' });
+    PREFS.forEach(function (pf) {
+      var agg = by[pf[0]];
+      var rate = agg && agg.gsi ? agg.osm / agg.gsi * 100 : null;
+      var x = pf[2] * (TILE + GAP), y = pf[3] * (TILE + GAP);
+      var rect = el('rect', { x: x, y: y, width: TILE, height: TILE, rx: 10,
+        fill: rate == null ? '#555' : tileColor(rate), stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 1 });
+      var tt = el('title', {});
+      tt.textContent = pf[1] + ' ' + (rate == null ? 'データなし' : rate.toFixed(1) + '%');
+      rect.appendChild(tt);
+      svg.appendChild(rect);
+      var t1 = el('text', { x: x + TILE / 2, y: y + 37, 'text-anchor': 'middle', fill: '#ffffff',
+        'font-size': 23, 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
+      t1.textContent = pf[1];
+      svg.appendChild(t1);
+      var t2 = el('text', { x: x + TILE / 2, y: y + 68, 'text-anchor': 'middle', fill: '#ffffff',
+        'font-size': 29, 'font-weight': 'bold', 'paint-order': 'stroke', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 });
+      t2.textContent = rate == null ? '—' : (Math.round(rate * 10) / 10) + '%';
+      svg.appendChild(t2);
+    });
+    document.getElementById('tilemap').appendChild(svg);
   }).catch(function () {});
 })();
 </script>

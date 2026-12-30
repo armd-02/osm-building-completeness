@@ -326,6 +326,3 @@ def build_mesh():
 if __name__ == "__main__":
     build_municipality()
     build_mesh()
-    import subprocess, sys
-    subprocess.run([sys.executable, "make_dashboard_geojson.py"],
-                   check=False)

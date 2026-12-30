@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>建物カバー率の変遷 - OpenStreetMap 建物マッピング率集計</title>
+<title>データ変遷 - OpenStreetMap 建物マッピング率集計</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="p-history p-flow">
@@ -16,7 +16,7 @@
     <a href="index.html">トップ</a>
     <a href="coverage.html">自治体</a>
     <a href="mesh-coverage.html">2kmメッシュ</a>
-    <a href="history.html" class="active">変遷</a>
+    <a href="history.html" class="active">データ変遷</a>
     <a href="list.html">データ一覧</a>
   </nav>
 </header>
@@ -109,7 +109,7 @@
       }
       if (i % labelEvery === 0 || i === data.length - 1) {
         svg.appendChild(el('text', { x: x + bw / 2, y: PT + ih + 20, 'text-anchor': 'middle',
-          fill: '#9aa5b1', 'font-size': 11 }, d.at.slice(5, 10).replace('-', '/')));
+          fill: '#9aa5b1', 'font-size': 11 }, d.at.slice(0, 10).replace(/-/g, '/')));
       }
     });
     box.appendChild(svg);

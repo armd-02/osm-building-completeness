@@ -80,6 +80,55 @@
   }
   var initView = parseViewHash();
   if (initView) map.setView([initView.lat, initView.lng], initView.z);
+
+  // Keep the address bar pointing at the current view, so
+  // the URL can be copied or shared as-is at any moment.
+  function syncUrlHash() {
+    var c = map.getCenter();
+    history.replaceState(null, '', location.pathname + location.search +
+      '#' + map.getZoom() + '/' + c.lat.toFixed(5) + '/' + c.lng.toFixed(5));
+  }
+  map.on('moveend', syncUrlHash);
+  syncUrlHash();
+  var shareCtl = L.control({ position: 'bottomleft' });
+  shareCtl.onAdd = function () {
+    var b = L.DomUtil.create('button', 'share-btn');
+    b.type = 'button';
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8 14.8 6.7M8.2 13.2l6.6 4.1"/></svg><span>共有</span>';
+    L.DomEvent.on(b, 'click', function (e) {
+      L.DomEvent.stop(e);
+      var url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          var s = b.querySelector('span');
+          s.textContent = 'コピーしました';
+          setTimeout(function () { s.textContent = '共有'; }, 1600);
+        }).catch(function () { window.prompt('URLをコピーしてください', url); });
+      } else {
+        window.prompt('URLをコピーしてください', url);
+      }
+    });
+    return b;
+  };
+  shareCtl.addTo(map);
+
+  // Mirror the open popup's municipality into ?code= so a
+  // shared URL reopens the same popup.
+  function setCodeParam(code) {
+    var u = new URL(location.href);
+    if (code) u.searchParams.set('code', code);
+    else u.searchParams.delete('code');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+  map.on('popupopen', function (e) {
+    var src = e.popup && e.popup._source;
+    var code = src && src.feature && src.feature.properties &&
+      src.feature.properties.code;
+    if (code) setCodeParam(code);
+  });
+  map.on('popupclose', function () { setCodeParam(null); });
   var viewLink = document.querySelector('nav.main a[href="mesh-coverage.html"]');
   if (viewLink) viewLink.addEventListener('click', function () {
     var c = map.getCenter();
@@ -182,7 +231,7 @@
       byCode[target].openPopup();
     }
     var pref = new URLSearchParams(location.search).get('pref');
-    if (!target && pref) {
+    if (!target && pref && !initView) {
       var prefs = pref.split(',');
       var pb = null;
       Object.keys(byCode).forEach(function (code) {

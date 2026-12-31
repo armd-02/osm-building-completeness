@@ -124,6 +124,27 @@ def biwa_geom():
     return _biwa
 
 
+def drop_specks(geom):
+    """Drop polygon parts under 0.01 km2.
+
+    The land clip leaves coastline slivers (tens to hundreds
+    of m2) around islands and shores; at map scale they read
+    as garbage specks. Real islets are far larger.
+    """
+    if geom.geom_type != "MultiPolygon":
+        return geom
+    import math
+    from shapely.geometry import MultiPolygon
+    lat = geom.centroid.y
+    min_deg2 = 0.01 / (111.32 * 111.32 * math.cos(math.radians(lat)))
+    parts = [p for p in geom.geoms if p.area >= min_deg2]
+    if not parts:
+        parts = [max(geom.geoms, key=lambda p: p.area)]
+    if len(parts) == 1:
+        return parts[0]
+    return MultiPolygon(parts)
+
+
 def build_municipality():
     features = []
     n_rate = 0
@@ -149,6 +170,7 @@ def build_municipality():
         simp = clipped.simplify(0.0005, preserve_topology=True)
         if not simp.is_empty:
             clipped = simp
+        clipped = drop_specks(clipped)
         geom = round_geom(mapping(clipped))
         props = {
             "code": code,

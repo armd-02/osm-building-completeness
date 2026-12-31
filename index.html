@@ -93,6 +93,7 @@
 <section id="block-sheet" aria-label="ブロックの都道府県別内訳">
   <div class="sheet-head"><span class="sheet-title" id="block-title"></span><button id="block-close" type="button" aria-label="閉じる">×</button></div>
   <div id="block-body"></div>
+  <a id="block-open" class="blk-open" href="#">自治体カバー率マップを開く</a>
 </section>
 <script>
 (function () {
@@ -225,13 +226,14 @@
     rows.sort(function (a, b) {
       return (a.rate == null ? -1 : a.rate) - (b.rate == null ? -1 : b.rate);
     });
+    document.getElementById('block-open').href =
+      'coverage.html?pref=' + bl[1].join(',');
     document.getElementById('block-body').innerHTML = rows.map(function (r) {
       return '<div class="blk-row"><span class="blk-name">' + r.name + '</span>' +
         '<span class="blk-rate" style="color:' +
         (r.rate == null ? '#9aa7b4' : color(r.rate)) + '">' +
         (r.rate == null ? '—' : rate1(r.rate) + '%') + '</span>' +
-        '<span class="rank-sub">(' + fmt(r.osm) + ' / ' + fmt(r.gsi) + ')</span>' +
-        '<a class="blk-btn" href="coverage.html?pref=' + r.code + '">地図で見る</a></div>';
+        '<span class="rank-sub">(' + fmt(r.osm) + ' / ' + fmt(r.gsi) + ')</span></div>';
     }).join('');
     blockSheet.classList.add('open');
     blockBackdrop.classList.add('open');

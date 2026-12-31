@@ -183,9 +183,10 @@
     }
     var pref = new URLSearchParams(location.search).get('pref');
     if (!target && pref) {
+      var prefs = pref.split(',');
       var pb = null;
       Object.keys(byCode).forEach(function (code) {
-        if (code.indexOf(pref) === 0) {
+        if (prefs.indexOf(code.slice(0, 2)) >= 0) {
           var lb = byCode[code].getBounds();
           pb = pb ? pb.extend(lb) : lb;
         }

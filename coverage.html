@@ -90,29 +90,22 @@
   }
   map.on('moveend', syncUrlHash);
   syncUrlHash();
-  var shareCtl = L.control({ position: 'bottomleft' });
-  shareCtl.onAdd = function () {
-    var b = L.DomUtil.create('button', 'share-btn');
-    b.type = 'button';
-    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8 14.8 6.7M8.2 13.2l6.6 4.1"/></svg><span>共有</span>';
-    L.DomEvent.on(b, 'click', function (e) {
-      L.DomEvent.stop(e);
-      var url = location.href;
-      if (navigator.share) {
-        navigator.share({ title: document.title, url: url }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          var s = b.querySelector('span');
+  function shareCurrent(btn) {
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        var s = btn.querySelector('span');
+        if (s) {
           s.textContent = 'コピーしました';
           setTimeout(function () { s.textContent = '共有'; }, 1600);
-        }).catch(function () { window.prompt('URLをコピーしてください', url); });
-      } else {
-        window.prompt('URLをコピーしてください', url);
-      }
-    });
-    return b;
-  };
-  shareCtl.addTo(map);
+        }
+      }).catch(function () { window.prompt('URLをコピーしてください', url); });
+    } else {
+      window.prompt('URLをコピーしてください', url);
+    }
+  }
 
   // Mirror the open popup's municipality into ?code= so a
   // shared URL reopens the same popup.
@@ -176,14 +169,22 @@
     var zoom = Math.max(9, Math.min(15, map.getBoundsZoom(bounds)));
     var osmUrl = 'https://www.openstreetmap.org/#map=' + zoom + '/' +
       center.lat.toFixed(5) + '/' + center.lng.toFixed(5);
-    layer.bindPopup('<strong>' + escapeHtml(name) + '</strong><br>' +
-      'OSM棟数: ' + number(p.osm_count, ' 棟') + '<br>' +
-      '基盤地図情報棟数: ' + number(p.gsi_count, ' 棟') + '<br>' +
-      'カバー率（棟数）: ' + number(p.rate_count, '%') + '<br>' +
-      'カバー率（面積）: ' + number(p.rate_area, '%') + '<br>' +
-      'OSMデータ取得日: ' + (p.osm_updated || 'データなし') + '<br>' +
-      '基盤地図情報データ日付: ' + dateRange(p.gsi_date_from, p.gsi_date_to) +
-      '<a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>');
+    layer.bindPopup('<table class="pop-t">' +
+      '<tr><th colspan="2" class="pop-name">' + escapeHtml(name) + '</th></tr>' +
+      '<tr><th>OSM棟数</th><td>' + number(p.osm_count, ' 棟') + '</td></tr>' +
+      '<tr><th>基盤地図情報棟数</th><td>' + number(p.gsi_count, ' 棟') + '</td></tr>' +
+      '<tr><th>カバー率（棟数）</th><td>' + number(p.rate_count, '%') + '</td></tr>' +
+      '<tr><th>カバー率（面積）</th><td>' + number(p.rate_area, '%') + '</td></tr>' +
+      '<tr><th>OSMデータ取得日</th><td>' + (p.osm_updated || 'データなし') + '</td></tr>' +
+      '<tr><th>基盤地図情報データ日付</th><td>' + dateRange(p.gsi_date_from, p.gsi_date_to) + '</td></tr>' +
+      '</table>' +
+      '<div class="pop-actions"><a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>' +
+      '<button type="button" class="share-btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8 14.8 6.7M8.2 13.2l6.6 4.1"/></svg><span>共有</span></button></div>');
+    layer.on('popupopen', function (e) {
+      var el = e.popup.getElement();
+      var btn = el && el.querySelector('.share-btn-p');
+      if (btn) btn.addEventListener('click', function () { shareCurrent(btn); });
+    });
   }
   var legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {

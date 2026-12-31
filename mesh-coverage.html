@@ -91,29 +91,22 @@
   }
   map.on('moveend', syncUrlHash);
   syncUrlHash();
-  var shareCtl = L.control({ position: 'bottomleft' });
-  shareCtl.onAdd = function () {
-    var b = L.DomUtil.create('button', 'share-btn');
-    b.type = 'button';
-    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8 14.8 6.7M8.2 13.2l6.6 4.1"/></svg><span>共有</span>';
-    L.DomEvent.on(b, 'click', function (e) {
-      L.DomEvent.stop(e);
-      var url = location.href;
-      if (navigator.share) {
-        navigator.share({ title: document.title, url: url }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          var s = b.querySelector('span');
+  function shareCurrent(btn) {
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        var s = btn.querySelector('span');
+        if (s) {
           s.textContent = 'コピーしました';
           setTimeout(function () { s.textContent = '共有'; }, 1600);
-        }).catch(function () { window.prompt('URLをコピーしてください', url); });
-      } else {
-        window.prompt('URLをコピーしてください', url);
-      }
-    });
-    return b;
-  };
-  shareCtl.addTo(map);
+        }
+      }).catch(function () { window.prompt('URLをコピーしてください', url); });
+    } else {
+      window.prompt('URLをコピーしてください', url);
+    }
+  }
   var viewLink = document.querySelector('nav.main a[href="coverage.html"]');
   if (viewLink) viewLink.addEventListener('click', function () {
     var c = map.getCenter();
@@ -250,7 +243,13 @@
       '<tr><th></th><td><a href="' + josmUrl + '" target="_blank" rel="noopener">遠隔制御（JOSMなど）</a></td></tr>' +
       '<tr><th></th><td><a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a></td></tr>' +
       '</table>' +
-      '<a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>');
+      '<div class="pop-actions"><a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>' +
+      '<button type="button" class="share-btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8 14.8 6.7M8.2 13.2l6.6 4.1"/></svg><span>共有</span></button></div>');
+    layer.on('popupopen', function (e) {
+      var el = e.popup.getElement();
+      var btn = el && el.querySelector('.share-btn-p');
+      if (btn) btn.addEventListener('click', function () { shareCurrent(btn); });
+    });
   }
   var legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {

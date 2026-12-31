@@ -219,18 +219,19 @@
     document.getElementById('block-title').textContent = bl[0] + 'の内訳';
     var rows = bl[1].map(function (p) {
       var d = by[p] || { osm: 0, gsi: 0 };
-      return { name: PREF_NAMES[p] || p, osm: d.osm, gsi: d.gsi,
+      return { code: p, name: PREF_NAMES[p] || p, osm: d.osm, gsi: d.gsi,
                rate: d.gsi ? d.osm / d.gsi * 100 : null };
     });
     rows.sort(function (a, b) {
       return (a.rate == null ? -1 : a.rate) - (b.rate == null ? -1 : b.rate);
     });
     document.getElementById('block-body').innerHTML = rows.map(function (r) {
-      return '<div class="blk-row"><span class="blk-name">' + r.name + '</span>' +
+      return '<a class="blk-row" href="coverage.html?pref=' + r.code + '"><span class="blk-name">' + r.name + '</span>' +
         '<span class="blk-rate" style="color:' +
         (r.rate == null ? '#9aa7b4' : color(r.rate)) + '">' +
         (r.rate == null ? '—' : rate1(r.rate) + '%') + '</span>' +
-        '<span class="rank-sub">(' + fmt(r.osm) + ' / ' + fmt(r.gsi) + ')</span></div>';
+        '<span class="rank-sub">(' + fmt(r.osm) + ' / ' + fmt(r.gsi) + ')</span>' +
+        '<span class="blk-go">›</span></a>';
     }).join('');
     blockSheet.classList.add('open');
     blockBackdrop.classList.add('open');

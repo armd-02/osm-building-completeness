@@ -181,6 +181,17 @@
       map.fitBounds(byCode[target].getBounds().pad(0.15));
       byCode[target].openPopup();
     }
+    var pref = new URLSearchParams(location.search).get('pref');
+    if (!target && pref) {
+      var pb = null;
+      Object.keys(byCode).forEach(function (code) {
+        if (code.indexOf(pref) === 0) {
+          var lb = byCode[code].getBounds();
+          pb = pb ? pb.extend(lb) : lb;
+        }
+      });
+      if (pb) map.fitBounds(pb.pad(0.05));
+    }
   }).catch(function () {
     document.getElementById('status').textContent = '自治体別データを読み込めませんでした。';
     done();

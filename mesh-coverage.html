@@ -71,6 +71,22 @@
     minZoom: 5
   });
   map.fitBounds([[31.0, 129.0], [45.6, 146.0]]);
+
+  // Keep the view when switching maps: read it from the URL
+  // hash (#zoom/lat/lng); the nav link to the other map
+  // carries the live view over.
+  function parseViewHash() {
+    var m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    return m ? { z: +m[1], lat: +m[2], lng: +m[3] } : null;
+  }
+  var initView = parseViewHash();
+  if (initView) map.setView([initView.lat, initView.lng], initView.z);
+  var viewLink = document.querySelector('nav.main a[href="coverage.html"]');
+  if (viewLink) viewLink.addEventListener('click', function () {
+    var c = map.getCenter();
+    viewLink.href = 'coverage.html#' + map.getZoom() + '/' +
+      c.lat.toFixed(5) + '/' + c.lng.toFixed(5);
+  });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);

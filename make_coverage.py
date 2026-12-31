@@ -105,6 +105,25 @@ def round_geom(geom_dict, ndigits=4):
     return geom_dict
 
 
+_biwa = None
+
+
+def biwa_geom():
+    """Lake Biwa polygon (biwa.geojson, from OpenStreetMap).
+
+    The lakeside municipalities' boundaries include the lake
+    surface, so the map paints over the lake. Cut it out.
+    Only Biwa is handled, per the site owner's call.
+    """
+    global _biwa
+    if _biwa is None:
+        path = os.path.join(HERE, "biwa.geojson")
+        if os.path.exists(path):
+            data = json.load(open(path))
+            _biwa = shape(data["features"][0]["geometry"])
+    return _biwa
+
+
 def build_municipality():
     features = []
     n_rate = 0
@@ -124,6 +143,9 @@ def build_municipality():
         clipped = land_clip(geom)
         if clipped is None or clipped.is_empty:
             clipped = geom
+        lake = biwa_geom()
+        if lake is not None and clipped.intersects(lake):
+            clipped = clipped.difference(lake)
         simp = clipped.simplify(0.0005, preserve_topology=True)
         if not simp.is_empty:
             clipped = simp
@@ -171,8 +193,10 @@ def build_municipality():
 
 def build_mesh():
     osm_cells = {}  # "ilat,ilon" -> [count, area]
+    osm_dates = {}  # "ilat,ilon" -> [earliest, latest] aggregation date
     for path in sorted(glob.glob(os.path.join(HERE, "by-code", "*.json"))):
         osm = json.load(open(path))
+        upd = osm.get("updated")
         for key, (cnt, area) in osm.get("mesh", {}).items():
             cell = osm_cells.get(key)
             if cell is None:
@@ -180,8 +204,36 @@ def build_mesh():
             else:
                 cell[0] += cnt
                 cell[1] += area
+            if upd:
+                rng = osm_dates.get(key)
+                if rng is None:
+                    osm_dates[key] = [upd, upd]
+                else:
+                    if upd < rng[0]:
+                        rng[0] = upd
+                    if upd > rng[1]:
+                        rng[1] = upd
     print(f"mesh: {len(osm_cells)} OSM cells; tallying FGD cells...")
+    # FGD package date per secondary mesh, from the inner ZIP
+    # names in fgd/ (same source as fgd_dates_by_code.py).
+    import re
+    import zipfile
+    mesh_dates = {}
+    pat = re.compile(r"FG-GML-(\d{6})-(?:ALL|11)-(\d{8})\.zip")
+    for zpath in glob.glob(os.path.join(HERE, "fgd", "*.zip")):
+        try:
+            with zipfile.ZipFile(zpath) as z:
+                names = z.namelist()
+        except Exception:
+            continue
+        for nm in names:
+            m = pat.search(nm)
+            if m:
+                d = m.group(2)
+                mesh_dates[m.group(1)] = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+    print(f"mesh: FGD dates for {len(mesh_dates)} meshes")
     fgd_cells = {}
+    fgd_dates = {}
     with gzip.open(os.path.join(HERE, "buildings.csv.gz"), "rt") as f:
         f.readline()
         for line in f:
@@ -196,6 +248,9 @@ def build_mesh():
             else:
                 cell[0] += 1
                 cell[1] += float(parts[3])
+            dt = mesh_dates.get(parts[0])
+            if dt is not None:
+                fgd_dates[key] = dt
     print(f"mesh: {len(fgd_cells)} FGD cells")
     from shapely.geometry import box as shapely_box
     features = []
@@ -220,11 +275,19 @@ def build_mesh():
             continue
         cnt, area = osm_cells.get(key, [0, 0.0])
         props = {"count": cnt}
+        od = osm_dates.get(key)
+        if od is not None:
+            props["osm_date_from"] = od[0]
+            props["osm_date_to"] = od[1]
         g = fgd_cells.get(key)
         if g is not None:
             props["gsi_count"] = g[0]
             props["rate_count"] = rate(cnt, g[0])
             props["rate_area"] = rate(area, g[1])
+            gd = fgd_dates.get(key)
+            if gd is not None:
+                props["gsi_date_from"] = gd
+                props["gsi_date_to"] = gd
             n_rate += 1
         features.append({
             "type": "Feature",
@@ -279,14 +342,27 @@ def build_mesh():
         ilat, ilon = (int(x) for x in key.split(","))
         gkey = (ilat // 5 * 5, ilon // 5 * 5)
         cnt, area = osm_cells.get(key, [0, 0.0])
-        acc = groups.setdefault(gkey, [0, 0.0, 0, 0.0, False])
+        acc = groups.setdefault(gkey, [0, 0.0, 0, 0.0, False,
+                                       None, None, None, None])
         acc[0] += cnt
         acc[1] += area
+        od = osm_dates.get(key)
+        if od is not None:
+            if acc[5] is None or od[0] < acc[5]:
+                acc[5] = od[0]
+            if acc[6] is None or od[1] > acc[6]:
+                acc[6] = od[1]
         g = fgd_cells.get(key)
         if g is not None:
             acc[2] += g[0]
             acc[3] += g[1]
             acc[4] = True
+            gd = fgd_dates.get(key)
+            if gd is not None:
+                if acc[7] is None or gd < acc[7]:
+                    acc[7] = gd
+                if acc[8] is None or gd > acc[8]:
+                    acc[8] = gd
     grey_groups = set()
     for code in land:
         ilat0 = int(code[:2]) * 40 + int(code[4]) * 5
@@ -310,10 +386,16 @@ def build_mesh():
         if not simp.is_empty:
             clipped = simp
         props = {"count": acc[0]}
+        if acc[5] is not None:
+            props["osm_date_from"] = acc[5]
+            props["osm_date_to"] = acc[6]
         if acc[4]:
             props["gsi_count"] = acc[2]
             props["rate_count"] = rate(acc[0], acc[2])
             props["rate_area"] = rate(acc[1], acc[3])
+            if acc[7] is not None:
+                props["gsi_date_from"] = acc[7]
+                props["gsi_date_to"] = acc[8]
         ofeatures.append({"type": "Feature",
                           "geometry": round_geom(mapping(clipped), 5),
                           "properties": props})

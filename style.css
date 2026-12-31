@@ -259,3 +259,8 @@ header nav.main a svg { display: block; }
 #about-btn svg, .p-map .about-btn svg { vertical-align: -2px; margin-right: .35em; }
 .p-index .dash-map2 { position: relative; }
 .p-index .map-attr { position: absolute; right: .6em; bottom: .45em; font-size: .68em; color: #93a1af; background: rgba(29, 32, 38, .65); padding: .1em .5em; border-radius: 6px; pointer-events: none; }
+.p-meshcov .pop-t { border-collapse: collapse; width: 100%; margin-bottom: .55em; }
+.p-meshcov .pop-t th, .p-meshcov .pop-t td { padding: .3em .5em; border-bottom: 1px solid #2e333d; font-size: 13px; }
+.p-meshcov .pop-t th { text-align: left; font-weight: normal; color: #9fb0c0; white-space: nowrap; padding-left: 0; }
+.p-meshcov .pop-t td { text-align: right; white-space: nowrap; padding-right: 0; }
+.p-meshcov .pop-t tr:last-child th, .p-meshcov .pop-t tr:last-child td { border-bottom: none; }

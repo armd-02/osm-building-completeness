@@ -213,10 +213,10 @@
       '<tr><th>カバー率（面積）</th><td>' + number(p.rate_area, '%') + '</td></tr>' +
       '<tr><th>OSMデータ取得日</th><td>' + dateRange(p.osm_date_from, p.osm_date_to) + '</td></tr>' +
       '<tr><th>基盤地図情報データ日付</th><td>' + dateRange(p.gsi_date_from, p.gsi_date_to) + '</td></tr>' +
+      '<tr><th>編集</th><td><a href="' + idUrl + '" target="_blank" rel="noopener">iD（OSM標準編集）</a></td></tr>' +
+      '<tr><th></th><td><a href="' + josmUrl + '" target="_blank" rel="noopener">遠隔制御（JOSMなど）</a></td></tr>' +
+      '<tr><th></th><td><a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a></td></tr>' +
       '</table>' +
-      '編集: <a href="' + idUrl + '" target="_blank" rel="noopener">iD（OSM標準編集）</a><br>' +
-      '編集: <a href="' + josmUrl + '" target="_blank" rel="noopener">遠隔制御（JOSMなど）</a><br>' +
-      '編集: <a href="' + rapidUrl + '" target="_blank" rel="noopener">Plateau RapiD</a>' +
       '<a class="popup-btn" href="' + osmUrl + '" target="_blank" rel="noopener">OpenStreetMap で開く</a>');
   }
   var legend = L.control({ position: 'bottomright' });

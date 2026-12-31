@@ -226,12 +226,12 @@
       return (a.rate == null ? -1 : a.rate) - (b.rate == null ? -1 : b.rate);
     });
     document.getElementById('block-body').innerHTML = rows.map(function (r) {
-      return '<a class="blk-row" href="coverage.html?pref=' + r.code + '"><span class="blk-name">' + r.name + '</span>' +
+      return '<div class="blk-row"><span class="blk-name">' + r.name + '</span>' +
         '<span class="blk-rate" style="color:' +
         (r.rate == null ? '#9aa7b4' : color(r.rate)) + '">' +
         (r.rate == null ? '—' : rate1(r.rate) + '%') + '</span>' +
         '<span class="rank-sub">(' + fmt(r.osm) + ' / ' + fmt(r.gsi) + ')</span>' +
-        '<span class="blk-go">›</span></a>';
+        '<a class="blk-btn" href="coverage.html?pref=' + r.code + '">地図で見る</a></div>';
     }).join('');
     blockSheet.classList.add('open');
     blockBackdrop.classList.add('open');

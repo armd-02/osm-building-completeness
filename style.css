@@ -250,14 +250,15 @@ body.p-map header { flex: none; }
 /* ダッシュボード: ブロック内訳シート */
 .p-index .blk { cursor: pointer; }
 .p-index .blk:hover rect { stroke: #7db3e8; }
-.p-index .blk-row { display: flex; align-items: baseline; gap: .7em;
+.p-index .blk-row { display: flex; align-items: center; gap: .7em;
   padding: .5em 0; border-bottom: 1px solid #333a45; }
 .p-index .blk-row:last-child { border-bottom: none; }
 .p-index .blk-name { flex: 0 0 5.5em; }
 .p-index .blk-rate { font-weight: bold; font-size: 1.15em; }
-.p-index a.blk-row { color: inherit; text-decoration: none; cursor: pointer; }
-.p-index a.blk-row:hover { background: #232833; }
-.p-index .blk-go { margin-left: auto; color: #7db3e8; font-size: 1.2em; }
+.p-index .blk-btn { margin-left: auto; background: #2b6cb0; color: #fff;
+  text-decoration: none; padding: .32em .85em; border-radius: 8px;
+  font-size: .85em; white-space: nowrap; }
+.p-index .blk-btn:hover { background: #3578c2; }
 header nav.main a svg { display: block; }
 #about-btn svg, .p-map .about-btn svg { vertical-align: -2px; margin-right: .35em; }
 .p-index .dash-map2 { position: relative; }

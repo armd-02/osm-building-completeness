@@ -292,3 +292,29 @@ header nav.main a svg { display: block; }
 .p-map .pop-t td { text-align: right; white-space: nowrap; padding-right: 0; }
 .p-map .pop-t tr:last-child th, .p-map .pop-t tr:last-child td { border-bottom: none; }
 .p-map .pop-t th.pop-name { color: #e6e6e6; font-weight: bold; font-size: 14px; }
+
+/* Municipality map: name labels + in-view list (coverage.html) */
+.muni-label { background: none; border: none; }
+.muni-label span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  white-space: nowrap; font-size: 12px; color: #fff; pointer-events: none;
+  text-shadow: 0 0 3px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.9); }
+.p-cov #mapwrap { display: flex; }
+.p-cov #map { flex: 1 1 auto; min-width: 0; }
+#side-list { flex: 0 0 300px; width: 300px; background: #1d2026; border-left: 1px solid #333a45;
+  display: flex; flex-direction: column; min-height: 0; }
+#side-list[hidden] { display: none; }
+.sl-head { display: flex; align-items: center; justify-content: space-between;
+  padding: .5em .7em; font-weight: bold; border-bottom: 1px solid #333a45; }
+#sl-close { display: none; background: #23262d; color: #e6e6e6; border: 1px solid #4a5568;
+  border-radius: 8px; width: 2em; height: 2em; font-size: 1em; line-height: 1; cursor: pointer; }
+.sl-body { overflow-y: auto; }
+.sl-t { width: 100%; border-collapse: collapse; font-size: .9em; }
+.sl-t th, .sl-t td { padding: .35em .6em; border-bottom: 1px solid #2a2f38; text-align: right; white-space: nowrap; }
+.sl-t th:first-child, .sl-t td:first-child { text-align: left; white-space: normal; }
+.sl-t tbody tr { cursor: pointer; }
+.sl-t tbody tr:hover { background: #2d3138; }
+@media (max-width: 700px) {
+  .p-cov #mapwrap { flex-direction: column; }
+  #side-list { flex: 0 0 42%; width: auto; border-left: none; border-top: 1px solid #333a45; }
+  #sl-close { display: block; }
+}

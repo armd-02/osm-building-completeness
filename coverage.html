@@ -40,6 +40,10 @@
 <div id="mapwrap">
   <div id="map"></div>
   <div id="loading"><div class="spinner" aria-hidden="true"></div><div>データを読み込んでいます…</div></div>
+  <aside id="side-list" hidden aria-label="表示範囲の自治体">
+    <div class="sl-head"><span id="sl-title">表示範囲の自治体</span><button id="sl-close" type="button" aria-label="リストを閉じる">×</button></div>
+    <div class="sl-body"><table class="sl-t"><thead><tr><th>自治体名</th><th>OSM棟数</th><th>カバー率</th></tr></thead><tbody id="sl-rows"></tbody></table></div>
+  </aside>
 </div>
 <div id="sheet-backdrop"></div>
 <footer id="sheet">
@@ -228,6 +232,70 @@
   };
   legend.addTo(map);
 
+  // Municipality name labels and the in-view list, both from
+  // zoom 10 up. Labels only go on polygons wide enough on
+  // screen to hold the name. The list is a side panel on
+  // desktop and a bottom sheet on phones, where it can be
+  // closed until the next zoom-in from below the threshold.
+  var LABEL_MIN_ZOOM = 10;
+  var labelLayer = L.layerGroup().addTo(map);
+  var sideList = document.getElementById('side-list');
+  var slRows = document.getElementById('sl-rows');
+  var slTitle = document.getElementById('sl-title');
+  var listClosed = false;
+  document.getElementById('sl-close').addEventListener('click', function () {
+    listClosed = true;
+    updateOverlays();
+  });
+  slRows.addEventListener('click', function (e) {
+    var tr = e.target.closest ? e.target.closest('tr[data-code]') : null;
+    if (!tr) return;
+    var layer = byCode[tr.getAttribute('data-code')];
+    if (layer) map.panTo(layer.getBounds().getCenter());
+  });
+  function updateOverlays() {
+    var z = map.getZoom();
+    if (z < LABEL_MIN_ZOOM) listClosed = false;
+    labelLayer.clearLayers();
+    var vis = [];
+    if (z >= LABEL_MIN_ZOOM) {
+      var vb = map.getBounds();
+      municipalities.eachLayer(function (layer) {
+        var b = layer.getBounds();
+        if (b.intersects(vb)) vis.push({ layer: layer, bounds: b, p: layer.feature.properties || {} });
+      });
+      vis.map(function (v) {
+        var nw = map.latLngToContainerPoint(v.bounds.getNorthWest());
+        var se = map.latLngToContainerPoint(v.bounds.getSouthEast());
+        return { v: v, w: Math.abs(se.x - nw.x) };
+      }).filter(function (it) {
+        var name = it.v.p.name || '';
+        return it.w >= Math.max(44, name.length * 13);
+      }).sort(function (a, b) { return b.w - a.w; }).slice(0, 120)
+      .forEach(function (it) {
+        L.marker(it.v.bounds.getCenter(), { interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'muni-label', iconSize: [0, 0],
+            html: '<span>' + escapeHtml(it.v.p.name || '') + '</span>' }) }).addTo(labelLayer);
+      });
+    }
+    var showList = z >= LABEL_MIN_ZOOM && !listClosed && vis.length > 0;
+    if (showList) {
+      var sorted = vis.slice().sort(function (a, b) {
+        return String(a.p.code || '') < String(b.p.code || '') ? -1 : 1;
+      });
+      slTitle.textContent = '表示範囲の自治体（' + sorted.length + '件）';
+      slRows.innerHTML = sorted.map(function (v) {
+        return '<tr data-code="' + escapeHtml(v.p.code || '') + '"><td>' +
+          escapeHtml(v.p.name || '') + '</td><td>' + number(v.p.osm_count, '') +
+          '</td><td>' + number(v.p.rate_count, '%') + '</td></tr>';
+      }).join('');
+    }
+    var wasHidden = sideList.hidden;
+    sideList.hidden = !showList;
+    if (wasHidden !== sideList.hidden) map.invalidateSize();
+  }
+  map.on('moveend', updateOverlays);
+
   var sheet = document.getElementById('sheet');
   var backdrop = document.getElementById('sheet-backdrop');
   function openSheet() { sheet.classList.add('open'); backdrop.classList.add('open');
@@ -263,6 +331,7 @@
     if (!data || data.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('不正な形式');
     municipalities.addData(data);
     done();
+    updateOverlays();
     var target = new URLSearchParams(location.search).get('code');
     if (target && byCode[target]) {
       if (!requestedBounds) map.fitBounds(byCode[target].getBounds().pad(0.15));

@@ -191,6 +191,36 @@
     backdrop.classList.remove('open');
     syncSheetLock();
   }
+  var municipalityFeatures;
+  async function municipalityBounds(code) {
+    if (!municipalityFeatures) {
+      municipalityFeatures = fetch('coverage-municipality.geojson').then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (geojson) {
+        return new Map(geojson.features.map(function (feature) {
+          return [String(feature.properties.code), feature.geometry.coordinates];
+        }));
+      }).catch(function (error) {
+        municipalityFeatures = null;
+        throw error;
+      });
+    }
+    var coordinates = (await municipalityFeatures).get(String(code));
+    if (!coordinates) throw new Error('Missing geometry');
+    var bounds = [180, 90, -180, -90];
+    function extend(ring) {
+      if (typeof ring[0] === 'number') {
+        bounds = [Math.min(bounds[0], ring[0]), Math.min(bounds[1], ring[1]),
+          Math.max(bounds[2], ring[0]), Math.max(bounds[3], ring[1])];
+      } else {
+        ring.forEach(extend);
+      }
+    }
+    extend(coordinates);
+    if (!osmAreaLinks.parseBounds(bounds.join(','))) throw new Error('Invalid geometry');
+    return bounds;
+  }
   function openSheet(it) {
     var vals = [
       it.code, it.name,
@@ -202,16 +232,31 @@
     sheetTitle.textContent = it.name + '（' + it.code + '）';
     document.getElementById('sheet-map-link').href =
       'coverage.html?code=' + encodeURIComponent(it.code);
-    var report = document.querySelector('#sheet-recent');
-    if (!report) {
-      report = document.createElement('a');
-      report.id = 'sheet-recent';
-      report.target = '_blank';
-      report.rel = 'noopener noreferrer';
-      report.textContent = '都道府県の最近の更新を見る';
-      document.getElementById('sheet-map-link').after(report);
-    }
-    report.href = 'https://armd-02.github.io/osm-whatsnew-japan/details.html?prefecture=' + encodeURIComponent(it.code.slice(0, 2));
+    var previousMenu = document.querySelector('#sheet-area-links');
+    if (previousMenu) previousMenu.remove();
+    var menu = document.createElement('details');
+    menu.id = 'sheet-area-links';
+    menu.className = 'osm-area-links';
+    var summary = document.createElement('summary');
+    summary.textContent = 'この自治体をもっと調べる';
+    var content = document.createElement('div');
+    content.setAttribute('aria-live', 'polite');
+    menu.append(summary, content);
+    document.getElementById('sheet-map-link').after(menu);
+    menu.addEventListener('toggle', async function () {
+      if (!menu.open || content.querySelector('a')) return;
+      content.textContent = '自治体の範囲を読み込んでいます…';
+      try {
+        var bounds = await municipalityBounds(it.code);
+        var view = {lon: (bounds[0] + bounds[2]) / 2, lat: (bounds[1] + bounds[3]) / 2,
+          zoom: 9, bbox: bounds};
+        content.replaceChildren(...['whats', 'ecv', 'time'].map(function (service) {
+          return osmAreaLinks.link(service, function () { return view; });
+        }));
+      } catch (error) {
+        content.textContent = '自治体の範囲を読み込めませんでした。';
+      }
+    });
     sheetBody.innerHTML = COLUMNS.map(function (c, i) {
       return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
     }).join('');

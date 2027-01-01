@@ -53,6 +53,12 @@ def main():
     except Exception as e:
         print("warning: history append failed:", e)
 
+    # Per-municipality deltas for the history page's movers list.
+    try:
+        write_changes(index["items"])
+    except Exception as e:
+        print("warning: changes write failed:", e)
+
     env = dict(os.environ)
     agent_env = os.path.expanduser("~/.ssh/agent-env")
     if os.path.exists(agent_env):
@@ -149,6 +155,51 @@ def append_pref_history(items):
         nat["gsi_count"],
         round(nat["gsi_area_m2"], 1),
     ])
+
+
+def write_changes(items):
+    """Write history/changes.json: for each municipality, the delta
+    between its two most recent history rows (non-zero deltas only),
+    sorted by delta descending. The history page renders this as
+    the top-movers list."""
+    names = {it["code"]: it["name"] for it in items}
+    changes = []
+    for path in glob.glob(os.path.join(HISTORY, "*.csv")):
+        base = os.path.basename(path)
+        if not re.fullmatch(r"\d{5}\.csv", base):
+            continue
+        code = base[:5]
+        rows = []
+        with open(path, newline="") as f:
+            for line in f:
+                if line.strip():
+                    rows.append(line.rstrip("\r\n").split(","))
+        rows = [r for r in rows if r and r[0][:1].isdigit()]
+        if len(rows) < 2:
+            continue
+        prev, last = rows[-2], rows[-1]
+        try:
+            entry = {
+                "code": code,
+                "name": names.get(code, code),
+                "prev_at": prev[0][:10],
+                "last_at": last[0][:10],
+                "prev_osm": int(prev[1]),
+                "last_osm": int(last[1]),
+                "prev_gsi": int(prev[3]) if len(prev) > 3 and prev[3] else None,
+                "last_gsi": int(last[3]) if len(last) > 3 and last[3] else None,
+            }
+        except (ValueError, IndexError):
+            continue
+        entry["delta"] = entry["last_osm"] - entry["prev_osm"]
+        if entry["delta"] != 0:
+            changes.append(entry)
+    changes.sort(key=lambda d: -d["delta"])
+    out = {"generated": datetime.now().astimezone().isoformat(timespec="seconds"),
+           "changes": changes}
+    json.dump(out, open(os.path.join(HISTORY, "changes.json"), "w"),
+              ensure_ascii=False, indent=1)
+    print("changes.json:", len(changes), "municipalities with a delta")
 
 
 if __name__ == "__main__":

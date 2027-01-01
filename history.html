@@ -43,6 +43,11 @@
 <p id="hist-latest" class="note"></p>
 <div class="chart-panel"><div id="chart"></div></div>
 <p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約1週間で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
+<h3>都道府県別の増減（前回比）</h3>
+<div id="pref-deltas" class="delta-grid"></div>
+<h3>自治体別の増減（前回集計比）</h3>
+<div id="muni-changes"></div>
+<p class="note">自治体は約1週間で一巡して集計するため、前回集計日は自治体ごとに異なります。自治体名を押すと、その自治体のカバー率マップが開きます。</p>
 <p>データ: © OpenStreetMap contributors（ODbL 1.0）と基盤地図情報（国土地理院）の集計値</p>
 <button id="about-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>説明</button>
 <div id="about-backdrop"></div>
@@ -165,19 +170,136 @@
         document.getElementById('chart').innerHTML = '';
       });
   }
-  sel.addEventListener('change', load);
+  sel.addEventListener('change', function () { load(); renderMuniChanges(); });
   document.getElementById('m-count').addEventListener('click', function () {
     metric = 'count';
     this.classList.add('active');
     document.getElementById('m-rate').classList.remove('active');
-    draw();
+    draw(); renderPrefDeltas(); renderMuniChanges();
   });
   document.getElementById('m-rate').addEventListener('click', function () {
     metric = 'rate';
     this.classList.add('active');
     document.getElementById('m-count').classList.remove('active');
-    draw();
+    draw(); renderPrefDeltas(); renderMuniChanges();
   });
+
+  // ---- Deltas: per-prefecture (vs the previous publish) and
+  // per-municipality (vs that municipality's previous aggregation).
+  var prefRows = {};
+  var muniChanges = null;
+  function deltaOf(prevRow, lastRow) {
+    if (metric === 'count') return lastRow.osm - prevRow.osm;
+    if (!prevRow.gsi || !lastRow.gsi) return null;
+    return lastRow.osm / lastRow.gsi * 100 - prevRow.osm / prevRow.gsi * 100;
+  }
+  function fmtDelta(d) {
+    if (d == null) return '—';
+    if (metric === 'count') return (d > 0 ? '+' : '') + fmt(d) + ' 棟';
+    var v = Math.round(d * 100) / 100;
+    return (v > 0 ? '+' : '') + v.toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + ' pt';
+  }
+  function deltaClass(d) { return (d == null || d === 0) ? 'zero' : (d > 0 ? 'plus' : 'minus'); }
+  function renderPrefDeltas() {
+    var box = document.getElementById('pref-deltas');
+    if (!box) return;
+    box.innerHTML = '';
+    var list = [];
+    for (var i = 1; i <= 47; i++) {
+      var code = ('0' + i).slice(-2);
+      var rs = prefRows[code];
+      if (!rs || rs.length < 2) continue;
+      list.push({ code: code, name: PREFS[i], d: deltaOf(rs[rs.length - 2], rs[rs.length - 1]) });
+    }
+    list.sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
+    list.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'delta-row';
+      var n = document.createElement('span');
+      n.textContent = it.name;
+      var v = document.createElement('span');
+      v.className = 'd-val ' + deltaClass(it.d);
+      v.textContent = fmtDelta(it.d);
+      b.appendChild(n); b.appendChild(v);
+      b.addEventListener('click', function () {
+        sel.value = it.code;
+        load(); renderMuniChanges();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      box.appendChild(b);
+    });
+  }
+  function muniDelta(c) {
+    if (metric === 'count') return c.delta;
+    if (!c.prev_gsi || !c.last_gsi) return null;
+    return c.last_osm / c.last_gsi * 100 - c.prev_osm / c.prev_gsi * 100;
+  }
+  function renderMuniChanges() {
+    var box = document.getElementById('muni-changes');
+    if (!box || !muniChanges) return;
+    box.innerHTML = '';
+    var pref = sel.value;
+    var list = muniChanges.filter(function (c) {
+      return pref === '00' || c.code.slice(0, 2) === pref;
+    }).map(function (c) { return { c: c, d: muniDelta(c) }; })
+      .filter(function (x) { return x.d != null && x.d !== 0; });
+    list.sort(function (a, b) { return b.d - a.d; });
+    var ups = list.filter(function (x) { return x.d > 0; }).slice(0, 15);
+    var downs = list.filter(function (x) { return x.d < 0; }).slice(-10).reverse();
+    function addRows(title, arr) {
+      if (!arr.length) return;
+      var h = document.createElement('p');
+      h.className = 'muni-sub';
+      h.textContent = title;
+      box.appendChild(h);
+      arr.forEach(function (x) {
+        var a = document.createElement('a');
+        a.className = 'muni-row';
+        a.href = 'coverage.html?code=' + x.c.code;
+        var n = document.createElement('span');
+        n.className = 'm-name';
+        n.textContent = PREFS[Number(x.c.code.slice(0, 2))] + ' ' + x.c.name;
+        var dt = document.createElement('span');
+        dt.className = 'm-dates';
+        dt.textContent = x.c.prev_at.slice(5).replace(/-/g, '/') + ' \u2192 ' + x.c.last_at.slice(5).replace(/-/g, '/');
+        var v = document.createElement('span');
+        v.className = 'd-val ' + (x.d > 0 ? 'plus' : 'minus');
+        v.textContent = fmtDelta(x.d);
+        a.appendChild(n); a.appendChild(dt); a.appendChild(v);
+        box.appendChild(a);
+      });
+    }
+    addRows('増えた自治体', ups);
+    addRows('減った自治体', downs);
+    if (!ups.length && !downs.length) {
+      var p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = '増減のある自治体はまだありません。';
+      box.appendChild(p);
+    }
+  }
+  function parseCsv(text) {
+    return text.trim().split('\n').slice(1).map(function (ln) {
+      var p = ln.split(',');
+      return { at: p[0], osm: Number(p[1]), osmArea: Number(p[2]),
+               gsi: Number(p[3]), gsiArea: Number(p[4]) };
+    }).filter(function (r) { return r.at && !isNaN(r.osm); });
+  }
+  var prefFetches = [];
+  for (var pi = 1; pi <= 47; pi++) {
+    (function (code) {
+      prefFetches.push(fetch('history/pref-' + code + '.csv', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) { if (t) prefRows[code] = parseCsv(t); })
+        .catch(function () {}));
+    })(('0' + pi).slice(-2));
+  }
+  Promise.all(prefFetches).then(renderPrefDeltas);
+  fetch('history/changes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j) { muniChanges = j.changes || []; renderMuniChanges(); } })
+    .catch(function () {});
   load();
 })();
 </script>

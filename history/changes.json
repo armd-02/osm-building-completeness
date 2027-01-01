@@ -1,0 +1,236 @@
+{
+ "generated": "2027-01-01T11:46:28+09:00",
+ "changes": [
+  {
+   "code": "14203",
+   "name": "平塚市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 31821,
+   "last_osm": 32038,
+   "prev_gsi": 103553,
+   "last_gsi": 103553,
+   "delta": 217
+  },
+  {
+   "code": "12222",
+   "name": "我孫子市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 7114,
+   "last_osm": 7174,
+   "prev_gsi": 48332,
+   "last_gsi": 48332,
+   "delta": 60
+  },
+  {
+   "code": "12236",
+   "name": "香取市",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 14460,
+   "last_osm": 14506,
+   "prev_gsi": 87964,
+   "last_gsi": 87964,
+   "delta": 46
+  },
+  {
+   "code": "13221",
+   "name": "清瀬市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 19320,
+   "last_osm": 19346,
+   "prev_gsi": 22329,
+   "last_gsi": 22329,
+   "delta": 26
+  },
+  {
+   "code": "14117",
+   "name": "横浜市青葉区",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 62289,
+   "last_osm": 62303,
+   "prev_gsi": 67350,
+   "last_gsi": 67350,
+   "delta": 14
+  },
+  {
+   "code": "14151",
+   "name": "相模原市緑区",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 46703,
+   "last_osm": 46711,
+   "prev_gsi": 90061,
+   "last_gsi": 90061,
+   "delta": 8
+  },
+  {
+   "code": "13112",
+   "name": "世田谷区",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 182783,
+   "last_osm": 182788,
+   "prev_gsi": 199044,
+   "last_gsi": 199044,
+   "delta": 5
+  },
+  {
+   "code": "12103",
+   "name": "千葉市稲毛区",
+   "prev_at": "2026-12-30",
+   "last_at": "2026-12-31",
+   "prev_osm": 3288,
+   "last_osm": 3291,
+   "prev_gsi": 45698,
+   "last_gsi": 45698,
+   "delta": 3
+  },
+  {
+   "code": "13220",
+   "name": "東大和市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 569,
+   "last_osm": 572,
+   "prev_gsi": 26569,
+   "last_gsi": 26569,
+   "delta": 3
+  },
+  {
+   "code": "14118",
+   "name": "横浜市都筑区",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 37471,
+   "last_osm": 37473,
+   "prev_gsi": 42186,
+   "last_gsi": 42186,
+   "delta": 2
+  },
+  {
+   "code": "13108",
+   "name": "江東区",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 60944,
+   "last_osm": 60945,
+   "prev_gsi": 63850,
+   "last_gsi": 63850,
+   "delta": 1
+  },
+  {
+   "code": "13208",
+   "name": "調布市",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 56029,
+   "last_osm": 56030,
+   "prev_gsi": 53667,
+   "last_gsi": 53667,
+   "delta": 1
+  },
+  {
+   "code": "13207",
+   "name": "昭島市",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 15136,
+   "last_osm": 15137,
+   "prev_gsi": 34363,
+   "last_gsi": 34363,
+   "delta": 1
+  },
+  {
+   "code": "12234",
+   "name": "南房総市",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 48048,
+   "last_osm": 48049,
+   "prev_gsi": 50138,
+   "last_gsi": 50138,
+   "delta": 1
+  },
+  {
+   "code": "14109",
+   "name": "横浜市港北区",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 67026,
+   "last_osm": 67027,
+   "prev_gsi": 72094,
+   "last_gsi": 72094,
+   "delta": 1
+  },
+  {
+   "code": "11219",
+   "name": "上尾市",
+   "prev_at": "2026-12-30",
+   "last_at": "2026-12-31",
+   "prev_osm": 36041,
+   "last_osm": 36042,
+   "prev_gsi": 83502,
+   "last_gsi": 83502,
+   "delta": 1
+  },
+  {
+   "code": "12203",
+   "name": "市川市",
+   "prev_at": "2026-12-30",
+   "last_at": "2026-12-31",
+   "prev_osm": 31867,
+   "last_osm": 31868,
+   "prev_gsi": 129107,
+   "last_gsi": 129107,
+   "delta": 1
+  },
+  {
+   "code": "13111",
+   "name": "大田区",
+   "prev_at": "2026-12-29",
+   "last_at": "2027-01-01",
+   "prev_osm": 147172,
+   "last_osm": 147171,
+   "prev_gsi": 155748,
+   "last_gsi": 155748,
+   "delta": -1
+  },
+  {
+   "code": "13209",
+   "name": "町田市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 104933,
+   "last_osm": 104932,
+   "prev_gsi": 128951,
+   "last_gsi": 128951,
+   "delta": -1
+  },
+  {
+   "code": "14213",
+   "name": "大和市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 58227,
+   "last_osm": 58225,
+   "prev_gsi": 66089,
+   "last_gsi": 66089,
+   "delta": -2
+  },
+  {
+   "code": "08234",
+   "name": "鉾田市",
+   "prev_at": "2026-12-30",
+   "last_at": "2026-12-31",
+   "prev_osm": 64565,
+   "last_osm": 64552,
+   "prev_gsi": 65348,
+   "last_gsi": 65348,
+   "delta": -13
+  }
+ ]
+}

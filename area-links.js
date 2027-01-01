@@ -75,7 +75,7 @@
     const summary = document.createElement('summary');
     summary.textContent = title || (about
       ? (language === 'ja' ? '関連サービス' : 'Related services')
-      : (language === 'ja' ? 'この地域をもっと調べる' : 'Explore this area'));
+      : (language === 'ja' ? 'この地域の詳細' : 'Explore this area'));
     if (!about) {
       summary.insertAdjacentHTML('afterbegin',
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/></svg>');

@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="area-links.css?v=20270101-1">
-  <script src="area-links.js?v=20270101-1"></script>
+  <link rel="stylesheet" href="area-links.css?v=20270101-3">
+  <script src="area-links.js?v=20270101-2"></script>
 </head>
 <body class="p-meshcov p-map">
 <header>
@@ -109,11 +109,11 @@
     var bbox = osmAreaLinks.boundsOf(bounds);
     return bbox[2] - bbox[0] <= 0.5 && bbox[3] - bbox[1] <= 0.5 ? {autorun: '1'} : {};
   };
-  osmAreaLinks.leafletControl(map, osmAreaLinks.menu(services, function () {
+  var areaMenu = osmAreaLinks.menu(services, function () {
     return osmAreaLinks.viewOf(map, true);
   }, {extras: function (service) {
     return service === 'ecv' ? searchOptions(map.getBounds()) : {};
-  }}), 'topleft');
+  }});
   function shareCurrent(btn) {
     var url = location.href;
     if (navigator.share) {
@@ -305,11 +305,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   var about = L.control({ position: 'bottomleft' });
   about.onAdd = function () {
+    var wrap = L.DomUtil.create('div', 'map-bl-controls');
     var b = L.DomUtil.create('button', 'about-btn');
     b.type = 'button';
     b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>説明';
     L.DomEvent.on(b, 'click', function (e) { L.DomEvent.stop(e); openSheet(); });
-    return b;
+    wrap.appendChild(b);
+    L.DomEvent.disableClickPropagation(areaMenu);
+    L.DomEvent.disableScrollPropagation(areaMenu);
+    wrap.appendChild(areaMenu);
+    return wrap;
   };
   about.addTo(map);
 

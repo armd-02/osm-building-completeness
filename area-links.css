@@ -1,14 +1,36 @@
 .osm-area-links {
-  color: #182d25;
-  background: #fff;
-  border: 1px solid #9cad9f;
-  border-radius: 7px;
+  color: #e6e6e6;
+  background: #23262d;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0,0,0,.3);
   width: max-content;
   max-width: min(270px, calc(100vw - 32px));
   font: 500 13px/1.4 system-ui, sans-serif;
 }
-.osm-area-links > summary { cursor: pointer; padding: 5px 8px; }
+.osm-area-links > summary {
+  cursor: pointer;
+  padding: .45em .9em;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.osm-area-links[open] > summary { border-radius: 8px 8px 0 0; }
+.osm-area-links > summary::-webkit-details-marker { display: none; }
+.osm-area-links > summary::after { content: "\25BE"; font-size: 11px; color: #b9c2cc; }
+.osm-area-links[open] > summary::after { content: "\25B4"; }
+.osm-area-links > summary svg { flex: none; }
+.osm-area-links > summary:hover { background: #2d3138; }
 .osm-area-links > div { padding: 0 5px 5px; }
-.osm-area-links a { display: block; padding: 6px; color: #126144; text-decoration: underline; }
-.osm-area-links a:hover, .osm-area-links a:focus-visible { background: #e4f1e9; }
-.osm-area-links small { display: block; color: #3e5549; }
+.osm-area-links a { display: block; padding: 6px; color: #7db3e8; text-decoration: none; border-radius: 6px; }
+.osm-area-links a:hover, .osm-area-links a:focus-visible { background: #2d3138; text-decoration: underline; }
+.osm-area-links small { display: block; color: #aeb9c4; }
+.map-bl-controls { display: flex; gap: 8px; align-items: flex-end; }
+@media (max-width: 560px) {
+  .map-bl-controls { flex-direction: column-reverse; align-items: flex-start; }
+  .osm-area-links > summary { font-size: 13.5px; padding: .4em .7em; }
+}

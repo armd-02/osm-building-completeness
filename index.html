@@ -42,6 +42,7 @@
   <div class="hero-value"><span id="sum-rate-count">読み込み中…</span><span class="hero-unit">（棟数）</span></div>
   <div class="hero-value sub2"><span id="sum-rate-area">…</span><span class="hero-unit">（面積）</span></div>
 </div>
+<p class="note" id="sum-asof"></p>
 </div>
 <div class="cards" aria-label="全国の集計">
   <div class="card"><div class="card-label">OpenStreetMap</div><div class="card-value small" id="sum-osm">…</div></div>
@@ -150,6 +151,16 @@
     document.getElementById('sum-rate-area').textContent = gsiA ? rate1(osmA / gsiA * 100) + '%' : 'データなし';
     document.getElementById('sum-osm').textContent = fmt(osmC) + ' 棟';
     document.getElementById('sum-gsi').textContent = fmt(gsiC) + ' 棟';
+    var ups = items.map(function (i) { return (i.updated || '').slice(0, 10); })
+      .filter(function (u) { return /^\d{4}-\d{2}-\d{2}$/.test(u); }).sort();
+    if (ups.length) {
+      var fY = function (u) { var p = u.split('-'); return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日'; };
+      var fM = function (u) { var p = u.split('-'); return (+p[1]) + '月' + (+p[2]) + '日'; };
+      var first = ups[0], last = ups[ups.length - 1];
+      var range = first === last ? fY(first)
+        : fY(first) + '〜' + (first.slice(0, 4) === last.slice(0, 4) ? fM(last) : fY(last));
+      document.getElementById('sum-asof').textContent = '集計日：' + range + '（自治体ごとに順次集計）';
+    }
 
 
 

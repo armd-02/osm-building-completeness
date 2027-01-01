@@ -69,7 +69,28 @@
     return anchor;
   }
 
-  function menu(names, getView, {language = 'ja', about = false, extras, title} = {}) {
+  const iconAttrs = 'width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const icons = {
+    whats: `<svg ${iconAttrs}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+    ecv: `<svg ${iconAttrs}><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`,
+    building: `<svg ${iconAttrs}><path d="M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M2 21h20"/><path d="M7 7h3M7 11h3M7 15h3"/></svg>`,
+    time: `<svg ${iconAttrs}><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>`,
+  };
+  const extIcon = '<svg class="osm-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+
+  function menu(names, getView, {language = 'ja', about = false, extras, title, flat = false} = {}) {
+    if (flat) {
+      const nav = document.createElement('nav');
+      nav.className = 'osm-area-links osm-area-links-flat';
+      nav.setAttribute('aria-label', language === 'ja' ? 'この地域の詳細' : 'Explore this area');
+      for (const name of names) {
+        const anchor = link(name, getView, {language, about, extras});
+        anchor.insertAdjacentHTML('afterbegin', icons[name] || '');
+        anchor.insertAdjacentHTML('beforeend', extIcon);
+        nav.append(anchor);
+      }
+      return nav;
+    }
     const menu = document.createElement('details');
     menu.className = 'osm-area-links';
     const summary = document.createElement('summary');

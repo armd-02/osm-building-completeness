@@ -34,3 +34,11 @@
   .map-bl-controls { flex-direction: column-reverse; align-items: flex-start; }
   .osm-area-links > summary { font-size: 13.5px; padding: .4em .7em; }
 }
+
+.osm-area-links-flat { background: none; border: none; box-shadow: none; width: auto;
+  max-width: none; border-radius: 0; display: grid; gap: 2px;
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid #3a3f4a; }
+.osm-area-links-flat a { display: flex; align-items: center; gap: 8px;
+  padding: 5px 6px; line-height: 1.45; }
+.osm-area-links-flat a svg { flex: none; }
+.osm-area-links-flat a .osm-ext { margin-left: auto; opacity: .65; }

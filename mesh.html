@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="area-links.css?v=20270101-1">
+  <script src="area-links.js?v=20270101-1"></script>
 </head>
 <body class="p-mesh">
 <header>
@@ -217,6 +219,11 @@
       renderLegend({});
     });
 })();
+</script>
+<script>
+  var aboutPanel = document.querySelector('header');
+  var aboutLinks = osmAreaLinks.menu(['whats', 'ecv', 'time'], function () { return null; }, {about: true});
+  if (aboutPanel) aboutPanel.append(aboutLinks);
 </script>
 </body>
 </html>

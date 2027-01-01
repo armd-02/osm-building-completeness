@@ -57,3 +57,13 @@ python3 make_coverage.py         # マップ用 GeoJSON の再生成（境界の
 ## ライセンスと出典
 
 集計元の地図データは OpenStreetMap です。© OpenStreetMap contributors（ODbL）。自治体コードの対応付けには Wikidata も利用しています。
+
+## 関連地図サービスと共有URL
+
+自治体地図と2kmメッシュ地図は従来の `#ズーム/緯度/経度` と、任意の WGS84
+`bbox=西,南,東,北` に対応します。例は
+`coverage.html?code=27207&bbox=135.54,34.81,135.68,34.95` です。
+有効な範囲があれば地図表示に優先し、`code` の自治体詳細はそのまま開きます。
+都道府県は `coverage.html?pref=27` のように開けます。選択した自治体・メッシュから
+関連サービスへは地理的な範囲を渡します。
+[連携仕様](https://github.com/armd-02/osm-whatsnew-japan/issues/7)

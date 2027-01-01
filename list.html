@@ -20,6 +20,8 @@
 <meta name="twitter:description" content="全国1,892自治体の建物カバー率（棟数・面積）の一覧表です。列ごとに並べ替えたり、名前やコードで絞り込んだりできます。">
 <meta name="twitter:image" content="https://armd-02.github.io/osm-building-completeness/og-image.png">
 <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="area-links.css?v=20270101-1">
+  <script src="area-links.js?v=20270101-1"></script>
 </head>
 <body class="p-list p-flow">
 <header>
@@ -200,6 +202,16 @@
     sheetTitle.textContent = it.name + '（' + it.code + '）';
     document.getElementById('sheet-map-link').href =
       'coverage.html?code=' + encodeURIComponent(it.code);
+    var report = document.querySelector('#sheet-recent');
+    if (!report) {
+      report = document.createElement('a');
+      report.id = 'sheet-recent';
+      report.target = '_blank';
+      report.rel = 'noopener noreferrer';
+      report.textContent = '都道府県の最近の更新を見る';
+      document.getElementById('sheet-map-link').after(report);
+    }
+    report.href = 'https://armd-02.github.io/osm-whatsnew-japan/details.html?prefecture=' + encodeURIComponent(it.code.slice(0, 2));
     sheetBody.innerHTML = COLUMNS.map(function (c, i) {
       return '<div><dt>' + c.label + '</dt><dd>' + vals[i] + '</dd></div>';
     }).join('');
@@ -255,5 +267,10 @@
 </script>
 
 <p>地図データ: © OpenStreetMap contributors (ODbL)</p>
+<script>
+  var aboutPanel = document.querySelector('#about-sheet');
+  var aboutLinks = osmAreaLinks.menu(['whats', 'ecv', 'time'], function () { return null; }, {about: true});
+  if (aboutPanel) aboutPanel.append(aboutLinks);
+</script>
 </body>
 </html>

@@ -1,6 +1,28 @@
 {
- "generated": "2027-01-01T11:46:28+09:00",
+ "generated": "2027-01-02T04:30:40+09:00",
  "changes": [
+  {
+   "code": "19201",
+   "name": "甲府市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 54777,
+   "last_osm": 56020,
+   "prev_gsi": 118589,
+   "last_gsi": 118589,
+   "delta": 1243
+  },
+  {
+   "code": "16211",
+   "name": "射水市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 48801,
+   "last_osm": 49558,
+   "prev_gsi": 73396,
+   "last_gsi": 73396,
+   "delta": 757
+  },
   {
    "code": "14203",
    "name": "平塚市",
@@ -11,6 +33,39 @@
    "prev_gsi": 103553,
    "last_gsi": 103553,
    "delta": 217
+  },
+  {
+   "code": "20206",
+   "name": "諏訪市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 8464,
+   "last_osm": 8600,
+   "prev_gsi": 36349,
+   "last_gsi": 36349,
+   "delta": 136
+  },
+  {
+   "code": "17212",
+   "name": "野々市市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 1822,
+   "last_osm": 1897,
+   "prev_gsi": 22207,
+   "last_gsi": 22207,
+   "delta": 75
+  },
+  {
+   "code": "18208",
+   "name": "あわら市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 31962,
+   "last_osm": 32032,
+   "prev_gsi": 24492,
+   "last_gsi": 24492,
+   "delta": 70
   },
   {
    "code": "12222",
@@ -35,6 +90,17 @@
    "delta": 46
   },
   {
+   "code": "19384",
+   "name": "昭和町",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 734,
+   "last_osm": 770,
+   "prev_gsi": 15732,
+   "last_gsi": 15732,
+   "delta": 36
+  },
+  {
    "code": "13221",
    "name": "清瀬市",
    "prev_at": "2026-12-30",
@@ -46,6 +112,28 @@
    "delta": 26
   },
   {
+   "code": "18202",
+   "name": "敦賀市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 1799,
+   "last_osm": 1824,
+   "prev_gsi": 45267,
+   "last_gsi": 45267,
+   "delta": 25
+  },
+  {
+   "code": "18404",
+   "name": "南越前町",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 106,
+   "last_osm": 120,
+   "prev_gsi": 4827,
+   "last_gsi": 4827,
+   "delta": 14
+  },
+  {
    "code": "14117",
    "name": "横浜市青葉区",
    "prev_at": "2026-12-30",
@@ -55,6 +143,17 @@
    "prev_gsi": 67350,
    "last_gsi": 67350,
    "delta": 14
+  },
+  {
+   "code": "18207",
+   "name": "鯖江市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 48508,
+   "last_osm": 48521,
+   "prev_gsi": 53951,
+   "last_gsi": 53951,
+   "delta": 13
   },
   {
    "code": "14151",
@@ -79,6 +178,17 @@
    "delta": 5
   },
   {
+   "code": "14215",
+   "name": "海老名市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 40123,
+   "last_osm": 40127,
+   "prev_gsi": 41868,
+   "last_gsi": 41868,
+   "delta": 4
+  },
+  {
    "code": "12103",
    "name": "千葉市稲毛区",
    "prev_at": "2026-12-30",
@@ -99,6 +209,28 @@
    "prev_gsi": 26569,
    "last_gsi": 26569,
    "delta": 3
+  },
+  {
+   "code": "20382",
+   "name": "辰野町",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-02",
+   "prev_osm": 2605,
+   "last_osm": 2608,
+   "prev_gsi": 16285,
+   "last_gsi": 16285,
+   "delta": 3
+  },
+  {
+   "code": "20215",
+   "name": "塩尻市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-02",
+   "prev_osm": 2489,
+   "last_osm": 2491,
+   "prev_gsi": 67349,
+   "last_gsi": 67349,
+   "delta": 2
   },
   {
    "code": "14118",
@@ -189,6 +321,17 @@
    "delta": 1
   },
   {
+   "code": "17202",
+   "name": "七尾市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 42010,
+   "last_osm": 42009,
+   "prev_gsi": 54179,
+   "last_gsi": 54179,
+   "delta": -1
+  },
+  {
    "code": "13111",
    "name": "大田区",
    "prev_at": "2026-12-29",
@@ -211,6 +354,17 @@
    "delta": -1
   },
   {
+   "code": "15385",
+   "name": "阿賀町",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 2645,
+   "last_osm": 2643,
+   "prev_gsi": 8528,
+   "last_gsi": 8528,
+   "delta": -2
+  },
+  {
    "code": "14213",
    "name": "大和市",
    "prev_at": "2026-12-30",
@@ -220,6 +374,17 @@
    "prev_gsi": 66089,
    "last_gsi": 66089,
    "delta": -2
+  },
+  {
+   "code": "15202",
+   "name": "長岡市",
+   "prev_at": "2026-12-30",
+   "last_at": "2027-01-01",
+   "prev_osm": 23776,
+   "last_osm": 23771,
+   "prev_gsi": 179493,
+   "last_gsi": 179493,
+   "delta": -5
   },
   {
    "code": "08234",

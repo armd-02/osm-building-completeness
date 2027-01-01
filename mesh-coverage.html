@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="area-links.css?v=20270101-1">
+  <script src="area-links.js?v=20270101-1"></script>
 </head>
 <body class="p-meshcov p-map">
 <header>
@@ -81,7 +83,13 @@
     return m ? { z: +m[1], lat: +m[2], lng: +m[3] } : null;
   }
   var initView = parseViewHash();
-  if (initView) map.setView([initView.lat, initView.lng], initView.z);
+  if (initView && Math.abs(initView.lat) <= 85 && Math.abs(initView.lng) <= 180 && initView.z <= 22) {
+    map.setView([initView.lat, initView.lng], initView.z);
+  } else {
+    initView = null;
+  }
+  var requestedBounds = osmAreaLinks.parseBounds(new URLSearchParams(location.search).get('bbox'));
+  if (requestedBounds) osmAreaLinks.fit(map, requestedBounds, true);
 
   // Keep the address bar pointing at the current view, so
   // the URL can be copied or shared as-is at any moment.
@@ -90,7 +98,12 @@
     history.replaceState(null, '', location.pathname + location.search +
       '#' + map.getZoom() + '/' + c.lat.toFixed(5) + '/' + c.lng.toFixed(5));
   }
-  map.on('moveend', syncUrlHash);
+  map.on('moveend', function () {
+    var url = new URL(location.href);
+    url.searchParams.delete('bbox');
+    history.replaceState(null, '', url);
+    syncUrlHash();
+  });
   syncUrlHash();
   function shareCurrent(btn) {
     var url = location.href;

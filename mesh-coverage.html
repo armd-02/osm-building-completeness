@@ -83,13 +83,12 @@
     return m ? { z: +m[1], lat: +m[2], lng: +m[3] } : null;
   }
   var initView = parseViewHash();
-  if (initView && Math.abs(initView.lat) <= 85 && Math.abs(initView.lng) <= 180 && initView.z <= 22) {
-    map.setView([initView.lat, initView.lng], initView.z);
-  } else {
+  if (!(initView && Math.abs(initView.lat) <= 85 && Math.abs(initView.lng) <= 180 && initView.z <= 22)) {
     initView = null;
   }
   var requestedBounds = osmAreaLinks.parseBounds(new URLSearchParams(location.search).get('bbox'));
   if (requestedBounds) osmAreaLinks.fit(map, requestedBounds, true);
+  else if (initView) map.setView([initView.lat, initView.lng], initView.z);
 
   // Keep the address bar pointing at the current view, so
   // the URL can be copied or shared as-is at any moment.

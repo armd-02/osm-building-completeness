@@ -1,4 +1,4 @@
-# OpenStreetMap 建物マッピング率集計
+# OpenStreetMap 建物カバー率集計
 
 日本国内の市区町村（および政令指定都市の区）ごとに、OpenStreetMap に登録されている建物の棟数と面積を集計し、自治体コード単位の JSON として公開するプロジェクトです。
 
@@ -33,7 +33,7 @@ GitHub Pages で公開している[サイト](https://armd-02.github.io/osm-buil
 
 GitHub Pages でも同じファイルを取得できます（例: `https://armd-02.github.io/osm-building-completeness/by-code/27207.json`）。
 
-## マッピング率について
+## カバー率について
 
 カバー率は、分子を OpenStreetMap の建物、分母を国土地理院 基盤地図情報「建築物」（外周線ポリゴン）の棟数・面積として計算しています。分母は4桁メッシュ（第1次地域区画）単位でダウンロードし、建物の重心が属する自治体・2kmメッシュに振り分けて集計しています（データの無いメッシュは分母から除外）。
 

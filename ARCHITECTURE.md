@@ -1,6 +1,6 @@
 # システム構成図
 
-OpenStreetMap 建物マッピング率集計の全体構成です。
+OpenStreetMap 建物カバー率集計の全体構成です。
 
 ```mermaid
 flowchart TD

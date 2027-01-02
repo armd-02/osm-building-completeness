@@ -324,3 +324,4 @@ header nav.main a svg { display: block; }
   border-radius: 8px; padding: .4em .6em; font: inherit; color-scheme: dark; }
 .p-history .range-summary { font-size: 1.02em; margin: .55em 0 .2em; }
 .p-history .range-summary:empty { display: none; }
+.nb { white-space: nowrap; }

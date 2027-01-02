@@ -160,7 +160,7 @@
       var first = ups[0], last = ups[ups.length - 1];
       var range = first === last ? fY(first)
         : fY(first) + '〜' + (first.slice(0, 4) === last.slice(0, 4) ? fM(last) : fY(last));
-      document.getElementById('sum-asof').textContent = '集計日：' + range + '（自治体ごとに順次集計）';
+      document.getElementById('sum-asof').innerHTML = '集計日：' + range + '<span class="nb">（自治体ごとに順次集計）</span>';
     }
 
 
@@ -190,14 +190,10 @@
     if (lines.length < 2) return;
     var prev = lines[lines.length - 2], last = lines[lines.length - 1];
     var dOsm = Number(last[1]) - Number(prev[1]);
-    var ptD = Number(last[1]) / Number(last[3]) * 100 - Number(prev[1]) / Number(prev[3]) * 100;
-    var ptV = Math.round(ptD * 100) / 100;
     var pd = prev[0].slice(0, 10).split('-');
-    document.getElementById('sum-prev').textContent =
-      '前回の公開（' + (+pd[1]) + '月' + (+pd[2]) + '日）から： OSM建物数 ' +
-      (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟、カバー率（棟数）' +
-      (ptV > 0 ? '+' : '') + ptV.toLocaleString('ja-JP',
-        { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' pt';
+    document.getElementById('sum-prev').innerHTML =
+      '前回の公開<span class="nb">（' + (+pd[1]) + '月' + (+pd[2]) + '日）</span>から： OSM建物数 ' +
+      (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟';
   }).catch(function () {});
 })();
 </script>

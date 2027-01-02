@@ -160,7 +160,7 @@
       var first = ups[0], last = ups[ups.length - 1];
       var range = first === last ? fY(first)
         : fY(first) + '〜' + (first.slice(0, 4) === last.slice(0, 4) ? fM(last) : fY(last));
-      document.getElementById('sum-asof').innerHTML = '集計日：' + range + '<span class="nb">（自治体ごとに順次集計）</span>';
+      document.getElementById('sum-asof').textContent = '集計日：' + range;
     }
 
 

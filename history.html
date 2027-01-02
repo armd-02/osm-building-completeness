@@ -223,12 +223,10 @@
     if (!s || !e) { box.textContent = ''; return; }
     var name = PREFS[Number(sel.value)];
     if (s === e) {
-      box.innerHTML = name + 'の変化<span class="nb">（' + dateOf(s) +
-        '）</span>: 期間内の変化はありません';
+      box.textContent = name + 'の変化: 期間内の変化はありません';
       return;
     }
-    box.innerHTML = name + 'の変化<span class="nb">（' + dateOf(s) + ' → ' + dateOf(e) +
-      '）</span>: OSM建物数 <span class="pv">' +
+    box.innerHTML = name + 'の変化: OSM建物数 <span class="pv">' +
       (e.osm - s.osm > 0 ? '+' : '') + fmt(e.osm - s.osm) + ' 棟</span>';
   }
   var fromInput = document.getElementById('range-from');

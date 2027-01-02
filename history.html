@@ -49,12 +49,12 @@
 <p id="range-summary" class="range-summary"></p>
 <p id="hist-latest" class="note"></p>
 <div class="chart-panel"><div id="chart"></div></div>
-<p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約1週間で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
+<p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約2日で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
 <h3 id="pref-delta-title">都道府県別の増減</h3>
 <div id="pref-deltas" class="delta-grid"></div>
 <h3 id="muni-delta-title">自治体別の増減</h3>
 <div id="muni-changes"></div>
-<p class="note">自治体は約1週間で一巡して集計するため、前回集計日は自治体ごとに異なります。自治体名を押すと、その自治体のカバー率マップが開きます。</p>
+<p class="note">自治体は約2日で一巡して集計するため、前回集計日は自治体ごとに異なります。自治体名を押すと、その自治体のカバー率マップが開きます。</p>
 <p>データ: © OpenStreetMap contributors（ODbL 1.0）と基盤地図情報（国土地理院）の集計値</p>
 <button id="about-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>説明</button>
 <div id="about-backdrop"></div>
@@ -66,7 +66,7 @@
     <li>基盤地図情報「建築物の外周線」（国土地理院）: 本サイトでは集計値のみを掲載しています（<a href="mesh.html">ダウンロード状況</a>）</li>
   </ul>
   <h2>計算方法</h2>
-  <p>カバー率（棟数）＝ OpenStreetMap の建物棟数 ÷ 基盤地図情報の建物棟数 × 100（%）。面積のカバー率も同様に、建物ポリゴンの面積合計どうしで計算しています。建物がどの自治体に属するかは、建物ポリゴンの重心の位置で判定しています。OpenStreetMap の集計は全自治体を約1週間で一巡します。サイトへの反映は1日1回です。基盤地図情報のデータは不定期に更新します。</p>
+  <p>カバー率（棟数）＝ OpenStreetMap の建物棟数 ÷ 基盤地図情報の建物棟数 × 100（%）。面積のカバー率も同様に、建物ポリゴンの面積合計どうしで計算しています。建物がどの自治体に属するかは、建物ポリゴンの重心の位置で判定しています。OpenStreetMap の集計は全自治体を約2日で一巡します。サイトへの反映は1日1回です。基盤地図情報のデータは不定期に更新します。</p>
   <h2>数値の目安と注意点</h2>
   <ul>
     <li>基盤地図情報のデータ日付はメッシュごとに異なります。自治体別カバー率マップでは、各自治体のポップアップに、その自治体の建物が属するメッシュの日付の範囲を表示しています。表の「更新日」は OpenStreetMap データの取得日です。</li>

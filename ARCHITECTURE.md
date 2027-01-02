@@ -45,7 +45,7 @@ flowchart TD
 ## 処理の流れ
 
 1. **分母（基盤地図情報）**: 第1次メッシュ単位で手動ダウンロードし、`fgd/` に置く。建築物ポリゴンを抽出して建物の重心で自治体と2kmメッシュに振り分け、`fgd-by-code/` にキャッシュする（再ダウンロード時にだけやり直す）。
-2. **分子（OpenStreetMap）**: `runner.py` が対象リスト（`codes.json`）を5分に1件ずつ回し、自前の Overpass API からその自治体の建物を取得して集計する。約1週間で全国を一周する。集計のたびに `by-code/<コード>.json` を更新し、`history/<コード>.csv` に1行追記する。
+2. **分子（OpenStreetMap）**: `runner.py` が対象リスト（`codes.json`）を5分に3件ずつ回し、自前の Overpass API からその自治体の建物を取得して集計する。約2日で全国を一周する。集計のたびに `by-code/<コード>.json` を更新し、`history/<コード>.csv` に1行追記する。
 3. **公開**: `publish.py` が毎日1回、`index.json` を作り直し、都道府県別の履歴（`history/pref-*.csv`）に合計を追記して、リポジトリへ commit / push する。GitHub Pages がそのままサイトになる。
 4. **地図データ**: `coverage-*.geojson` は毎日の公開には含まれない。自治体の合併・分離を知ったときなどに `make_coverage.py` を手動で実行して再生成する。2kmメッシュでは北方領土を対象外にしている（`nt_cells.txt`）。
 

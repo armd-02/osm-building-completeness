@@ -1,13 +1,14 @@
-# Rotation runner: run building_completeness.py for the next code in
-# codes.json, one code per invocation. State (next index, failures) is kept
-# in state.json (not committed). A lock file prevents overlapping runs;
-# the systemd timer fires every 5 minutes and overlapping invocations
-# simply skip.
+# Rotation runner: run building_completeness.py for the next codes in
+# codes.json, up to BATCH codes per invocation, sequentially. State
+# (next index, failures) is kept in state.json (not committed) and saved
+# after each code. A lock file prevents overlapping runs; the systemd
+# timer fires every 5 minutes and overlapping invocations simply skip.
 import csv, fcntl, json, os, shutil, subprocess, sys, time
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIMEOUT = 1200  # first code of a prefecture also builds its boundary cache
+BATCH = 3       # codes processed per invocation (user decision 2027-01-02)
 
 
 def log(msg):
@@ -45,26 +46,7 @@ def append_history(code):
                     fgd.get("fgd_area_m2", "")])
 
 
-def main():
-    lock = open(os.path.join(HERE, ".runner.lock"), "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        log("skip: previous run still active")
-        return
-    codes = json.load(open(os.path.join(HERE, "codes.json")))
-    state_path = os.path.join(HERE, "state.json")
-    state = {"next": 0, "failures": {}}
-    if os.path.exists(state_path):
-        state = json.load(open(state_path))
-    test_code = sys.argv[1] if len(sys.argv) > 1 else None
-    if test_code:
-        entry = next((c for c in codes if c["code"] == test_code), None)
-        if entry is None:
-            log("test code not in codes.json: %s" % test_code)
-            return
-    else:
-        entry = codes[state["next"] % len(codes)]
+def process_entry(entry, state, state_path, ncodes, test_code):
     t0 = time.time()
     try:
         r = subprocess.run(
@@ -94,7 +76,7 @@ def main():
             state["failures"].pop(entry["code"], None)
         else:
             state["failures"][entry["code"]] = state["failures"].get(entry["code"], 0) + 1
-        state["next"] = (state["next"] + 1) % len(codes)
+        state["next"] = (state["next"] + 1) % ncodes
         state["last"] = {"code": entry["code"], "ok": ok, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
         json.dump(state, open(state_path, "w"), ensure_ascii=False, indent=1)
     if ok and not test_code:
@@ -102,6 +84,31 @@ def main():
             append_history(entry["code"])
         except Exception as e:
             log("  history append failed for %s: %s" % (entry["code"], e))
+
+
+def main():
+    lock = open(os.path.join(HERE, ".runner.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log("skip: previous run still active")
+        return
+    codes = json.load(open(os.path.join(HERE, "codes.json")))
+    state_path = os.path.join(HERE, "state.json")
+    state = {"next": 0, "failures": {}}
+    if os.path.exists(state_path):
+        state = json.load(open(state_path))
+    test_code = sys.argv[1] if len(sys.argv) > 1 else None
+    if test_code:
+        entry = next((c for c in codes if c["code"] == test_code), None)
+        if entry is None:
+            log("test code not in codes.json: %s" % test_code)
+            return
+        process_entry(entry, state, state_path, len(codes), test_code)
+        return
+    for _ in range(BATCH):
+        entry = codes[state["next"] % len(codes)]
+        process_entry(entry, state, state_path, len(codes), test_code)
 
 
 if __name__ == "__main__":

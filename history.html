@@ -96,18 +96,6 @@
     o.textContent = name;
     sel.appendChild(o);
   });
-  var report = document.createElement('a');
-  report.target = '_blank';
-  report.rel = 'noopener noreferrer';
-  report.textContent = '最近の更新を見る';
-  function updateRecentLink() {
-    var url = new URL('details.html', osmAreaLinks.urlFor('whats'));
-    if (sel.value !== '00') url.searchParams.set('prefecture', sel.value);
-    report.href = url.href;
-  }
-  sel.after(report);
-  sel.addEventListener('change', updateRecentLink);
-  updateRecentLink();
   var metric = 'count';
   var rows = [];
   var rangeFrom = null, rangeTo = null, rangeReady = false;

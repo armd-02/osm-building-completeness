@@ -116,6 +116,7 @@
     return e;
   }
   function fmt(n) { return Math.round(n).toLocaleString('ja-JP'); }
+  function fmtMan(n) { return fmt(Math.round(n / 10000)) + '万'; }
   function rate1(n) { return (Math.round(n * 10) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }); }
   function color(rate) {
     var t = Math.max(0, Math.min(rate, 100)) / 100;
@@ -130,10 +131,13 @@
   function draw() {
     var box = document.getElementById('chart');
     box.innerHTML = '';
-    var data = rows.filter(function (r) {
-      return !rangeReady || (dateOf(r) >= rangeFrom && dateOf(r) <= rangeTo);
-    }).map(function (r) { return { at: r.at, v: valueOf(r) }; })
-      .filter(function (d) { return d.v != null; });
+    var data = [];
+    rows.forEach(function (r, i) {
+      var v = valueOf(r);
+      if (v == null) return;
+      if (rangeReady && !(dateOf(r) >= rangeFrom && dateOf(r) <= rangeTo)) return;
+      data.push({ at: r.at, v: v, pv: i > 0 ? valueOf(rows[i - 1]) : null });
+    });
     var latest = document.getElementById('hist-latest');
     if (!rows.length) { latest.textContent = 'データを読み込めませんでした。'; return; }
     if (!data.length) {
@@ -155,7 +159,7 @@
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%' });
     svg.appendChild(el('line', { x1: PL, y1: PT, x2: PL + iw, y2: PT, stroke: '#3a4150', 'stroke-width': 0.7 }));
     svg.appendChild(el('text', { x: PL + iw, y: PT - 8, 'text-anchor': 'end', fill: '#9aa5b1', 'font-size': 12 },
-      metric === 'count' ? fmt(max) + ' 棟' : rate1(max) + '%'));
+      metric === 'count' ? fmtMan(max) + ' 棟' : rate1(max) + '%'));
     svg.appendChild(el('line', { x1: PL, y1: PT + ih, x2: PL + iw, y2: PT + ih, stroke: '#3a4150', 'stroke-width': 0.7 }));
     var slot = Math.min(iw / data.length, 84);
     var x0 = PL + (iw - slot * data.length) / 2;
@@ -171,9 +175,17 @@
         (metric === 'count' ? fmt(d.v) + ' 棟' : rate1(d.v) + '%')));
       svg.appendChild(bar);
       if (data.length <= 20 || i === data.length - 1) {
+        var label, fill = '#e6e6e6';
+        if (metric === 'count') {
+          if (d.pv == null) { label = fmtMan(d.v); }
+          else {
+            var dd = d.v - d.pv;
+            label = (dd > 0 ? '+' : '') + fmt(dd);
+            fill = dd > 0 ? '#7ee2a0' : (dd < 0 ? '#ff9a8a' : '#9aa5b1');
+          }
+        } else { label = rate1(d.v) + '%'; }
         svg.appendChild(el('text', { x: x + bw / 2, y: y - 5, 'text-anchor': 'middle',
-          fill: '#e6e6e6', 'font-size': 11.5 },
-          metric === 'count' ? fmt(d.v) : rate1(d.v) + '%'));
+          fill: fill, 'font-size': 11.5 }, label));
       }
       if (i % labelEvery === 0 || i === data.length - 1) {
         svg.appendChild(el('text', { x: x + bw / 2, y: PT + ih + 20, 'text-anchor': 'middle',

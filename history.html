@@ -108,12 +108,6 @@
     return found;
   }
   function mdLabel(date) { var p = date.split('-'); return (+p[1]) + '/' + (+p[2]); }
-  function rateOf(r) { return r.gsi ? r.osm / r.gsi * 100 : null; }
-  function fmtSignedPt(d) {
-    var v = Math.round(d * 100) / 100;
-    return (v > 0 ? '+' : '') + v.toLocaleString('ja-JP',
-      { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' pt';
-  }
   var NS = 'http://www.w3.org/2000/svg';
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
@@ -229,17 +223,13 @@
     if (!s || !e) { box.textContent = ''; return; }
     var name = PREFS[Number(sel.value)];
     if (s === e) {
-      box.textContent = name + '（' + dateOf(s) + '）: OSM ' + fmt(s.osm) +
-        ' 棟 / カバー率（棟数） ' + (rateOf(s) != null ? rate1(rateOf(s)) + '%' : '—') +
-        '（期間内の変化はありません）';
+      box.innerHTML = name + 'の変化<span class="nb">（' + dateOf(s) +
+        '）</span>: 期間内の変化はありません';
       return;
     }
-    var rs = rateOf(s), re = rateOf(e);
-    box.textContent = name + 'の変化（' + dateOf(s) + ' → ' + dateOf(e) + '）: OSM建物数 ' +
-      fmt(s.osm) + ' → ' + fmt(e.osm) + ' 棟（' + (e.osm - s.osm > 0 ? '+' : '') +
-      fmt(e.osm - s.osm) + ' 棟） / カバー率（棟数） ' +
-      (rs != null ? rate1(rs) + '%' : '—') + ' → ' + (re != null ? rate1(re) + '%' : '—') +
-      (rs != null && re != null ? '（' + fmtSignedPt(re - rs) + '）' : '');
+    box.innerHTML = name + 'の変化<span class="nb">（' + dateOf(s) + ' → ' + dateOf(e) +
+      '）</span>: OSM建物数 <span class="pv">' +
+      (e.osm - s.osm > 0 ? '+' : '') + fmt(e.osm - s.osm) + ' 棟</span>';
   }
   var fromInput = document.getElementById('range-from');
   var toInput = document.getElementById('range-to');

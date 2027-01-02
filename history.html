@@ -42,12 +42,17 @@
     <button type="button" id="m-rate" class="seg-btn">カバー率（棟数）</button>
   </div>
 </div>
+<div class="controls range-controls">
+  <label>期間 <input type="date" id="range-from" aria-label="開始日"> 〜 <input type="date" id="range-to" aria-label="終了日"></label>
+  <button type="button" id="range-all" class="seg-btn">全期間</button>
+</div>
+<p id="range-summary" class="range-summary"></p>
 <p id="hist-latest" class="note"></p>
 <div class="chart-panel"><div id="chart"></div></div>
 <p class="note">都道府県の値は、その時点で集計済みの自治体データの合計です。全自治体を約1週間で一巡して集計するため、日々の値には集計タイミングのばらつきを含みます。集計は2026年12月30日から記録しています。</p>
-<h3>都道府県別の増減（前回比）</h3>
+<h3 id="pref-delta-title">都道府県別の増減</h3>
 <div id="pref-deltas" class="delta-grid"></div>
-<h3>自治体別の増減（前回集計比）</h3>
+<h3 id="muni-delta-title">自治体別の増減</h3>
 <div id="muni-changes"></div>
 <p class="note">自治体は約1週間で一巡して集計するため、前回集計日は自治体ごとに異なります。自治体名を押すと、その自治体のカバー率マップが開きます。</p>
 <p>データ: © OpenStreetMap contributors（ODbL 1.0）と基盤地図情報（国土地理院）の集計値</p>
@@ -105,6 +110,22 @@
   updateRecentLink();
   var metric = 'count';
   var rows = [];
+  var rangeFrom = null, rangeTo = null, rangeReady = false;
+  function dateOf(r) { return r.at.slice(0, 10); }
+  function rowOnOrBefore(rs, date) {
+    var found = null;
+    for (var i = 0; i < rs.length; i++) {
+      if (dateOf(rs[i]) <= date) found = rs[i]; else break;
+    }
+    return found;
+  }
+  function mdLabel(date) { var p = date.split('-'); return (+p[1]) + '/' + (+p[2]); }
+  function rateOf(r) { return r.gsi ? r.osm / r.gsi * 100 : null; }
+  function fmtSignedPt(d) {
+    var v = Math.round(d * 100) / 100;
+    return (v > 0 ? '+' : '') + v.toLocaleString('ja-JP',
+      { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' pt';
+  }
   var NS = 'http://www.w3.org/2000/svg';
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
@@ -127,10 +148,20 @@
   function draw() {
     var box = document.getElementById('chart');
     box.innerHTML = '';
-    var data = rows.map(function (r) { return { at: r.at, v: valueOf(r) }; })
+    var data = rows.filter(function (r) {
+      return !rangeReady || (dateOf(r) >= rangeFrom && dateOf(r) <= rangeTo);
+    }).map(function (r) { return { at: r.at, v: valueOf(r) }; })
       .filter(function (d) { return d.v != null; });
     var latest = document.getElementById('hist-latest');
-    if (!data.length) { latest.textContent = 'データを読み込めませんでした。'; return; }
+    if (!rows.length) { latest.textContent = 'データを読み込めませんでした。'; return; }
+    if (!data.length) {
+      box.innerHTML = '<p class="note">期間内のデータがありません。</p>';
+      var lastE = rows[rows.length - 1];
+      latest.textContent = '最新（' + lastE.at.slice(0, 10) + '）: OSM ' + fmt(lastE.osm) +
+        ' 棟 / 基盤地図情報 ' + fmt(lastE.gsi) + ' 棟 / カバー率（棟数） ' +
+        (lastE.gsi ? rate1(lastE.osm / lastE.gsi * 100) + '%' : '—');
+      return;
+    }
     var last = rows[rows.length - 1];
     latest.textContent = '最新（' + last.at.slice(0, 10) + '）: OSM ' + fmt(last.osm) +
       ' 棟 / 基盤地図情報 ' + fmt(last.gsi) + ' 棟 / カバー率（棟数） ' +
@@ -178,6 +209,8 @@
                    gsi: Number(p[3]), gsiArea: Number(p[4]) };
         }).filter(function (r) { return r.at && !isNaN(r.osm); });
         draw();
+        initRange(rows);
+        renderRangeSummary();
       })
       .catch(function () {
         document.getElementById('hist-latest').textContent = 'データを読み込めませんでした。';
@@ -198,8 +231,74 @@
     draw(); renderPrefDeltas(); renderMuniChanges();
   });
 
-  // ---- Deltas: per-prefecture (vs the previous publish) and
-  // per-municipality (vs that municipality's previous aggregation).
+  function renderRangeSummary() {
+    var box = document.getElementById('range-summary');
+    if (!box) return;
+    if (!rangeReady || !rows.length) { box.textContent = ''; return; }
+    var s = rowOnOrBefore(rows, rangeFrom);
+    var e = rowOnOrBefore(rows, rangeTo);
+    if (!s || !e) { box.textContent = ''; return; }
+    var name = PREFS[Number(sel.value)];
+    if (s === e) {
+      box.textContent = name + '（' + dateOf(s) + '）: OSM ' + fmt(s.osm) +
+        ' 棟 / カバー率（棟数） ' + (rateOf(s) != null ? rate1(rateOf(s)) + '%' : '—') +
+        '（期間内の変化はありません）';
+      return;
+    }
+    var rs = rateOf(s), re = rateOf(e);
+    box.textContent = name + 'の変化（' + dateOf(s) + ' → ' + dateOf(e) + '）: OSM建物数 ' +
+      fmt(s.osm) + ' → ' + fmt(e.osm) + ' 棟（' + (e.osm - s.osm > 0 ? '+' : '') +
+      fmt(e.osm - s.osm) + ' 棟） / カバー率（棟数） ' +
+      (rs != null ? rate1(rs) + '%' : '—') + ' → ' + (re != null ? rate1(re) + '%' : '—') +
+      (rs != null && re != null ? '（' + fmtSignedPt(re - rs) + '）' : '');
+  }
+  var fromInput = document.getElementById('range-from');
+  var toInput = document.getElementById('range-to');
+  function updateDeltaTitles() {
+    if (!rangeReady) return;
+    var label = '（' + mdLabel(rangeFrom) + ' 〜 ' + mdLabel(rangeTo) + '）';
+    var pt = document.getElementById('pref-delta-title');
+    if (pt) pt.textContent = '都道府県別の増減' + label;
+    var mt = document.getElementById('muni-delta-title');
+    if (mt) mt.textContent = sel.value === '00'
+      ? '自治体別の増減（前回集計比）' : '自治体別の増減' + label;
+  }
+  function initRange(allRows) {
+    if (rangeReady || !allRows.length) return;
+    rangeFrom = dateOf(allRows[0]);
+    rangeTo = dateOf(allRows[allRows.length - 1]);
+    rangeReady = true;
+    fromInput.min = rangeFrom; fromInput.max = rangeTo;
+    toInput.min = rangeFrom; toInput.max = rangeTo;
+    fromInput.value = rangeFrom;
+    toInput.value = rangeTo;
+    updateDeltaTitles();
+    draw(); renderRangeSummary(); renderPrefDeltas(); renderMuniChanges();
+  }
+  function applyRange() {
+    if (!fromInput.value || !toInput.value) return;
+    rangeFrom = fromInput.value;
+    rangeTo = toInput.value;
+    if (rangeFrom > rangeTo) {
+      var t = rangeFrom; rangeFrom = rangeTo; rangeTo = t;
+      fromInput.value = rangeFrom; toInput.value = rangeTo;
+    }
+    rangeReady = true;
+    updateDeltaTitles();
+    draw(); renderRangeSummary(); renderPrefDeltas(); renderMuniChanges();
+  }
+  fromInput.addEventListener('change', applyRange);
+  toInput.addEventListener('change', applyRange);
+  document.getElementById('range-all').addEventListener('click', function () {
+    if (!rangeReady) return;
+    fromInput.value = fromInput.min;
+    toInput.value = toInput.max;
+    applyRange();
+  });
+
+  // ---- Deltas: per-prefecture and per-municipality changes over
+  // the selected period (for one prefecture, municipality changes
+  // are recomputed from the per-municipality history files).
   var prefRows = {};
   var muniChanges = null;
   function deltaOf(prevRow, lastRow) {
@@ -222,8 +321,17 @@
     for (var i = 1; i <= 47; i++) {
       var code = ('0' + i).slice(-2);
       var rs = prefRows[code];
-      if (!rs || rs.length < 2) continue;
-      list.push({ code: code, name: PREFS[i], d: deltaOf(rs[rs.length - 2], rs[rs.length - 1]) });
+      if (!rs || !rs.length) continue;
+      var sRow, eRow;
+      if (rangeReady) {
+        sRow = rowOnOrBefore(rs, rangeFrom);
+        eRow = rowOnOrBefore(rs, rangeTo);
+        if (!sRow || !eRow || sRow === eRow) continue;
+      } else {
+        if (rs.length < 2) continue;
+        sRow = rs[rs.length - 2]; eRow = rs[rs.length - 1];
+      }
+      list.push({ code: code, name: PREFS[i], d: deltaOf(sRow, eRow) });
     }
     list.sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
     list.forEach(function (it) {
@@ -249,11 +357,63 @@
     if (!c.prev_gsi || !c.last_gsi) return null;
     return c.last_osm / c.last_gsi * 100 - c.prev_osm / c.prev_gsi * 100;
   }
+  var muniRowsCache = {};
+  var muniIndex = null;
+  var muniSeq = 0;
+  function renderMuniRange() {
+    var box = document.getElementById('muni-changes');
+    var pref = sel.value;
+    var seq = ++muniSeq;
+    box.innerHTML = '<p class="note">読み込み中…</p>';
+    var indexP = muniIndex ? Promise.resolve(muniIndex)
+      : fetch('index.json', { cache: 'no-cache' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { muniIndex = j.items || []; return muniIndex; });
+    indexP.then(function (items) {
+      var targets = items.filter(function (i) { return i.code.slice(0, 2) === pref; });
+      return Promise.all(targets.map(function (i) {
+        if (muniRowsCache[i.code]) return Promise.resolve(muniRowsCache[i.code]);
+        return fetch('history/' + i.code + '.csv', { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) {
+            muniRowsCache[i.code] = t ? parseCsv(t) : [];
+            return muniRowsCache[i.code];
+          })
+          .catch(function () { muniRowsCache[i.code] = []; return []; });
+      })).then(function (all) {
+        if (seq !== muniSeq) return;
+        var entries = [];
+        targets.forEach(function (i, k) {
+          var rs = all[k];
+          if (!rs.length || !rangeReady) return;
+          var s = rowOnOrBefore(rs, rangeFrom);
+          var e = rowOnOrBefore(rs, rangeTo);
+          if (!s || !e || s === e) return;
+          entries.push({ code: i.code, name: i.name, prev_at: s.at.slice(0, 10), last_at: e.at.slice(0, 10),
+            prev_osm: s.osm, last_osm: e.osm, prev_gsi: s.gsi, last_gsi: e.gsi,
+            delta: e.osm - s.osm });
+        });
+        renderMuniList(entries);
+      });
+    }).catch(function () {
+      if (seq !== muniSeq) return;
+      box.innerHTML = '<p class="note">読み込めませんでした。</p>';
+    });
+  }
   function renderMuniChanges() {
     var box = document.getElementById('muni-changes');
-    if (!box || !muniChanges) return;
+    if (!box) return;
+    updateDeltaTitles();
+    if (sel.value !== '00') { renderMuniRange(); return; }
+    if (!muniChanges) return;
+    renderMuniList(muniChanges);
+  }
+  function renderMuniList(entries) {
+    var box = document.getElementById('muni-changes');
+    if (!box) return;
     box.innerHTML = '';
     var pref = sel.value;
+    var muniChanges = entries;
     var list = muniChanges.filter(function (c) {
       return pref === '00' || c.code.slice(0, 2) === pref;
     }).map(function (c) { return { c: c, d: muniDelta(c) }; })

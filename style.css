@@ -319,3 +319,8 @@ header nav.main a svg { display: block; }
   #side-list { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; height: 42%; }
   #sl-close { display: block; }
 }
+
+.p-history input[type="date"] { background: #23262d; color: #e6e6e6; border: 1px solid #4a5568;
+  border-radius: 8px; padding: .4em .6em; font: inherit; color-scheme: dark; }
+.p-history .range-summary { font-size: 1.02em; margin: .55em 0 .2em; }
+.p-history .range-summary:empty { display: none; }

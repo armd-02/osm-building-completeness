@@ -6,22 +6,22 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenStreetMap 建物カバー率集計</title>
+<title>OpenStreetMap 建物マッピング率集計</title>
 <meta name="description" content="OpenStreetMapに登録された建物と国土地理院の基盤地図情報を比較し、全国の市区町村ごとの建物カバー率を集計しています。全国と地域ブロック別のカバー率、自治体のランキングを表示します。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="OpenStreetMap 建物カバー率集計">
+<meta property="og:site_name" content="OpenStreetMap 建物マッピング率集計">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="OpenStreetMap 建物カバー率集計">
+<meta property="og:title" content="OpenStreetMap 建物マッピング率集計">
 <meta property="og:description" content="OpenStreetMapに登録された建物と国土地理院の基盤地図情報を比較し、全国の市区町村ごとの建物カバー率を集計しています。全国と地域ブロック別のカバー率、自治体のランキングを表示します。">
 <meta property="og:url" content="https://armd-02.github.io/osm-building-completeness/">
 <meta property="og:image" content="https://armd-02.github.io/osm-building-completeness/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OpenStreetMap 建物カバー率集計">
+<meta name="twitter:title" content="OpenStreetMap 建物マッピング率集計">
 <meta name="twitter:description" content="OpenStreetMapに登録された建物と国土地理院の基盤地図情報を比較し、全国の市区町村ごとの建物カバー率を集計しています。全国と地域ブロック別のカバー率、自治体のランキングを表示します。">
 <meta name="twitter:image" content="https://armd-02.github.io/osm-building-completeness/og-image.png">
 <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="area-links.css?v=20270101-4">
-  <script src="area-links.js?v=20270101-4"></script>
+  <link rel="stylesheet" href="area-links.css?v=20270101-3">
+  <script src="area-links.js?v=20270101-3"></script>
 </head>
 <body class="p-index p-flow">
 <header>
@@ -43,6 +43,7 @@
   <div class="hero-value sub2"><span id="sum-rate-area">…</span><span class="hero-unit">（面積）</span></div>
 </div>
 <p class="note" id="sum-asof"></p>
+<p class="note" id="sum-prev"></p>
 </div>
 <div class="cards" aria-label="全国の集計">
   <div class="card"><div class="card-label">OpenStreetMap</div><div class="card-value small" id="sum-osm">…</div></div>
@@ -179,6 +180,25 @@
   }).catch(function () {
     document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
   });
+
+  fetch('history/pref-00.csv', { cache: 'no-cache' }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }).then(function (text) {
+    var lines = text.trim().split('\n').slice(1).map(function (ln) { return ln.split(','); })
+      .filter(function (q) { return q.length >= 4 && !isNaN(Number(q[1])); });
+    if (lines.length < 2) return;
+    var prev = lines[lines.length - 2], last = lines[lines.length - 1];
+    var dOsm = Number(last[1]) - Number(prev[1]);
+    var ptD = Number(last[1]) / Number(last[3]) * 100 - Number(prev[1]) / Number(prev[3]) * 100;
+    var ptV = Math.round(ptD * 100) / 100;
+    var pd = prev[0].slice(0, 10).split('-');
+    document.getElementById('sum-prev').textContent =
+      '前回の公開（' + (+pd[1]) + '月' + (+pd[2]) + '日）から： OSM建物数 ' +
+      (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟、カバー率（棟数）' +
+      (ptV > 0 ? '+' : '') + ptV.toLocaleString('ja-JP',
+        { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' pt';
+  }).catch(function () {});
 })();
 </script>
 

@@ -43,7 +43,7 @@
   <div class="hero-value sub2"><span id="sum-rate-area">…</span><span class="hero-unit">（面積）</span></div>
 </div>
 <p class="note" id="sum-asof"></p>
-<p class="note" id="sum-prev"></p>
+<p class="note" id="sum-prev">集計開始日 <input type="date" id="start-date" aria-label="集計開始日" disabled> からの変化： OSM建物数 <span class="pv" id="start-delta">…</span></p>
 </div>
 <div class="cards" aria-label="全国の集計">
   <div class="card"><div class="card-label">OpenStreetMap</div><div class="card-value small" id="sum-osm">…</div></div>
@@ -185,16 +185,33 @@
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.text();
   }).then(function (text) {
-    var lines = text.trim().split('\n').slice(1).map(function (ln) { return ln.split(','); })
-      .filter(function (q) { return q.length >= 4 && !isNaN(Number(q[1])); });
-    if (lines.length < 2) return;
-    var prev = lines[lines.length - 2], last = lines[lines.length - 1];
-    var dOsm = Number(last[1]) - Number(prev[1]);
-    var pd = prev[0].slice(0, 10).split('-');
-    document.getElementById('sum-prev').innerHTML =
-      '前回の公開<span class="nb">（' + (+pd[1]) + '月' + (+pd[2]) + '日）</span>から： OSM建物数 ' +
-      '<span class="pv">' + (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟</span>';
-  }).catch(function () {});
+    var natRows = text.trim().split('\n').slice(1).map(function (ln) { return ln.split(','); })
+      .filter(function (q) { return q.length >= 4 && !isNaN(Number(q[1])); })
+      .map(function (q) { return { at: q[0], osm: Number(q[1]) }; });
+    if (!natRows.length) return;
+    var inp = document.getElementById('start-date');
+    var out = document.getElementById('start-delta');
+    function renderStartDelta() {
+      if (!inp.value) return;
+      var last = natRows[natRows.length - 1];
+      var s = null;
+      for (var i = 0; i < natRows.length; i++) {
+        if (natRows[i].at.slice(0, 10) <= inp.value) s = natRows[i]; else break;
+      }
+      if (!s) s = natRows[0];
+      var d = last.osm - s.osm;
+      out.textContent = (d > 0 ? '+' : '') + d.toLocaleString('ja-JP') + ' 棟';
+    }
+    inp.min = natRows[0].at.slice(0, 10);
+    inp.max = natRows[natRows.length - 1].at.slice(0, 10);
+    inp.value = natRows.length >= 2
+      ? natRows[natRows.length - 2].at.slice(0, 10) : inp.max;
+    inp.disabled = false;
+    inp.addEventListener('change', renderStartDelta);
+    renderStartDelta();
+  }).catch(function () {
+    document.getElementById('start-delta').textContent = '';
+  });
 })();
 </script>
 

@@ -213,7 +213,7 @@
     var rows = bl[1].map(function (p) {
       var d = by[p] || { osm: 0, gsi: 0 };
       return { code: p, name: PREF_NAMES[p] || p, osm: d.osm, gsi: d.gsi,
-               rate: d.gsi ? d.osm / d.gsi * 100 : null };
+               rate: d.gsi ? Math.round(d.osm / d.gsi * 1000) / 10 : null };
     });
     rows.sort(function (a, b) {
       return (a.rate == null ? -1 : a.rate) - (b.rate == null ? -1 : b.rate);

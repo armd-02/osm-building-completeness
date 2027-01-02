@@ -175,12 +175,13 @@
     svg.appendChild(el('text', { x: PL + iw, y: PT - 8, 'text-anchor': 'end', fill: '#9aa5b1', 'font-size': 12 },
       metric === 'count' ? fmt(max) + ' 棟' : rate1(max) + '%'));
     svg.appendChild(el('line', { x1: PL, y1: PT + ih, x2: PL + iw, y2: PT + ih, stroke: '#3a4150', 'stroke-width': 0.7 }));
-    var slot = iw / data.length;
+    var slot = Math.min(iw / data.length, 84);
+    var x0 = PL + (iw - slot * data.length) / 2;
     var bw = Math.max(2, Math.min(46, slot * 0.68));
     var labelEvery = Math.ceil(data.length / 12);
     data.forEach(function (d, i) {
       var h = Math.max(1, d.v / max * ih);
-      var x = PL + slot * i + (slot - bw) / 2;
+      var x = x0 + slot * i + (slot - bw) / 2;
       var y = PT + ih - h;
       var bar = el('rect', { x: x, y: y, width: bw, height: h, rx: 2,
         fill: metric === 'count' ? '#2b6cb0' : color(d.v) });

@@ -136,95 +136,6 @@
     var g = Math.round(170 * Math.min(1, 2 * t));
     return 'rgb(' + r + ',' + g + ',0)';
   }
-
-  fetch('index.json', { cache: 'no-cache' }).then(function (res) {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  }).then(function (data) {
-    var items = data.items || [];
-    var osmC = 0, gsiC = 0, osmA = 0, gsiA = 0;
-    items.forEach(function (i) {
-      osmC += i.osm_count || 0;
-      osmA += i.osm_area_m2 || 0;
-      if (i.gsi_count != null) { gsiC += i.gsi_count; gsiA += i.gsi_area_m2 || 0; }
-    });
-    document.getElementById('sum-rate-count').textContent = gsiC ? rate1(osmC / gsiC * 100) + '%' : 'データなし';
-    document.getElementById('sum-rate-area').textContent = gsiA ? rate1(osmA / gsiA * 100) + '%' : 'データなし';
-    document.getElementById('sum-osm').textContent = fmt(osmC) + ' 棟';
-    document.getElementById('sum-gsi').textContent = fmt(gsiC) + ' 棟';
-    var ups = items.map(function (i) { return (i.updated || '').slice(0, 10); })
-      .filter(function (u) { return /^\d{4}-\d{2}-\d{2}$/.test(u); }).sort();
-    if (ups.length) {
-      var fY = function (u) { var p = u.split('-'); return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日'; };
-      var fM = function (u) { var p = u.split('-'); return (+p[1]) + '月' + (+p[2]) + '日'; };
-      var first = ups[0], last = ups[ups.length - 1];
-      var range = first === last ? fY(first)
-        : fY(first) + '〜' + (first.slice(0, 4) === last.slice(0, 4) ? fM(last) : fY(last));
-      document.getElementById('sum-asof').textContent = '集計日：' + range;
-    }
-
-
-
-    function rankRow(i, no) {
-      return '<li><span class="rank-no">' + (no + 1) + '</span>' +
-        '<a href="coverage.html?code=' + encodeURIComponent(i.code) + '">' + esc(i.name) + '</a>' +
-        '<span class="rank-rate">' + i.rate_count + '%</span>' +
-        '<span class="rank-sub">（' + fmt(i.osm_count) + ' / ' + fmt(i.gsi_count) + '）</span></li>';
-    }
-    var low = items.filter(function (i) { return i.rate_count != null; })
-      .sort(function (a, b) { return a.rate_count - b.rate_count || b.gsi_count - a.gsi_count; }).slice(0, 5);
-    document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
-    var high = items.filter(function (i) { return i.rate_count != null; })
-      .sort(function (a, b) { return b.rate_count - a.rate_count; }).slice(0, 5);
-    document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
-  }).catch(function () {
-    document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
-  });
-
-  fetch('history/pref-00.csv', { cache: 'no-cache' }).then(function (res) {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.text();
-  }).then(function (text) {
-    var natRows = text.trim().split('\n').slice(1).map(function (ln) { return ln.split(','); })
-      .filter(function (q) { return q.length >= 4 && !isNaN(Number(q[1])); })
-      .map(function (q) { return { at: q[0], osm: Number(q[1]) }; });
-    if (!natRows.length) return;
-    var inp = document.getElementById('start-date');
-    var out = document.getElementById('start-delta');
-    function renderStartDelta() {
-      if (!inp.value) return;
-      var last = natRows[natRows.length - 1];
-      var s = null;
-      for (var i = 0; i < natRows.length; i++) {
-        if (natRows[i].at.slice(0, 10) <= inp.value) s = natRows[i]; else break;
-      }
-      if (!s) s = natRows[0];
-      var d = last.osm - s.osm;
-      out.textContent = (d > 0 ? '+' : '') + d.toLocaleString('ja-JP') + ' 棟';
-    }
-    inp.min = natRows[0].at.slice(0, 10);
-    inp.max = natRows[natRows.length - 1].at.slice(0, 10);
-    inp.value = natRows.length >= 2
-      ? natRows[natRows.length - 2].at.slice(0, 10) : inp.max;
-    inp.disabled = false;
-    inp.addEventListener('change', renderStartDelta);
-    renderStartDelta();
-  }).catch(function () {
-    document.getElementById('start-delta').textContent = '';
-  });
-})();
-</script>
-
-</div>
-
-<script>
-(function () {
-  function color(rate) {
-    var t = Math.max(0, Math.min(rate, 100)) / 100;
-    var r = Math.round(255 * Math.min(1, 2 * (1 - t)));
-    var g = Math.round(170 * Math.min(1, 2 * t));
-    return 'rgb(' + r + ',' + g + ',0)';
-  }
   function tileColor(rate) {
     var c = color(rate).match(/\d+/g).map(Number);
     var r = Math.min(255, Math.round(c[0] * 1.05 + 12));
@@ -232,7 +143,44 @@
     var b = Math.min(255, Math.round(c[2] + 8));
     return 'rgb(' + r + ',' + g + ',' + b + ')';
   }
+  function fY(u) { var p = u.split('-'); return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日'; }
+  function fM(u) { var p = u.split('-'); return (+p[1]) + '月' + (+p[2]) + '日'; }
 
+  // ----- 値の集合（自治体コードごとの {name, prefecture, osm, gsi, osm_area, gsi_area}）-----
+  function normalizeIndex(items) {
+    return items.map(function (i) {
+      var gsi = i.gsi_count != null ? i.gsi_count : 0;
+      var rate = i.rate_count != null ? i.rate_count
+        : (gsi ? Math.round(i.osm_count / gsi * 1000) / 10 : null);
+      return {
+        code: i.code, name: i.name, pref: String(i.code).slice(0, 2),
+        osm: i.osm_count || 0, gsi: gsi,
+        osmA: i.osm_area_m2 || 0, gsiA: i.gsi_area_m2 || 0,
+        hasGsi: i.gsi_count != null,
+        updated: i.updated || '', rate: rate
+      };
+    });
+  }
+  function fromSnapshot(snap, indexItems) {
+    var byCode = {};
+    indexItems.forEach(function (i) { byCode[i.code] = i; });
+    var out = [];
+    Object.keys(snap.items || {}).forEach(function (code) {
+      var v = snap.items[code] || [];
+      var base = byCode[code];
+      var osm = v[0] || 0, osmA = v[1] || 0, gsi = v[2] || 0, gsiA = v[3] || 0;
+      out.push({
+        code: code, name: base ? base.name : code, pref: String(code).slice(0, 2),
+        osm: osm, gsi: gsi, osmA: osmA, gsiA: gsiA,
+        hasGsi: true,
+        updated: snap.date || '',
+        rate: gsi ? Math.round(osm / gsi * 1000) / 10 : null
+      });
+    });
+    return out;
+  }
+
+  // ----- ブロック地図 -----
   var blockSheet = document.getElementById('block-sheet');
   var blockBackdrop = document.getElementById('block-backdrop');
   function syncLock2() {
@@ -248,8 +196,6 @@
   document.getElementById('block-close').addEventListener('click', closeBlock);
   blockBackdrop.addEventListener('click', closeBlock);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBlock(); });
-  function fmt(n) { return n.toLocaleString('ja-JP'); }
-  function rate1(n) { return (Math.round(n * 10) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }); }
   var PREF_NAMES = {
     '01': '北海道', '02': '青森県', '03': '岩手県', '04': '宮城県', '05': '秋田県',
     '06': '山形県', '07': '福島県', '08': '茨城県', '09': '栃木県', '10': '群馬県',
@@ -307,20 +253,11 @@
       ['九州', ['40', '41', '42', '43', '44', '45', '46'], -38, -40],
       ['沖縄', ['47'], -21, 22]
     ];
-  Promise.all([
-    fetch('index.json').then(function (r) { return r.json(); }),
-    fetch('coverage-dashboard.json').then(function (r) { return r.json(); })
-  ]).then(function (res) {
-    var data = res[0], geo = res[1];
-    var by = {};
-    data.items.forEach(function (it) {
-      var p = it.code.slice(0, 2);
-      if (!by[p]) by[p] = { osm: 0, gsi: 0 };
-      by[p].osm += it.osm_count || 0;
-      by[p].gsi += it.gsi_count || 0;
-    });
+  var tileRefs = [];
+  var byPref = {};
+  function buildMap(geo) {
     var svg = el('svg', { viewBox: '0 0 196 170', width: '100%' });
-    geo.frames.forEach(function (f, fi) {
+    geo.frames.forEach(function (f) {
       svg.appendChild(el('rect', { x: f[0], y: f[1], width: f[2], height: f[3],
         fill: '#1d2026', stroke: '#3a4150', 'stroke-width': 0.4 }));
     });
@@ -330,9 +267,6 @@
       fill: 'none', stroke: '#6b7686', 'stroke-width': 0.55 }));
     var BW = 45, BH = 21;
     BLOCKS.forEach(function (bl) {
-      var osm = 0, gsi = 0;
-      bl[1].forEach(function (p) { if (by[p]) { osm += by[p].osm; gsi += by[p].gsi; } });
-      var rate = gsi ? osm / gsi * 100 : null;
       var a = geo.anchors[bl[0]];
       if (!a) return;
       var x = a[0] + bl[2], y = a[1] + bl[3];
@@ -344,17 +278,138 @@
       t1.textContent = bl[0];
       g.appendChild(t1);
       var t2 = el('text', { x: x + BW / 2, y: y + 18.5, 'text-anchor': 'middle',
-        fill: rate == null ? '#9aa7b4' : tileColor(rate),
-        'font-size': 11, 'font-weight': 'bold' });
-      t2.textContent = rate == null ? '—' : (Math.round(rate * 10) / 10) + '%';
+        fill: '#9aa7b4', 'font-size': 11, 'font-weight': 'bold' });
       g.appendChild(t2);
-      g.addEventListener('click', function () { openBlock(bl, by); });
+      g.addEventListener('click', function () { openBlock(bl, byPref); });
       svg.appendChild(g);
+      tileRefs.push({ t2: t2, bl: bl });
     });
     document.getElementById('dashmap').appendChild(svg);
-  }).catch(function () {});
+  }
+
+  // ----- 値の集合を受け取って描く -----
+  function asofRangeText(values) {
+    var ups = values.map(function (v) { return (v.updated || '').slice(0, 10); })
+      .filter(function (u) { return /^\d{4}-\d{2}-\d{2}$/.test(u); }).sort();
+    if (!ups.length) return '';
+    var first = ups[0], last = ups[ups.length - 1];
+    return first === last ? fY(first)
+      : fY(first) + '〜' + (first.slice(0, 4) === last.slice(0, 4) ? fM(last) : fY(last));
+  }
+  function rankRow(v, no) {
+    return '<li><span class="rank-no">' + (no + 1) + '</span>' +
+      '<a href="coverage.html?code=' + encodeURIComponent(v.code) + '">' + esc(v.name) + '</a>' +
+      '<span class="rank-rate">' + v.rate + '%</span>' +
+      '<span class="rank-sub">（' + fmt(v.osm) + ' / ' + fmt(v.gsi) + '）</span></li>';
+  }
+  function renderDashboard(values, asofText) {
+    var osmC = 0, gsiC = 0, osmA = 0, gsiA = 0;
+    values.forEach(function (v) {
+      osmC += v.osm;
+      osmA += v.osmA;
+      if (v.hasGsi) { gsiC += v.gsi; gsiA += v.gsiA; }
+    });
+    document.getElementById('sum-rate-count').textContent =
+      gsiC ? rate1(osmC / gsiC * 100) + '%' : 'データなし';
+    document.getElementById('sum-rate-area').textContent =
+      gsiA ? rate1(osmA / gsiA * 100) + '%' : 'データなし';
+    document.getElementById('sum-osm').textContent = fmt(osmC) + ' 棟';
+    document.getElementById('sum-gsi').textContent = fmt(gsiC) + ' 棟';
+    document.getElementById('sum-asof').textContent = asofText ? '集計日：' + asofText : '';
+    var withRate = values.filter(function (v) { return v.rate != null; });
+    var low = withRate.slice()
+      .sort(function (a, b) { return a.rate - b.rate || b.gsi - a.gsi; }).slice(0, 5);
+    document.getElementById('low-list').innerHTML = low.map(rankRow).join('');
+    var high = withRate.slice()
+      .sort(function (a, b) { return b.rate - a.rate; }).slice(0, 5);
+    document.getElementById('high-list').innerHTML = high.map(rankRow).join('');
+    byPref = {};
+    values.forEach(function (v) {
+      if (!byPref[v.pref]) byPref[v.pref] = { osm: 0, gsi: 0 };
+      byPref[v.pref].osm += v.osm;
+      byPref[v.pref].gsi += v.gsi;
+    });
+    tileRefs.forEach(function (t) {
+      var osm = 0, gsi = 0;
+      t.bl[1].forEach(function (p) { if (byPref[p]) { osm += byPref[p].osm; gsi += byPref[p].gsi; } });
+      var rate = gsi ? osm / gsi * 100 : null;
+      t.t2.textContent = rate == null ? '—' : (Math.round(rate * 10) / 10) + '%';
+      t.t2.setAttribute('fill', rate == null ? '#9aa7b4' : tileColor(rate));
+    });
+  }
+
+  // ----- 起動 -----
+  var indexItems = null, valuesLatest = null;
+  Promise.all([
+    fetch('index.json', { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }),
+    fetch('coverage-dashboard.json').then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var data = res[0], geo = res[1];
+    indexItems = data.items || [];
+    valuesLatest = normalizeIndex(indexItems);
+    buildMap(geo);
+    renderDashboard(valuesLatest, asofRangeText(valuesLatest));
+  }).catch(function () {
+    document.getElementById('sum-rate-count').textContent = '読み込めませんでした';
+  });
+
+  // ----- 集計開始日入力（差分表示）と日付切り替え -----
+  fetch('history/pref-00.csv', { cache: 'no-cache' }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }).then(function (text) {
+    var natRows = text.trim().split('\n').slice(1).map(function (ln) { return ln.split(','); })
+      .filter(function (q) { return q.length >= 4 && !isNaN(Number(q[1])); })
+      .map(function (q) { return { at: q[0], osm: Number(q[1]) }; });
+    if (!natRows.length) return;
+    var inp = document.getElementById('start-date');
+    var out = document.getElementById('start-delta');
+    var latestDate = natRows[natRows.length - 1].at.slice(0, 10);
+    function renderStartDelta() {
+      if (!inp.value) return;
+      var last = natRows[natRows.length - 1];
+      var s = null;
+      for (var i = 0; i < natRows.length; i++) {
+        if (natRows[i].at.slice(0, 10) <= inp.value) s = natRows[i]; else break;
+      }
+      if (!s) s = natRows[0];
+      var d = last.osm - s.osm;
+      out.textContent = (d > 0 ? '+' : '') + d.toLocaleString('ja-JP') + ' 棟';
+    }
+    function renderForDate() {
+      if (!valuesLatest) return;
+      var sel = inp.value;
+      if (!sel || sel >= latestDate) {
+        renderDashboard(valuesLatest, asofRangeText(valuesLatest));
+        return;
+      }
+      fetch('history/snap-' + sel + '.json', { cache: 'no-cache' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function (snap) {
+        renderDashboard(fromSnapshot(snap, indexItems), fY(sel) + '時点');
+      }).catch(function () {
+        renderDashboard(valuesLatest, asofRangeText(valuesLatest));
+      });
+    }
+    inp.min = natRows[0].at.slice(0, 10);
+    inp.max = latestDate;
+    inp.value = natRows.length >= 2
+      ? natRows[natRows.length - 2].at.slice(0, 10) : inp.max;
+    inp.disabled = false;
+    inp.addEventListener('change', function () { renderStartDelta(); renderForDate(); });
+    renderStartDelta();
+  }).catch(function () {
+    document.getElementById('start-delta').textContent = '';
+  });
 })();
 </script>
+
+</div>
+
 <script>
   var aboutPanel = document.querySelector('#about-sheet');
   var aboutLinks = osmAreaLinks.menu(['whats', 'ecv', 'time'], function () { return null; }, {about: true});

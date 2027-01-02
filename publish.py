@@ -53,6 +53,13 @@ def main():
     except Exception as e:
         print("warning: history append failed:", e)
 
+    # Daily snapshot of per-municipality values (for the dashboard's
+    # date picker). Never let a failure here stop the publish itself.
+    try:
+        write_snapshot(time.strftime("%Y-%m-%d"))
+    except Exception as e:
+        print("warning: snapshot write failed:", e)
+
     # Per-municipality deltas for the history page's movers list.
     try:
         write_changes(index["items"])
@@ -157,6 +164,41 @@ def append_pref_history(items):
     ])
 
 
+def write_snapshot(date_str):
+    """Write history/snap-<date>.json: for each municipality CSV (5-digit
+    code files in history/), the latest row dated on or before date_str.
+
+    Output format: {"date": "YYYY-MM-DD",
+                    "items": {"45205": [osm, osm_area, gsi, gsi_area], ...}}
+    Municipalities with no row on or before date_str are omitted.
+    """
+    items = {}
+    pattern = os.path.join(HISTORY, "[0-9][0-9][0-9][0-9][0-9].csv")
+    for path in sorted(glob.glob(pattern)):
+        code = os.path.basename(path)[:5]
+        best = None
+        with open(path, newline="") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                row = line.rstrip("\r\n").split(",")
+                if not row or not row[0][:1].isdigit():
+                    continue  # skip header / blank lines
+                if row[0][:10] > date_str:
+                    continue
+                if best is None or row[0] > best[0]:
+                    best = row
+        if best is None:
+            continue
+        items[code] = [int(best[1]), round(float(best[2]), 1),
+                       int(best[3]), round(float(best[4]), 1)]
+    out = os.path.join(HISTORY, "snap-%s.json" % date_str)
+    json.dump({"date": date_str, "items": items}, open(out, "w"),
+              ensure_ascii=False)
+    print("snapshot %s: %d municipalities" % (out, len(items)))
+    return out, len(items)
+
+
 def write_changes(items):
     """Write history/changes.json: for each municipality, the delta
     between its two most recent history rows (non-zero deltas only),
@@ -202,5 +244,21 @@ def write_changes(items):
     print("changes.json:", len(changes), "municipalities with a delta")
 
 
+def backfill_snapshots():
+    """Generate snapshots for every date present in history/pref-00.csv.
+    Idempotent: re-running rewrites the same files with the same content."""
+    dates = set()
+    with open(os.path.join(HISTORY, "pref-00.csv"), newline="") as f:
+        for line in f:
+            if line.strip() and line[0].isdigit():
+                dates.add(line[:10])
+    for d in sorted(dates):
+        write_snapshot(d)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) >= 2 and sys.argv[1] == "backfill":
+        backfill_snapshots()
+    else:
+        main()

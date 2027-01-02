@@ -325,3 +325,4 @@ header nav.main a svg { display: block; }
 .p-history .range-summary { font-size: 1.02em; margin: .55em 0 .2em; }
 .p-history .range-summary:empty { display: none; }
 .nb { white-space: nowrap; }
+#sum-prev .pv { color: #fff; }

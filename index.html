@@ -193,7 +193,7 @@
     var pd = prev[0].slice(0, 10).split('-');
     document.getElementById('sum-prev').innerHTML =
       '前回の公開<span class="nb">（' + (+pd[1]) + '月' + (+pd[2]) + '日）</span>から： OSM建物数 ' +
-      (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟';
+      '<span class="pv">' + (dOsm > 0 ? '+' : '') + dOsm.toLocaleString('ja-JP') + ' 棟</span>';
   }).catch(function () {});
 })();
 </script>
